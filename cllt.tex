@@ -4,6 +4,10 @@
 %\RequirePackage[no-math]{fontspec}[2017/03/31]%(only for the luatex or the xetex engine)
 \usepackage[small]{dgruyter}
 \usepackage{microtype}
+\usepackage{linguex}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
 
 % Local packages 
 
@@ -110,6 +114,118 @@ The current work therefore focuses on:
 By addressing these gaps, this study aims to integrate cognitive and linguistic theories with empirical corpus analysis, offering a more comprehensive understanding of referential selection and its role in communication and cognition.
 
 \input{secs/corpus.tex}
+The preceding discussion of ideas on referential selection highlights the substantial progress made in understanding the linguistic and cognitive factors that guide speakers in choosing specific referring expressions. Models such as Gundel's Givenness Hierarchy, Ariel's Accessibility Scale, and Centering Theory have provided structured frameworks to explain how discourse accessibility, cognitive status, and attentional focus shape these choices. However, as theoretical advancements have evolved, empirical research has struggled to keep pace, revealing critical limitations that hinder the comprehensive validation and application of these models.
+One significant limitation is the intra-sentential focus of much empirical research. Early studies primarily examined referential expressions within single sentences, offering insights into syntactic constraints and immediate contextual dependencies. While this narrow focus simplifies analysis, it overlooks the broader discourse-level phenomena that influence referential continuity and coherence across multiple sentences. Real-world discourse is inherently multi-sentential, and ignoring inter-sentential relationships risks omitting key factors such as thematic continuity, topic persistence, and long-distance dependencies in reference resolution.
+A second limitation lies in the limited cross-linguistic generalizations of existing models. While foundational theories like Givón's Hierarchy and Gundel's Givenness Hierarchy have been validated in typologically diverse languages, much of the empirical work has been concentrated on English and a handful of other well-studied languages. These languages often share specific syntactic and morphological characteristics, such as fixed word order and explicit subject pronouns, which may not generalize to languages with different typologies, such as pro-drop languages. Turkish, for example, presents unique challenges for reference resolution due to its rich morphological structure, free word order, and frequent use of null pronouns. These characteristics demand a deeper investigation into how referential selection operates in languages that diverge from the canonical properties of English.
+A third and equally critical limitation is the underexploration of contextual and pragmatic factors in reference selection. Many studies have focused narrowly on syntactic or lexical features, often ignoring how broader discourse context, speaker intent, and pragmatic reasoning influence referential choices. This oversight leaves gaps in our understanding of how speakers integrate semantic and pragmatic information to establish coherence, particularly in extended narratives or dialogic exchanges.
+Addressing these limitations necessitates the creation of datasets that enable the study of coreference at the discourse level, particularly in underresourced languages like Turkish. A Turkish coreference dataset, designed to capture inter-sentential dependencies, morphological richness, and contextual variability, would provide the foundation for testing and refining existing theories. It would also facilitate cross-linguistic comparisons, enabling researchers to identify universal patterns and language-specific nuances in referential behavior.
+The development of such datasets should prioritize capturing real-world discourse phenomena, including:
+\begin{enumerate}
+\item	Inter-sentential coreference chains that span multiple sentences or paragraphs, reflecting natural patterns of reference resolution.
+\item	Morphological and syntactic diversity, including the use of overt and null pronouns, case markers, and flexible word order.
+\item	Pragmatic and contextual cues such as physical availability, speaker role and intent, thematic shifts, and discourse coherence strategies.
+\end{enumerate}
+By bridging the gap between theoretical insights and empirical validation, a Turkish coreference dataset can address long-standing gaps in the literature. It offers the potential to not only extend the applicability of existing models but also to inspire new frameworks that better account for the complexities of natural language use in diverse linguistic and cultural settings. This transition from theoretical exploration to empirical validation marks a crucial step toward a more comprehensive understanding of referential selection and coreference resolution.
+Coreference annotation is essential for understanding referring expressions and their relationships in natural language, supporting tasks like question answering, summarization, and information retrieval. While significant progress has been achieved for widely studied languages like English and German, low-resourced languages, such as Turkish, still lack sufficient theoretical work and annotated datasets. Existing annotation schemes often fail to capture the unique characteristics of Turkish, a Turkic language which relies on rich inflectional morphology and phonologically null elements for referential information. This study addresses these challenges by proposing a novel coreference annotation scheme tailored for Turkish. The scheme accommodates overt noun phrases, morphological agreement markers, and null forms, ensuring robust annotation for Turkish and similar low-resourced languages
+
+\subsection{Basic Terminology}
+Coreference is a key component of textual cohesion, where linguistic elements depend on previously mentioned items for interpretation. Reference can be exophoric (pointing outside the text) or endophoric (pointing within the text). Endophora is further categorized into anaphora (backward-looking reference) and cataphora (forward-looking reference).
+Anaphora can take multiple forms, including lexical noun phrases, pronominal anaphora (e.g., pronouns), and zero anaphora, which are particularly challenging as they are not physically realized but inferred from context. Coreference chains emerge when multiple expressions refer to the same entity, providing the foundation for annotation guidelines.
+
+\subsection{Related Work}
+Coreference annotation schemes began with the Message Understanding Conference (MUC), followed by the ACE Program and linguistically-oriented proposals like MATE/GNOME, which introduced bridging relations. OntoNotes, ARRAU, and PoCoS schemes expanded annotation coverage to multiple languages and genres. Psychological approaches, such as RefLex, further integrated coreference into broader frameworks like information status.
+Various corpora have emerged for English, German, Spanish, and other languages, including OntoNotes, AnCora, and ParCorFull. However, Turkish remains underrepresented, with the Marmara Turkish Coreference Corpus being the only notable effort. It lacks comprehensive treatment of morphological and null elements, limiting its utility for coreference resolution. Computational work in Turkish has relied on rule-based, classical machine learning, and limited neural methods, all constrained by data sparsity.
+
+\subsection{Genre Selection}
+We selected situated dialogs as the genre for our corpus. Most coreference corpora started with texts like news, and continued with articles, and stories (Uryupinaet al. 2020). However, we chose to annotate situated dialogs with spontaneous speech. The language in this genre exhibit certain features. The utterances/sentences are relatively short compared to the genres like news and articles and therefore grammatically less complicated. Speakers might often produce ungrammatical forms and add disfluencies, which is associated with cognitive load and planning.
+Our decision to use situated dialogs as our texts has several reasons. Firstly, situated dialogs provide rich contextual information, including the nature of the task, the setting, the discourse participants, the entities in the physical context, and the shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
+
+\subsection{Source of Texts}
+Our dialogs were taken from an experimental setting where pairs were expected to solve tangram (Mance 2018). The task requires them to build a target shape by manipulating seven geometric shapes through a computer simulator. They are seated face to face and perform the tasks through shared screens. The separator between the tables prevents them from seeing each other. They are assigned specific roles, which aims to promote real-life language production. The presenter has access to the target shape and is expected to give instructions to the other participant about how to build the shape and the operator cannot see the shape but has control over the mouse to manipulate the geometric shapes to achieve the goal.
+
+\subsection{Text Preparation}
+We firstly transcribed the speech between the participants in the form of dialogs, indicating the roles of the pairs (ie. presenter and operator). Then, we manually split them into sentences and added punctuation where necessary. We added anchors for the entities available in the physical context at the beginning of each dialog. These are discourse participants and seven geometric including shapes two small triangles, one middle triangle, and two big triangles, small square, small parallelogram. We then encoded the dialogs in JSON format.
+
+\subsection{Tool Choice}
+As a result of our evaluation of various annotation tools, we decided to use Labelbox. It offers inherent templates for conversational texts, relatively easy annotation, and most importantly allows morpheme and character selection to capture morphological and null elements. It was also the most suitable tool to work with dyadic dialog data.
+
+\subsection{Training the Annotators}
+We hired three graduate students, all native speakers of Turkish with the necessary linguistic background. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
+
+
+\subsection{Annotation Scheme Development}
+We evaluated available schemes and found that they were lacking the devices that are required for the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced Turkic languages and other similar languages which frequently utilize null elements. Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows (deemter2000coreferring): "$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
+
+However, certain anaphoric relations fall beyond the scope of this work. Discourse deixis (Webber 1988) can be associated with coreference but discourse deictic expressions may refer to preceding or succeeding discourse segments, such as clauses or sentences. Given that the antecedents in these cases are non-nominal expressions (Calli, 2012demonstrative), we do not include them in our dataset. Additionally, there exists another type of relationship between an anaphor and its antecedent beyond identity relations. Bridging anaphora (Clark, 1975), also known as associative anaphora (Hawkins, 2015) requires the hearer or reader to establish an indirect connection between the anaphor and its antecedent, drawing on their world knowledge. In the following sentence, the cover functions as the anaphor and a book as its antecedent. The reader infers the relationship because it is commonly understood that covers are parts of books. 
+
+\textbf{The man} brought a book. \underline{The cover} has a nice illustration.
+
+This brings us to the central aspects of the present study:  referentiality and strict coreference. The present work is limited to the annotation of referential noun phrases. The operational test we employ for referentiality is case-marking. In this regard, we ignore all the nominal expressions that come in non-case-marked positions (see below for examples and exceptions). We limit ourselves to strict coreference between referents, leaving out looser linking relations like discourse deixis and bridging anaphora.
+
+Markables:
+
+Our scheme restricts the class of mentions which are to be annotated as referential noun phrases and their manifestations as agreement markers on predicates, possessive suffixes, and null elements. We correlate referentiality of a referring expression with case-marking (Ozturk, 2004). Although it is problematic at times especially at the conceptual level, it provides a strong basis for decision-making during annotation. The other condition is that the noun phrase should refer to another expression with an identity relation either anaphorically or cataphorically. Therefore, a mention qualifies as a markable only if it is case-marked and part of a coreferential chain. We annotate the full span of the overt entities due to maximal projection principle, which is established in most schemes. This choice enables us to annotate noun phrases of varying complexity in a uniform way. Here are the major types of Turkish markables included in the present work:
+
+
+Non-Markables:
+
+We exclude singletons, predicatives, abstract entities, and adverbial/verbal demonstratives due to their non-referential nature or complexity in our annotation the following categories:
+
+Singletons: We left out mentions that occur only once throughout the text and therefore do not take part in a coreferential chain. (Zhu 2023) showed that incorporating singleton information along with entity type and information status could help coreference models generalize better. We are planning to enrich our dataset with singletons in the future.
+Predicatives: Predicatives are usually complements of a linking verb or a copula and state a property of the subject. Some schemes accept them as markables such as the GUM corpus (zeldes 2017), but we do not annotate them because they are not discourse entities themselves but properties so they cannot pass our referentiality criterion.
+
+Abstract Entities: We left out reference to abstract objects like propositions, state-of-affairs, and other sort of such entities discussed by Asher (1993) as their inclusion immensely complicates the annotation task when handled along with conceptually simpler type of referents we aimed to capture in the present study. (See Zeyrek (2010) for abstract object annotation in Turkish Discourse Bank (Zeyrek 2013)).
+
+Local adverbial and verbal demonstratives: We annotated only the nominal type out of the three major types of demonstratives There are three types of demonstratives (Dixon 2003)leaving local adverbial and verbal demonstratives out because they constitute either a reference to an abstract entity or are not referential.
+
+Challenges in Annotation:
+
+The annotation process revealed a number of issues and challenges that, in our opinion, might be of help for researchers planning to build similar corpora for languages like Turkish. 
+Embedded mentions: One issue that complicated the annotation process was the annotation of embedded mentions. As a principle, we annotate the whole noun phrase but sometimes the phrase can consist of other mentions. For instance, a referring expression, the book  can be embedded in a larger expression the man who brough the book. We annotated the embedded mention along with the larger one, in cases where there is a reference back to the embedded markable in the text.
+
+[[Kitabı] getiren adam] gitti. 
+book-Acc bring.Rel man.Nom left
+‘The man who brought bf the book left.’
+
+A similar issue arose with coordinated noun phrases where there are separate references to both the entire NP and individually to its components. 
+Mentions in compounds: Turkish noun-noun compounds do not involve case marking on the dependent noun. Although such phrases pose a problem to our referentiality criterion. They do not have a case marking but still could be an entity in the real world. We apply the criterion here we use for the emebedded mentions and annotate them if there is a reference to that item.
+{Mevlana} türbesi 
+{Rumi} tomb
+The tomb of Rumi
+
+Appositives: We include the appositives like the one in the phrase Istanbul, [Turkey's most crowded city] in the markable of the nominal expression they attach to. Our rationale for doing this is the possible significance of this modification type for modelling efforts of coreference phenomena which might be conducted on the corpus in the future (See also (Weischedel, 2011)and (hirschman 1997) for discussion of appositives).
+
+Genitive-possessive constructions: Turkish makes extensive use of genitive-possessive agreement both on a type and a token basis. There are 3 major constructions that depend on the agreement of a genitive marked noun phrase and a possessive marked head: Genitive-possesive NPs, object relative clauses, and subordinate clauses. The genitive marked possessor can be dropped in all these constructions. Therefore, it is imperative for a coreference corpus to systematically handle these constructions. In this regard, we annotated all the possessive suffixes as markables and linked them to their null and overt possessors.
+
+Grammatical coreference: We left out all coreference relations that are governed by syntax rather than discourse, such as control structures, Turkish versions of want-type constructions, reflexive binding, and so on. Our aim here was to simplify the annotation process, as the mentioned dependencies can be automatically discovered by accurate syntactic parsing.
+Split anaphora: In split anaphora, which is a rather rare case of anaphora slightly more complex than standard anaphora (yu 2021stay), the antecedent of the anaphor can be the addition of previous discourse entities, which is also called aggregation. These cases are included in our dataset. 
+
+Ali Ayşe'yi bekliyor. Onlar birlikte gelecek.
+Ali is waiting for Ayşe. They will come together.
+
+Null elements: Turkish is a pro drop language, where zero pronouns are abundant in both spoken and written text, and get involved in coreference chains. In cases where a null markable has an overt morphosyntactic agreement like a verbal inflection or a possessive suffix, we annotated the corresponding suffix in lieu of the markable itself. However, when it comes to null objects there is no overt agreement correlate.  It is still a matter of discussion how to treat such cases in annotation. For instance, Pradhan et al. (2012) inserted a small *pro* into the  place the null element is omitted, but the detection of the correct place is also problematic on its own. We employed a convention of marking the space character just before the head predicate to represent a dropped object. The information concerning both types of null anaphora is recovered during post-processing, abstracting away from the conventions we employed in the annotation process.
+In summary the following cases should be considered during coreference annotation:
+\begin{itemize}
+  \item Embedded Mentions: Annotating embedded noun phrases and coordinated structures.
+  \item Appositives: Treating appositive phrases as part of nominal expressions.
+  \item Genitive-Possessive Constructions: Handling dropped possessors systematically.
+  \item Grammatical Coreference: Excluding syntactically governed relations (e.g., control structures).
+  \item Split Anaphora: Addressing cases where the antecedent involves multiple entities.
+  \item Null Elements: Annotating dropped pronouns and objects using morphological clues and position-based conventions.
+\end{itemize}
+
+Procedure:
+
+Our scheme basically requires detecting a mention, assigning a grammatical role to it, and establishing a link with its antecedent. Although it might look complicated, we clearly defined the steps which our annotators need to follow.
+\begin{enumerate}
+  \item Identify the markable.
+  \item	Check whether it is a referential phrase or not. Case marking is an important indicator here.
+  \item	Check whether it is a singleton or not. 
+  \item	Check whether it is realized at the subordinate or matrix clause level.
+  \item	Assign its grammatical role accordingly.
+  \item	Connect the markable with its closest antecedent.
+\end{enumerate}
+
 \input{secs/analyses.tex}
 \input{secs/model.tex}
 \input{secs/disco.tex}
