@@ -1,2 +1,88 @@
 \section{Analyses}
 \label{sc:analyses}
+Each text in the corpus has been independently annotated by two annotators. They identified the mentions in the texts  and  established the identity relations between them.  This provided us with the unique entities and their realizations in the texts, in other words, their mentions. They labeled these mentions with the grammatical information with the categories subject, object, and other. We built a custom tool in Python that (i) exported the annotated texts from LabelBox, (ii) compared the annotations and calculated inter-coder agreement, (iii) extracted a graph representation of the coreference patterns of the dialogs, and (iv) performed basic statistics.
+
+The annotated corpus comprises 60 dialogs, averaging 306 tokens each. Two annotators independently labeled mentions and coreference relations, achieving high inter-annotator agreement with F1 scores of 0.96 for mentions and 0.90 for relations.
+Coreference annotation has been traditionally associated with two subtasks. Mention annotation involves detecting the mentions and their boundaries and relation annotation requires creating a link between an anaphor and its antecedent. Our annotation workflow also involves detecting mentions and establishing relations. Cohen's kappa (Cohen, 1960) and Krippendorf's alpha (Krippendorff, 1970) are two widely used coefficients to measure inter-annotator agreement reliability in NLP annotation tasks (Artstein, 2008). Cohen's kappa has been developed to measure inter-annotator reliability between two annotators for nominal data taking chance factor into account. Fleiss kappa (fleiss 1971measuring) is an extension which can measure the agreement between two or more coders. Similarly, Krippendorf's alpha can measure the agreement between two or more coders but can be applied to different metrics (eg. nominal, ordinal, interval, etc.).
+
+However, these coefficients are not the best candidates for coreference annotation because mentions and relations are not fixed, and the negative cases are unknown (Deleger, 2012). Under such circumstances, it has been shown that the agreement between annotators can be measured with standard measures like precision, recall, and F-score (Brants 2000, Hripcsak 2005). We took one of the annotations to be predictions and the other one to be our gold standard to calculate F1 score to measure the agreement between our annotators for each text using the formulae below. We adopted the basic metrics introduced in (Sang 2003) and implemented a strict evaluation based on the exact matches between both mentions and relations.
+We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961. Our analysis indicated that there is an average of 12.3 entities and 102.4 mentions per dialogue, which means that each entity is mentioned approximately 8.2 times on average throughout a dialog.
+
+We also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\%. We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms. Consequently, our data indicated that there can be a strong relationship between subjecthood and linguistic form of the mentions.
+
+We introduced a new publicly available dataset of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises 60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of entities in text in addition to overt noun phrases and pronouns. We also proposed a novel annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement shows that our scheme can be reliably applied to languages similar to Turkish in the relevant respects.
+
+\subsection{Feature Engineering: Raw Data and Derived Features}
+Following the creation of our corpus, which involved the meticulous annotation of mentions and coreference relations, we conducted an extensive information extraction process to transform the annotated data into a structured format suitable for analysis. This step was crucial for enabling deeper investigations into the linguistic and cognitive phenomena underlying coreference in Turkish dialogs. Specifically, we extracted a range of information from the annotated dialogs, encompassing both raw data and derived features.
+
+The raw data includes fundamental annotations such as  ids of referents, spans, grammatical tags, and coreferential relations. Building upon this foundational layer, we identified coreference chains, which represent the connections between referring expressions as constructed by participants in the dialogs. Additionally, we cataloged the entities referenced by these expressions, providing a comprehensive map of the referential landscape within the dialogs.
+
+To facilitate detailed analysis, we also derived a diverse set of features describing the linguistic and contextual properties of referents and their antecedents. These features capture both the surface-level and structural aspects of coreference, such as the linguistic forms of referents, their grammatical roles, their positions within the dialog, and the competitive context surrounding them. Moreover, contextual measures, such as the distance between antecedents and referents, were incorporated to quantify their relative placement in the dialog. These extracted elements provide a robust framework for exploring coreference resolution and modeling linguistic phenomena in a morphologically rich, pro-drop language like Turkish. This transition from corpus creation to structured data extraction bridges the gap between raw annotations and systematic analyses, laying the groundwork for our theoretical and computational studies. The following tables provide detailed descriptions of the extracted information, and the features derived from the dataset.
+
+\begin{table}
+  \centering
+  \begin{tabular}{cc}
+        & Information extracted from the annotated dialogs\\
+      Raw data & The data which include information  about referents such as ids, spans,  tags,  relations, and etc.\\
+      Chains & The coreference chains constructed by participants in dialogs\\
+      Entities & The entities which co-referring expressions refer to\\
+      Features & The features of referents and their antecedents\\
+  \end{tabular}
+  \caption{Caption}
+  \label{tab:my_label}
+\end{table}
+
+
+\renewcommand{\arraystretch}{1.3} % Adjust row height
+
+\begin{longtable}{|p{3cm}|p{12cm}|} 
+    \hline
+    \textbf{Features} & \textbf{Description} \\
+    \endfirsthead
+    \hline
+    \textbf{Features} & \textbf{Description} \\
+    \hline
+    \endhead
+    aform & The linguistic form of the antecedent \\
+    rform & The linguistic form of the referent \\
+    arole & The grammatical role of the antecedent \\
+    rrole & The grammatical role of the referent \\
+    asent & The number of the sentence in which the antecedent has been uttered \\
+    rsent & The number of the sentence in which the referent has been uttered \\
+    atype & Whether the antecedent is a mention in the dialog or a shape in the physical environment \\
+    rtype & Whether the referent is a mention in the dialog or a shape in the physical environment \\
+    aentity & The entity the antecedent refers to \\
+    rentity & The entity the referent refers to \\
+    mcomp0 & The number of competitor mentions in the sentence where the referent has been uttered \\
+    ecomp0 & The number of competitor unique entities in the sentence where the referent has been uttered \\
+    mcomp1 & The number of competitor mentions in the sentence where the referent has been uttered and the one before it \\
+    ecomp1 & The number of competitor unique entities in the sentence where the referent has been uttered and the one before it \\
+    mcomp2 & The number of competitor mentions in the sentence where the antecedent has been uttered \\
+    ecomp2 & The number of competitor unique entities in the sentence where the antecedent has been uttered \\
+    mcomp3 & The number of competitor mentions between the sentences where the antecedent and referent have been uttered \\
+    ecomp3 & The number of competitor unique entities between the sentences where the antecedent and referent have been uttered \\
+    wdist & The number of words between the antecedent and referent \\
+    sdist & The number of sentences between the antecedent and referent \\
+    mrank & The number of times the referent has been mentioned so far \\
+    mdensity & The division of number of times the referent has been used before by the number of sentences between its first use and last use \\
+    speaker & The task role of the speaker who has uttered the referent \\
+    dialog & The dialog in which the referent has been uttered \\
+    \hline
+\end{longtable}
+
+\subsection{Data Filtering and Final Dataset Preparation}
+The initial dataset comprised a total of 6,144 observations. However, mentions referring to discourse participants (experiment participants) were excluded from the analysis. This decision was made because discourse participants play an asymmetrical role in dialog creation, primarily contributing to discourse planning and management, rather than being part of the core referential structure under investigation. Moreover, a substantial proportion of these mentions appeared in null form, which further limited their utility for analyzing explicit coreferential patterns. By excluding these mentions, we ensured that the dataset focused on referential expressions central to the experimental design.
+The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 3,767 observations and 17 features.
+
+During preprocessing, we identified and removed observations with mentions having more than six competitor mentions in specific contexts (e.g., within the same sentence or neighboring sentences). These exclusions were necessary to address potential errors caused by sentence tokenization or punctuation issues during preprocessing. After applying these filters, the final dataset was reduced to 3,159 observations, ensuring a cleaner and more reliable dataset for subsequent analyses. This refinement step was critical to maintain data quality and eliminate noise, enabling a more accurate investigation of coreferential patterns in the dialog corpus.In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). The results are as follows:
+
+\begin{itemize}
+  \item Full noun phrases (fullnp): 1,575 occurrences
+  \item	Overt pronouns (overt): 426 occurrences
+  \item	Zero pronouns (zero): 1,158 occurrences
+\end{itemize}
+
+These results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
+This overall distribution highlights the varying degrees of referential explicitness in the dialogs and suggests that task-specific demands and shared context play a significant role in determining the choice of referring expression form.
+
+
