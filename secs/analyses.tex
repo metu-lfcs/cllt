@@ -104,3 +104,62 @@ The results show distinct patterns based on participant roles:
 This asymmetry highlights the influence of role-specific tasks on the linguistic forms chosen in communication. The presenter's focus on planning and managing the task necessitates explicit references, while the operator, responding within an established context, relies more on implicit forms like zero pronouns. This difference underscores the interplay between task demands and language production in dialog-based interaction.
 
 
+\subsection{Competition in Referring Expressions}
+The concept of competition in referring expressions refers to the presence of other mentions (competitors) within the discourse context that may create ambiguity or require more explicit reference to clarify the intended referent. In our dataset, we analyzed the competition dynamics by examining the frequency and distribution of referring expressions (REs) under competitive conditions. These conditions are quantified based on the number of competitor mentions and competitor entities co-occurring in specific sentences or across dialog segments.
+\begin{itemize}
+  \item H1: Higher competition increases the likelihood of full noun phrases 
+  \item H2: Lower competition favors reduced forms
+  \item H3: Competition increases the use of overt pronouns over null pronouns
+  \item H4: Full noun phrases are preferred for re-introducing referents in competitive contexts
+  \item H5: The use of null pronouns decreases as competition increases
+  \item H6: Pronouns are more likely in low-competition but high salience contexts
+\end{itemize}
+
+When examining competition, we observed that the linguistic form of REs (full noun phrases, overt pronouns, and zero pronouns) interacts with the level of competition in the discourse. For instance:
+\begin{itemize}
+  \item Full noun phrases are often used in high-competition contexts to disambiguate the target referent from other entities or mentions.
+  \item Overt pronouns are more likely to appear when competition is moderate, as they provide enough clarity while still being concise.
+  \item Zero pronouns are predominantly used in low-competition contexts, where the referent can be easily inferred due to the shared discourse context.
+\end{itemize}
+
+This distribution aligns with the general principle that the explicitness of a referring expression increases with competition to ensure clarity and avoid ambiguity.
+
+\subsubsection{Quantifying Competition}
+We used two measures to capture the competition levels in the discourse. Firstly, we measured the number of competitor mentions:
+\begin{itemize}
+  \item mcomp0: The number of competitor mentions in the same sentence as the referent.
+  \item mcomp1: The number of competitor mentions in the sentence of the referent and the preceding one.
+  \item	mcomp2: The number of competitor mentions in the sentence containing the antecedent.
+  \item mcomp3: The number of competitor mentions spanning the sentences between the antecedent and referent.
+\end{itemize}
+
+We also measured unique entities using:
+\begin{itemize}
+  \item ecomp0: The number of unique competing entities in the same sentence as the referent.
+  \item ecomp1: The number of unique competing entities in the sentence of the referent and the preceding one.
+  \item ecomp2: The number of unique competing entities in the same sentence as containing the antecedent.
+  \item ecomp3: The number of unique competing entities spanning the sentences between the antecedent and referent.
+\end{itemize}
+
+
+\subsubsection{Role of Competition in Participant Behavior}
+Given the task-specific roles of the participants (presenter and operator):
+\begin{itemize}
+  \item	The presenter, who is responsible for task planning and providing instructions, is likely to produce more explicit forms (e.g., full noun phrases) in competitive environments to minimize ambiguity.
+  \item	The operator, who relies on shared context and responds to the instructions, tends to use implicit forms (e.g., zero pronouns) more frequently, particularly when competition is minimal.
+\end{itemize}
+This analysis demonstrates how competition influences the selection of referring expressions, balancing between clarity and efficiency based on both discourse context and speaker role.
+
+
+\subsubsection{Distribution of Referring Expressions Across Competitor Mentions (mcomp0)}
+To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms—full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero)—across competitor mentions (mcomp0) in the same sentence. Key descriptive statistics for each form are presented below:
+
+Table X
+
+Based on the analysis, we make the following observations. Full noun phrases are the most frequent referring expression in competitive contexts, with a mean mcomp0 of 2.41 and a median of 2. The higher mean and wider spread (standard deviation = 1.51) suggest that full noun phrases are often used when competition increases, as they provide explicit referential clarity in ambiguous contexts.The slight positive skew (0.448) indicates that most values are concentrated at lower competition levels, but a portion extends toward higher values. On the other hand, overt pronouns show a lower mean mcomp0 of 1.78 and a median of 1, suggesting that overt pronouns are preferred in moderately competitive contexts. The distribution is more skewed (0.863) and kurtotic (0.354), reflecting a higher concentration of overt pronouns in low-competition sentences. Zero pronouns have a similar mean (1.74) and median (1) to overt pronouns, but with a slightly lower standard deviation (1.41). Their positive skew (0.873) and kurtosis (0.286) indicate that zero pronouns are predominantly used in contexts with low competition. This is consistent with their reliance on discourse salience and shared context.
+
+Barplot
+
+
+
+
