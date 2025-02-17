@@ -1,5 +1,6 @@
 \section{Analyses}
 \label{sc:analyses}
+
 Each text in the corpus has been independently annotated by two annotators. They identified the mentions in the texts  and  established the identity relations between them.  This provided us with the unique entities and their realizations in the texts, in other words, their mentions. They labeled these mentions with the grammatical information with the categories subject, object, and other. We built a custom tool in Python that (i) exported the annotated texts from LabelBox, (ii) compared the annotations and calculated inter-coder agreement, (iii) extracted a graph representation of the coreference patterns of the dialogs, and (iv) performed basic statistics.
 
 The annotated corpus comprises 60 dialogs, averaging 306 tokens each. Two annotators independently labeled mentions and coreference relations, achieving high inter-annotator agreement with F1 scores of 0.96 for mentions and 0.90 for relations.
@@ -13,6 +14,7 @@ We also looked at the grammatical functions of the mentions. We found out that 5
 We introduced a new publicly available dataset of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises 60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of entities in text in addition to overt noun phrases and pronouns. We also proposed a novel annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement shows that our scheme can be reliably applied to languages similar to Turkish in the relevant respects.
 
 \subsection{Feature Engineering: Raw Data and Derived Features}
+
 Following the creation of our corpus, which involved the meticulous annotation of mentions and coreference relations, we conducted an extensive information extraction process to transform the annotated data into a structured format suitable for analysis. This step was crucial for enabling deeper investigations into the linguistic and cognitive phenomena underlying coreference in Turkish dialogs. Specifically, we extracted a range of information from the annotated dialogs, encompassing both raw data and derived features.
 
 The raw data includes fundamental annotations such as  ids of referents, spans, grammatical tags, and coreferential relations. Building upon this foundational layer, we identified coreference chains, which represent the connections between referring expressions as constructed by participants in the dialogs. Additionally, we cataloged the entities referenced by these expressions, providing a comprehensive map of the referential landscape within the dialogs.
@@ -20,7 +22,6 @@ The raw data includes fundamental annotations such as  ids of referents, spans, 
 To facilitate detailed analysis, we also derived a diverse set of features describing the linguistic and contextual properties of referents and their antecedents. These features capture both the surface-level and structural aspects of coreference, such as the linguistic forms of referents, their grammatical roles, their positions within the dialog, and the competitive context surrounding them. Moreover, contextual measures, such as the distance between antecedents and referents, were incorporated to quantify their relative placement in the dialog. These extracted elements provide a robust framework for exploring coreference resolution and modeling linguistic phenomena in a morphologically rich, pro-drop language like Turkish. This transition from corpus creation to structured data extraction bridges the gap between raw annotations and systematic analyses, laying the groundwork for our theoretical and computational studies. The following tables provide detailed descriptions of the extracted information, and the features derived from the dataset.
 
 \begin{table}
-  \centering
   \begin{tabular}{cc}
         & Information extracted from the annotated dialogs\\
       Raw data & The data which include information  about referents such as ids, spans,  tags,  relations, and etc.\\
@@ -71,6 +72,7 @@ To facilitate detailed analysis, we also derived a diverse set of features descr
 \end{longtable}
 
 \subsection{Data Filtering and Final Dataset Preparation}
+
 The initial dataset comprised a total of 6,144 observations. However, mentions referring to discourse participants (experiment participants) were excluded from the analysis. This decision was made because discourse participants play an asymmetrical role in dialog creation, primarily contributing to discourse planning and management, rather than being part of the core referential structure under investigation. Moreover, a substantial proportion of these mentions appeared in null form, which further limited their utility for analyzing explicit coreferential patterns. By excluding these mentions, we ensured that the dataset focused on referential expressions central to the experimental design.
 The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 3,767 observations and 17 features.
 
