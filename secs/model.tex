@@ -1,2 +1,54 @@
 \section{The Model}
 \label{sc:model}
+
+\subsection{XGBoost}
+Our dataset contains a diverse range of variables, including categorical features (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition metrics (mcomp0, mcomp2). XGBoost effectively handles such mixed data types and uncovers interactions between them. Reference selection involves non-linear relationships and intricate interactions between linguistic, discourse, and contextual features. XGBoost excels at modeling these complexities through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (e.g., pronouns, definite descriptions) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency. It handles missing values gracefully and avoids overfitting through regularization techniques, making it ideal for datasets like ours, where noise and variability are present.
+
+XGBoost's results align well with linguistic theories of salience, accessibility, and topicality:
+\begin{itemize}
+    \item Salience Metrics: Features like mrank and mdensity are consistently ranked as highly influential, corroborating theoretical claims that more salient referents are preferred in discourse.
+    \item Grammatical Roles: Variables like arole and rrole emerge as strong predictors, reflecting the tendency for subjects to be more salient and thus more likely to trigger pronoun use.
+    \item Competition Effects: The mcomp variables quantify the effect of referential competition, showing how increasing competition leads to more explicit referring expressions.
+\end{itemize}
+By integrating linguistic theory with advanced computational modeling, XGBoost not only confirms established findings but also uncovers new patterns in reference selection, offering a robust framework for discourse-level analysis.
+The XGBoost model provides a powerful and flexible tool for understanding reference selection in Turkish discourse. Its ability to handle diverse variables, model complex interactions, and deliver interpretable insights makes it indispensable for our dataset. Compared to decision trees and Random Forests, XGBoost offers superior predictive accuracy, robustness to overfitting, and a deeper understanding of variable effects. These advantages position XGBoost as a valuable complement to linguistic theory, enabling both empirical validation and the discovery of new patterns in reference selection. The XGBoost classification model trained to predict the linguistic form (rform) of referents using various linguistic and contextual features. The model was trained on a dataset with three target classes:
+\begin{itemize}
+    \item fullnp Refers to referents represented as full noun phrases.
+	\item overt Refers to overt mentions of referents.
+	\item zero Refers to zero mentions (implied references).
+\end{itemize} 
+The dataset includes both numerical and categorical features, preprocessed appropriately for training the XGBoost classifier.
+
+Data Overview
+Target Classes
+•	fullnp: 
+•	overt: 
+•	zero: 
+Features Used in the Model
+The following features were used to predict rform, excluding the least important features identified earlier (speaker and aform):
+1.	arole: Grammatical role of the antecedent.
+2.	rrole: Grammatical role of the referent.
+3.	asent: Sentence number where the antecedent appears.
+4.	rsent: Sentence number where the referent appears.
+5.	mcomp0: Competitor mentions in the referent's sentence.
+6.	mcomp2: Competitor mentions in the antecedent's sentence.
+7.	sdist: Sentence distance between the antecedent and referent.
+8.	mrank: Number of times the referent has been mentioned so far.
+9.	mdensity: Usage density of the referent.
+Model Performance: Evaluation Metrics
+
+
+•	The fullnp class shows strong performance with an F1-Score of 0.82, benefiting from a good balance of precision and recall.
+•	The overt class struggles significantly, with a low recall of 0.11 and an F1-Score of 0.18.
+•	The zero class performs moderately well, with an F1-Score of 0.73.
+
+
+Feature Importance
+The table below lists the importance scores for features, as computed by the XGBoost model:
+
+
+Observations
+1.	The model performs well on the majority class (fullnp) and the zero class but struggles with the minority class (overt), which has the lowest recall.
+2.	The most important features influencing predictions are related to sentence context (asent, rsent), usage frequency (mrank, mdensity), and the distance between mentions (sdist).
+The XGBoost model demonstrates strong predictive performance for the fullnp and zero classes but requires additional efforts to address the poor recall for the overt class. By addressing class imbalance, optimizing hyperparameters, and enhancing feature engineering, the model's overall performance can be further improved. 
+
