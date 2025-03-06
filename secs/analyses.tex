@@ -215,6 +215,18 @@ Based on previous work we formulated referential persistence measures mrank, mde
   \item Local Sentence-Based Density (mdensity\_s): Similar to mdensity\_m, but rather than counting mentions, it measures the proportion of sentences in a given window where the entity appears, which is akin to lexical cohesion tracking methods (Morris and Hirst, 1991).
 \end{itemize}
 
+\subsection{Distance Recency metrics}
+The measurement of distance and recency in referring expressions is a crucial component of discourse analysis, coreference resolution, and natural language processing (NLP). Understanding how entities are referred to across discourse helps in modeling coherence, salience, and entity accessibility. Several computational and linguistic metrics have been developed to quantify the distance between a referring expression and its antecedent. 
 
+Surface-based measures focus on the textual distance between referring expressions and their antecedents. Sentence Distance measures the number of sentences between the antecedent and the referring expression (Mitkov, 2002). Token Distance counts the number of words or tokens between the antecedent and the referring expression, a standard feature in coreference resolution models (Ng and Cardie, 2002). Mention Distance captures the number of intervening entity mentions between a referring expression and its antecedent, helping to track entity salience (Halliday & Hasan, 1976). Paragraph Distance sssesses whether a referent occurs in the same paragraph as its antecedent, an important factor in discourse segmentation (Hearst, 1994).
 
+Syntactic-based approaches consider grammatical structures and sentence-level dependencies. Syntactic Tree Distance measures the difference in depth between the antecedent and the referring expression within a syntactic tree (Charniak & Elsner, 2009).Grammatical Role Persistence evaluates whether an entity maintains the same grammatical role (e.g., subject-subject persistence) or shifts across discourse, which influences its accessibility (Kuno, 1976; Fox, 1987).
 
+Deep learning models such as the End-to-End Neural Coreference model (Lee et al., 2017) learn distance representations implicitly by optimizing entity linkage probabilities.
+
+Distance and recency metrics provide valuable insights into referent accessibility and discourse coherence. While surface-based and syntactic approaches offer interpretable and rule-based solutions, machine learning models integrate multiple features to improve resolution accuracy. Future research should explore hybrid models that combine linguistic insights with deep learning approaches for robust coreference resolution.
+
+\begin{itemize}
+  \item wdist: The number of words between the antecedent and referent
+  \item sdist The number of sentences between the antecedent and referent
+\end{itemize}
