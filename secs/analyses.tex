@@ -107,7 +107,7 @@ This asymmetry highlights the influence of role-specific tasks on the linguistic
 
 
 \subsection{Grammatical Roles of Referring Expressions}
-The grammatical role of referring expressions (REs) plays a crucial role in understanding reference. Referring expressions can occur in various grammatical roles, such as subjects, objects, or other syntactic positions (e.g., oblique, adjunct), and their distribution often interacts with factors such as the form of the expression, discourse salience, and competition.
+The grammatical role of referring expressions (REs) plays a crucial role in reference selection. Referring expressions can occur in various grammatical roles, such as subjects, objects, or other syntactic positions (e.g., oblique, adjunct), and their distribution often interacts with factors such as the form of the expression, discourse salience, and competition.
 
 The grammatical roles of referents were analyzed to identify their distribution across syntactic positions. The roles include objects (obj), subjects (subj), and subordinate subjects (s\_subj). Instances of possessives (poss) and unknown roles (unk) were excluded from the analysis due to their minimal frequency and limited relevance. The refined results are presented below:
 
@@ -215,7 +215,7 @@ Based on previous work we formulated referential persistence measures mrank, mde
   \item Local Sentence-Based Density (mdensity\_s): Similar to mdensity\_m, but rather than counting mentions, it measures the proportion of sentences in a given window where the entity appears, which is akin to lexical cohesion tracking methods (Morris and Hirst, 1991).
 \end{itemize}
 
-\subsection{Distance Recency metrics}
+\subsection{Recency metrics}
 The measurement of distance and recency in referring expressions is a crucial component of discourse analysis, coreference resolution, and natural language processing (NLP). Understanding how entities are referred to across discourse helps in modeling coherence, salience, and entity accessibility. Several computational and linguistic metrics have been developed to quantify the distance between a referring expression and its antecedent. 
 
 Surface-based measures focus on the textual distance between referring expressions and their antecedents. Sentence Distance measures the number of sentences between the antecedent and the referring expression (Mitkov, 2002). Token Distance counts the number of words or tokens between the antecedent and the referring expression, a standard feature in coreference resolution models (Ng and Cardie, 2002). Mention Distance captures the number of intervening entity mentions between a referring expression and its antecedent, helping to track entity salience (Halliday & Hasan, 1976). Paragraph Distance sssesses whether a referent occurs in the same paragraph as its antecedent, an important factor in discourse segmentation (Hearst, 1994).
@@ -230,3 +230,15 @@ Distance and recency metrics provide valuable insights into referent accessibili
   \item wdist: The number of words between the antecedent and referent
   \item sdist The number of sentences between the antecedent and referent
 \end{itemize}
+
+
+\subsection{Word Order}
+Word order is said to determine the form of the referring expression, particularly in morphologically rich and free-word-order languages such as Turkish. The positioning of a referring expression within a sentence or discourse impacts its salience, accessibility, and likelihood of being referenced again. Various linguistic and computational metrics have been proposed to quantify the effect of word order on reference selection. Positional metrics focus on the placement of a referring expression within a sentence or discourse and how it influences reference selection.
+Linear Position (Word Order Distance): Measures the absolute position of a referent in a sentence, such as subject-first versus object-first structures.
+Mention Order (First vs. Later Mention): Refers to the tendency for entities introduced earlier in discourse to be more salient and preferred in subsequent references (Gernsbacher & Hargreaves, 1988).
+Sentence Position Index: A normalized measure of how early or late a referent appears within a sentence, distinguishing between first-third and last-third placements.
+Word Order Variability Score:** Captures the flexibility of referring expressions’ placement in languages with free word order, providing insights into discourse structuring (Strunk et al., 2005).
+Word Order Entropy (WOE): Measures the variability in positioning of referring expressions across different contexts, particularly in free-word-order languages (Futrell et al., 2015).
+Positional Attention Weighting: Used in neural models to determine the influence of referent position in machine translation and coreference models (Vaswani et al., 2017).
+
+Word order influences reference selection through syntactic prominence, discourse coherence, and information structure. Computational and linguistic models incorporate linear position, syntactic role, information status, and discourse continuity to capture its effects. These metrics are particularly relevant for coreference resolution and NLP applications in free-word-order and morphologically rich languages. Future research should explore hybrid models that integrate syntactic, discourse, and deep learning-based approaches for a more comprehensive understanding of reference selection.
