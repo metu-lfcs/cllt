@@ -2,8 +2,8 @@
 \label{sc:model}
 
 \subsection{XGBoost}
-Our dataset contains a diverse range of variables, including categorical features (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition metrics (mcomp0, mcomp2). XGBoost effectively handles such mixed data types and uncovers interactions between them. Reference selection involves non-linear relationships and intricate interactions between linguistic, discourse, and contextual features. XGBoost excels at modeling these complexities through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (e.g., pronouns, definite descriptions) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency. It handles missing values gracefully and avoids overfitting through regularization techniques, making it ideal for datasets like ours, where noise and variability are present.
-
+Our dataset contains a diverse range of variables, including categorical features (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition metrics (mcomp0, mcomp2). We used XGBoost from the family of Gradient Boosting trees (Chen and Guestrin, 2016), which effectively handles such mixed data types and uncovers interactions between them. Reference selection involves non-linear relationships and intricate interactions between linguistic, discourse, and contextual features. XGBoost excels at modeling these complexities through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (e.g., pronouns, definite descriptions) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency. It handles missing values gracefully and avoids overfitting through regularization techniques, making it ideal for datasets like ours, where noise and variability are present.
+ 
 XGBoost's results align well with linguistic theories of salience, accessibility, and topicality:
 \begin{itemize}
     \item Salience Metrics: Features like mrank and mdensity are consistently ranked as highly influential, corroborating theoretical claims that more salient referents are preferred in discourse.
@@ -44,7 +44,7 @@ Model Performance: Evaluation Metrics
 
 
 Feature Importance
-The table below lists the importance scores for features, as computed by the XGBoost model:
+We conducted a feature importance analysis to explore  which variables contribute to reference selection and to what extent. The table below lists the importance scores for features, as computed by the XGBoost model:
 
 
 Observations
