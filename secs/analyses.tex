@@ -76,7 +76,7 @@ To facilitate detailed analysis, we also derived a diverse set of features descr
 The initial dataset comprised a total of 6,144 observations. However, mentions referring to discourse participants (experiment participants) were excluded from the analysis. This decision was made because discourse participants play an asymmetrical role in dialog creation, primarily contributing to discourse planning and management, rather than being part of the core referential structure under investigation. Moreover, a substantial proportion of these mentions appeared in null form, which further limited their utility for analyzing explicit coreferential patterns. By excluding these mentions, we ensured that the dataset focused on referential expressions central to the experimental design.
 The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 3,767 observations and 17 features.
 
-During preprocessing, we identified and removed observations with mentions having more than six competitor mentions in specific contexts (e.g., within the same sentence or neighboring sentences). These exclusions were necessary to address potential errors caused by sentence tokenization or punctuation issues during preprocessing. After applying these filters, the final dataset was reduced to 3,159 observations, ensuring a cleaner and more reliable dataset for subsequent analyses. This refinement step was critical to maintain data quality and eliminate noise, enabling a more accurate investigation of coreferential patterns in the dialog corpus.In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). The results are as follows:
+During preprocessing, we identified and removed observations with mentions having more than six competitor mentions in specific contexts (e.g., within the same sentence or neighboring sentences). These exclusions were necessary to address potential errors caused by sentence tokenization or punctuation issues during preprocessing. After applying these filters, the final dataset was reduced to 3,159 observations, ensuring a cleaner and more reliable dataset for subsequent analyses. This refinement step was critical to maintain data quality and eliminate noise, enabling a more accurate investigation of coreferential patterns in the dialog corpus.In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). The results are as follows Figure~\ref{fig:example} in our text.
 
 \begin{itemize}
   \item Full noun phrases (fullnp): 1,575 occurrences
@@ -84,9 +84,10 @@ During preprocessing, we identified and removed observations with mentions havin
   \item	Zero pronouns (zero): 1,158 occurrences
 \end{itemize}
 
+
+
 These results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
 This overall distribution highlights the varying degrees of referential explicitness in the dialogs and suggests that task-specific demands and shared context play a significant role in determining the choice of referring expression form.
-
 
 \subsection{The distribution of referring expressions according to role of the discourse participants}
 The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles (Mance 2018). In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are seated face-to-face, but a physical separator prevents them from seeing each other. This setup requires them to rely solely on verbal communication. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: the presenter, who has access to the target shape, provides instructions to the operator, who controls the mouse to manipulate the shapes but cannot see the target shape.
@@ -98,12 +99,33 @@ Given these role differences, we examined the distribution of referring expressi
   \item Zero pronouns (zero): Implicit pronouns that rely on contextual inference.
 \end{itemize}
 
-The results show distinct patterns based on participant roles:
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/Users/farukbuyutekin/Documents/GitHub/cllt/shared/figures/fig-unnamed-chunk-8-1.png}
+  \caption{The distribution of referring expressions according to role of the discourse participants}
+  \label{fig:taskrole}
+\end{figure}
+
+The results Figure\ref{fig:taskrole} show distinct patterns based on participant roles:
 \begin{itemize}
 \item Presenter: The presenter, whose task involves detailed instructions, produced the majority of full noun phrases (51.13\%). These explicit expressions likely help ensure clarity in describing the target shape and its components. The presenter also used zero pronouns in 35.64\% of their REs, likely relying on shared context established earlier in the dialog. Overt pronouns accounted for 13.24\% of their REs, likely for referencing previously mentioned entities.
 \item Operator: The operator, whose role is to follow the presenter's instructions and execute tasks, relied heavily on zero pronouns, which made up 49.36\% of their REs. This reflects the operator's dependence on the shared understanding established by the presenter's instructions. Full noun phrases accounted for 34.04\% of their REs, likely used when seeking clarification or confirming specific components of the task. Overt pronouns were used in 16.60\% of the operator's REs.
 \end{itemize}
 This asymmetry highlights the influence of role-specific tasks on the linguistic forms chosen in communication. The presenter's focus on planning and managing the task necessitates explicit references, while the operator, responding within an established context, relies more on implicit forms like zero pronouns. This difference underscores the interplay between task demands and language production in dialog-based interaction.
+
+\subsection{Correlation Analysis}
+Figure X presents a correlation matrix for the set of variables under investigation, visualized through color-coded and size-scaled circles. Positive correlations are shown in shades of blue, while negative correlations are shown in shades of red; darker colors and larger circles indicate stronger correlations (closer to ±1). Each variable correlates perfectly with itself along the diagonal, seen as dark-blue circles at correlation = 1.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/Users/farukbuyutekin/Documents/GitHub/cllt/shared/figures/fig-unnamed-chunk-5-1.png}
+  \caption{Correlation analysis of features}
+  \label{fig:corr}
+\end{figure}
+
+A finding is that the “mcomp” and “ecomp” variables form a distinct block of strong, positively correlated measures. In practical terms, this implies that these indicators move together—when one “mcomp/ecomp” variable increases, the others tend to increase as well. By contrast, the “mdensity” measures form another cohesive group, often showing strong negative correlations with the “mcomp/ecomp” block. This inverse relationship suggests that, in contexts where competition metrics (as captured by “mcomp/ecomp”) are higher, certain density metrics (as reflected in “mdensity\_a,” “mdensity\_as,” “mdensity\_m,” and “mdensity\_s”) tend to be lower, and vice versa. Beyond these two main clusters, several variables—such as aformq, aroleq, awo, rwo, asent, rsent, wdist, sdist, and mrank—exhibit smaller-scale correlations, indicating moderate relationships with each other and with the main blocks. These patterns highlight potential shared influences or underlying factors among these measures, although they appear less cohesive than the primary “mcomp/ecomp” and “mdensity” clusters.
+
+Overall, the correlation matrix reveals a set of relationships that may be driven by underlying dimensions within the data. The strong positive associations among the “mcomp/ecomp” variables, coupled with their inverse correlations to the “mdensity” group, provide a starting point for further investigation.
 
 
 \subsection{Grammatical Roles of Referring Expressions}
@@ -135,8 +157,14 @@ Referring expressions appearing in oblique or adjunct roles (e.g., prepositional
 Full noun phrases are often preferred in these roles to provide clarity, as oblique arguments are less predictable and less central to the discourse structure.
 \end{itemize}
 
-
 Full noun phrases are more likely to appear in object or oblique roles, where explicit disambiguation is often needed. They also occur in subject positions, particularly when competition in the discourse or antecedent sentence is high. Overt pronouns are frequently used in subject and object positions, serving as a balance between clarity and brevity. In subject roles, overt pronouns are typically used when the referent needs to be reactivated in the discourse. Zero pronouns predominantly occur in subject positions, where their omission is licensed by the syntactic structure and discourse salience. The frequent use of zero pronouns in subjects reflects the grammatical and pragmatic properties of Turkish as a pro-drop language.
+
+Following these descriptive statistics we conducted chi square tests to explore the relationships between grammatical role of the antecedent and the referent. 
+
+A Chi-square test of independence was conducted to examine the relationship between reference form (rform) and role (rrole). The results indicate a statistically significant relationship, \(\chi^2(8) = 81.001, p < .001\). The likelihood ratio test also yielded a significant result, \(\chi^2(8) = 88.050, p < .001\). To assess the strength of the association, the contingency coefficient was calculated as 0.168, and Cramér's V was 0.12. These values suggest a weak association between the two variables.
+
+A Chi-square test of independence was conducted to examine the relationship between reference form (rform) and antecedent role (rrole). The results indicate a statistically significant relationship, \(\chi^2(8) = 16.495, p = 0.03582\). The likelihood ratio test also yielded a significant result, \(\chi^2(8) = 16.505, p = 0.035696\). To assess the strength of the association, the contingency coefficient was calculated as 0.077, and Cramér's V was 0.054. These values suggest a very weak association between the two variables.
+
 
 
 
@@ -193,9 +221,29 @@ This analysis demonstrates how competition influences the selection of referring
 \subsubsection{Distribution of Referring Expressions Across Competitor Mentions (mcomp0)}
 To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms—full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero)—across competitor mentions (mcomp0) in the same sentence. Key descriptive statistics for each form are presented below:
 
-Table X
+
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/Users/farukbuyutekin/Documents/GitHub/cllt/shared/figures/fig-unnamed-chunk-19-1.png}
+  \caption{The distribution of referring expressions according to mcop0}
+  \label{fig:mcomp0}
+\end{figure}
+
+
 
 Based on the analysis, we make the following observations. Full noun phrases are the most frequent referring expression in competitive contexts, with a mean mcomp0 of 2.41 and a median of 2. The higher mean and wider spread (standard deviation = 1.51) suggest that full noun phrases are often used when competition increases, as they provide explicit referential clarity in ambiguous contexts.The slight positive skew (0.448) indicates that most values are concentrated at lower competition levels, but a portion extends toward higher values. On the other hand, overt pronouns show a lower mean mcomp0 of 1.78 and a median of 1, suggesting that overt pronouns are preferred in moderately competitive contexts. The distribution is more skewed (0.863) and kurtotic (0.354), reflecting a higher concentration of overt pronouns in low-competition sentences. Zero pronouns have a similar mean (1.74) and median (1) to overt pronouns, but with a slightly lower standard deviation (1.41). Their positive skew (0.873) and kurtosis (0.286) indicate that zero pronouns are predominantly used in contexts with low competition. This is consistent with their reliance on discourse salience and shared context.
+
+
+\subsubsection{Distribution of Referring Expressions Across Competitor Mentions (mcomp2)}
+To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms—full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero)—across competitor mentions (mcomp2) in the antecedent sentence. Key descriptive statistics for each form are presented below:
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/Users/farukbuyutekin/Documents/GitHub/cllt/shared/figures/fig-unnamed-chunk-32-1.png}
+  \caption{The distribution of referring expressions according to mcomp2}
+  \label{fig:mcomp2}
+\end{figure}
+
 
 \subsection{Referential Persistence and Topicality measures}
 Entity Grid Models (Barzilay & Lapata, 2008) measures entity distributions across sentences, including frequency and persistence.
