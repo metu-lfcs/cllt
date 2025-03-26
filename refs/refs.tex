@@ -1,13 +1,77 @@
 \documentclass{article}
 
-% \usepackage[a4paper](geometry)
-% \usepackage[utf8]{inputenc}%(only for the pdftex engine)
-\usepackage{hyperref}
-\usepackage[backend=biber, useprefix=true, style=apa, sortcites=false, sorting=nyt, uniquename=false, uniquelist=false, hyperref=true]{biblatex}
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+\usepackage[a4paper]{geometry}
+\usepackage[backend=biber, dashed=false, useprefix=true, style=apa, sortcites=false, sorting=nyt, uniquename=false, uniquelist=false, hyperref=false]{biblatex}
 \addbibresource{proposal.bib}
 
+\renewcommand*{\bibopenparen}{} 
+\renewcommand*{\bibcloseparen}{}
+\DeclareFieldFormat[article]{title}{\mkbibquote{#1}}
+\DeclareFieldFormat[book]{title}{#1} % Removes italics for book titles
+\DeclareFieldFormat[bookinbook]{title}{#1} % Removes italics for book-in-book titles
+\DeclareFieldFormat[incollection]{title}{#1} % Removes italics for titles in collections
+\DeclareFieldFormat[article]{journaltitle}{#1} % Removes italics for journal titles
+\renewcommand*{\finalnamedelim}{%
+  \ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+  \addspace\bibstring{}\space}
+
+
+\renewcommand{\labelnamepunct}{\addspace}
+
+\DeclareDelimFormat[bib]{finalnamedelim}{%
+  \ifthenelse{\value{listcount}>\maxprtauth}
+    {}
+    {\ifthenelse{\value{liststop}>2}
+       {\finalandcomma\addspace\bibstring{}\space}
+       {\addspace\bibstring{}\space}}}
+
+\DeclareDelimFormat[bib]{finalnamedelim:apa:family-given}{%
+  \ifthenelse{\value{listcount}>\maxprtauth}
+    {}
+    {\ifthenelse{\ifcurrentname{groupauthor}\AND%
+                 \value{liststop}=2}
+     {\addspace\bibstring{}\space}
+     {\finalandcomma\addspace\bibstring{}\space}}}
+
+\usepackage{xpatch}
+\xpatchbibdriver{article}
+  {\usebibmacro{title}%
+   \newunit}
+  {\usebibmacro{title}%
+   \printunit{\addcomma\space}}
+  {}
+  {}
+
+\AtEveryBibitem{\clearfield{number}}
+
+\DeclareFieldFormat[article]{volume}{\apanum{#1}}
+
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\space}%
+  \iffieldundef{series}
+    {}
+    {\newunit
+     \printfield{series}%
+     \setunit{\addspace}}%
+  \usebibmacro{volume+number+eid}%
+  \setunit{\addspace}%
+  \usebibmacro{issue}%
+  \setunit{\addcolon\space}%
+  \usebibmacro{issue}%
+  \newunit}
+
+\DeclareFieldFormat{apadate}{%
+  \ifboolexpr{ test {\ifdatecirca} or test {\ifdateuncertain} }
+    {\mkbibbrackets{#1}}
+    {#1.}}
+
+\DeclareFieldFormat[thesis]{title}{#1} % Removes italics from thesis titles
 
 \begin{document}
+blah
 \nocite{*}
 \printbibliography
 \end{document}
