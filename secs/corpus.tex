@@ -1,62 +1,29 @@
 \section{Corpus}
 \label{sc:corpus}
 
-Coreference annotation is essential for understanding the function and
-properties of referring expressions. While significant progress has
-been achieved for widely studied languages like English and German,
-low-resourced languages, such as Turkish, still lack sufficient
-theoretical work and annotated datasets. Thanks to its rich
-inflectional morphology and extensive use of phonologically null
-referring expressions, Turkish poses some challenges for existing
-annotation schemes, mainly designed for well-studied languages that
-lack these properties. We aim to address these challenges by proposing
-a novel coreference annotation scheme tailored for Turkish and similar
-low-resourced languages. The scheme accommodates overt noun phrases,
-morphological agreement markers, and null forms.
+Coreference annotation is essential for understanding the function and properties of referring expressions. While significant progress has been achieved for widely studied languages like English and German, low-resourced languages, such as Turkish, still lack sufficient theoretical work and annotated datasets. Thanks to its rich inflectional morphology and extensive use of phonologically null referring expressions, Turkish poses some challenges for existing annotation schemes, mainly designed for well-studied languages that lack these properties. We aim to address these challenges by proposing a novel coreference annotation scheme tailored for Turkish and languages with similar properties. The scheme accommodates overt noun phrases, morphological agreement markers, and null forms.
+
+The important aspects of the present corpus are:
+
+\ex.
+\a. situated dialogs
+\b. natural setting
+\b. goal-directed communication
+\b. null elements
+
 
 \subsection{Basic Terminology}
 
-Coreference is a key component of textual cohesion, where linguistic
-elements depend on previously mentioned items for interpretation.
-Reference can be exophoric (pointing outside the text) or endophoric
-(pointing within the text). Endophora is further categorized into
-anaphora (backward-looking reference) and cataphora (forward-looking
-reference). Anaphora can take multiple forms, including lexical noun
-phrases, pronominal anaphora (e.g., pronouns), and zero anaphora,
-which are particularly challenging as they are not textually realized
-but inferred from the context or licensed by various grammatical
-devices. Coreference chains emerge when multiple expressions refer to
-the same entity, providing the foundation for annotation guidelines.
+Coreference is a key component of textual cohesion, where linguistic elements depend on previously mentioned items for interpretation. Reference can be exophoric (pointing outside the text) or endophoric (pointing within the text). Endophora is further categorized into anaphora (backward-looking reference) and cataphora (forward-looking reference). Anaphora can take multiple forms, including lexical noun phrases, pronominal anaphora (e.g., pronouns), and zero anaphora, which are particularly challenging as they are not textually realized but inferred from the context or licensed by various grammatical devices. Coreference chains emerge when multiple expressions refer to the same entity, providing the foundation for annotation guidelines.
 
 \subsection{Related Work}
 
 % TODO: Citations 
-Coreference annotation schemes began with the Message Understanding
-Conference (MUC), followed by the ACE Program and
-linguistically-oriented proposals like MATE/GNOME, which introduced
-bridging relations. OntoNotes, ARRAU, and PoCoS schemes expanded
-annotation coverage to multiple languages and genres. Psychological
-approaches, such as RefLex, further integrated coreference into
-broader frameworks like information status. Various corpora have
-emerged for English, German, Spanish, and other languages, including
-OntoNotes, AnCora, and ParCorFull. However, Turkish remains
-underrepresented, with the Marmara Turkish Coreference Corpus being
-the only notable effort. It lacks comprehensive treatment of
-morphological and null elements, limiting its utility for coreference
-resolution. Computational work in Turkish has relied on rule-based,
-classical machine learning, and limited neural methods, all
-constrained by data sparsity.
+Coreference annotation schemes began with the Message Understanding Conference (MUC), followed by the ACE Program and linguistically-oriented proposals like MATE/GNOME, which introduced bridging relations. OntoNotes, ARRAU, and PoCoS schemes expanded annotation coverage to multiple languages and genres. Psychological approaches, such as RefLex, further integrated coreference into broader frameworks like information status. Various corpora have emerged for English, German, Spanish, and other languages, including OntoNotes, AnCora, and ParCorFull. However, Turkish remains underrepresented, with the Marmara Turkish Coreference Corpus being the only notable effort. It lacks comprehensive treatment of morphological and null elements, limiting its utility for coreference resolution. Computational work in Turkish has relied on rule-based, classical machine learning, and limited neural methods, all constrained by data sparsity.
 
 \subsection{Genre Selection}
 
-Most coreference corpora are based on non-spontaneous texts like news,
-articles, and stories (Uryupinaet al. 2020). Our aim was to work on
-spontenous speech, therefore we chose to annotate situated dialogs
-incorporating a goal-directed communication (more below). The language
-in this genre exhibits certain features. The utterances/sentences are
-relatively short and grammatically less complicated compared to the
-genres like news and articles. Speakers might often produce
-ungrammatical forms and add disfluencies, which is associated with
+Most coreference corpora are based on non-spontaneous texts like news, articles, and stories (Uryupinaet al. 2020). Our aim was to work on spontenous speech, therefore we chose to annotate situated dialogs incorporating a goal-directed communication (more below). The language in this genre exhibits certain features. The utterances/sentences are relatively short and grammatically less complicated compared to the genres like news and articles. Speakers might often produce ungrammatical forms and add disfluencies, which is associated with
 cognitive load and planning.
 
 Our decision to use situated dialogs as our texts has several reasons. Firstly, situated dialogs provide rich contextual information, including the nature of the task, the setting, the discourse participants, the entities in the physical context, and the shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
@@ -72,7 +39,6 @@ As a result of our evaluation of various annotation tools, we decided to use Lab
 
 \subsection{Training the Annotators}
 We hired three graduate students, all native speakers of Turkish with the necessary linguistic background. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
-
 
 \subsection{Annotation Scheme Development}
 We evaluated available schemes and found that they were lacking the devices that are required for the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced Turkic languages and other similar languages which frequently utilize null elements. Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows (deemter2000coreferring): "$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
@@ -127,6 +93,7 @@ Ali is waiting for Ayşe. They will come together.
 
 Null elements: Turkish is a pro drop language, where zero pronouns are abundant in both spoken and written text, and get involved in coreference chains. In cases where a null markable has an overt morphosyntactic agreement like a verbal inflection or a possessive suffix, we annotated the corresponding suffix in lieu of the markable itself. However, when it comes to null objects there is no overt agreement correlate.  It is still a matter of discussion how to treat such cases in annotation. For instance, Pradhan et al. (2012) inserted a small *pro* into the  place the null element is omitted, but the detection of the correct place is also problematic on its own. We employed a convention of marking the space character just before the head predicate to represent a dropped object. The information concerning both types of null anaphora is recovered during post-processing, abstracting away from the conventions we employed in the annotation process.
 In summary the following cases should be considered during coreference annotation:
+
 \begin{itemize}
   \item Embedded Mentions: Annotating embedded noun phrases and coordinated structures.
   \item Appositives: Treating appositive phrases as part of nominal expressions.
