@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}%(only for the pdftex engine)
 %\RequirePackage[no-math]{fontspec}[2017/03/31]%(only for the luatex or the xetex engine)
-\usepackage[small]{dgruyter}
+% \usepackage[small]{dgruyter}
 \usepackage{microtype}
 \usepackage{linguex}
 \usepackage{amsmath}
@@ -13,44 +13,63 @@
 
 % Local packages 
 
-\usepackage[backend=biber, useprefix=true, style=apa, sortcites=false,
+\usepackage{csquotes}
+
+%% bibliography and citations
+\usepackage[useprefix=true, style=apa, sortcites=false,
 sorting=nyt, uniquename=false, uniquelist=false, backend=biber,
 hyperref=true]{biblatex}
 \addbibresource{bib/cllt.bib}
+\newcommand{\posscite}[1]{\citeauthor{#1}'s~(\citeyear{#1})}
+
+%% collaboration
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[colorinlistoftodos,
+prependcaption,
+textsize=tiny,
+backgroundcolor=green,
+textwidth=120pt]{todonotes}
+\usepackage{verbatim}
 
 \begin{document}
 
-  \articletype{...}
+\listoftodos
 
-  \author*[1]{...}
-  \author[2]{...}
-  \author[1]{...} 
-  \runningauthor{...}
-  \affil[1]{...}
-  \affil[2]{...}
+%   \articletype{...}
+% 
+%   \author*[1]{...}
+%   \author[2]{...}
+%   \author[1]{...} 
+%   \runningauthor{...}
+%   \affil[1]{...}
+%   \affil[2]{...}
   \title{A model for reference in dialogs}
-  \runningtitle{...}
-  \subtitle{...}
-  \abstract{
-
-  This research explores how speakers choose among various referring expressions—such as definite/indefinite descriptions, demonstratives, overt pronouns, and null pronouns—by examining the interplay of linguistic, cognitive, and contextual factors. Existing theories (Givón's topicality hierarchy, Gundel et al.'s Givenness Hierarchy, Ariel's Accessibility Scale, Centering Theory) are shown to have notable gaps, including an overemphasis on sentence-internal analysis and limited applicability in dialogic and cross-linguistic contexts. Focusing on Turkish, a pro-drop language with rich morphology and flexible word order, the study develops a specialized annotation scheme and a coreference dataset from real puzzle-solving dialogs. Statistical and machine learning analyses (particularly XGBoost) reveal that grammatical accessibility, competition among referents, and discourse-level factors significantly shape reference selection. The Mental Salience Framework further integrates these findings, offering a theoretical and computational lens that underscores the importance of both linguistic and pragmatic dimensions in reference choice.
-
-  }
-  \keywords{...}
-  \classification[PACS]{...}
-  \communicated{...}
-  \dedication{...}
-  \received{...}
-  \accepted{...}
-  \journalname{...}
-  \journalyear{...}
-  \journalvolume{..}
-  \journalissue{..}
-  \startpage{1}
-  \aop
-  \DOI{...}
+%   \runningtitle{...}
+%   \subtitle{...}
+%   \abstract{
+% 
+%   This research explores how speakers choose among various referring expressions—such as definite/indefinite descriptions, demonstratives, overt pronouns, and null pronouns—by examining the interplay of linguistic, cognitive, and contextual factors. Existing theories (Givón's topicality hierarchy, Gundel et al.'s Givenness Hierarchy, Ariel's Accessibility Scale, Centering Theory) are shown to have notable gaps, including an overemphasis on sentence-internal analysis and limited applicability in dialogic and cross-linguistic contexts. Focusing on Turkish, a pro-drop language with rich morphology and flexible word order, the study develops a specialized annotation scheme and a coreference dataset from real puzzle-solving dialogs. Statistical and machine learning analyses (particularly XGBoost) reveal that grammatical accessibility, competition among referents, and discourse-level factors significantly shape reference selection. The Mental Salience Framework further integrates these findings, offering a theoretical and computational lens that underscores the importance of both linguistic and pragmatic dimensions in reference choice.
+% 
+%   }
+%   \keywords{...}
+%   \classification[PACS]{...}
+%   \communicated{...}
+%   \dedication{...}
+%   \received{...}
+%   \accepted{...}
+%   \journalname{...}
+%   \journalyear{...}
+%   \journalvolume{..}
+%   \journalissue{..}
+%   \startpage{1}
+%   \aop
+%   \DOI{...}
+% 
 
 \maketitle
+
+
 
 \input{secs/intro.tex}
 \input{secs/litrev.tex}
@@ -59,6 +78,7 @@ hyperref=true]{biblatex}
 \input{secs/analyses.tex}
 \input{secs/model.tex}
 \input{secs/disco.tex}
+
 
 \begin{acknowledgement}
   ...
