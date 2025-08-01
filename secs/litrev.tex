@@ -1,4 +1,4 @@
-\section{Previous Work}
+\section{Features explored}
 \label{sc:litrev}
 
 
@@ -15,7 +15,6 @@ whether there is any effect on its persistence.
 accessibility prediction oluyor. Sonrasinda da factor'ler uzerinden her bir
 factor'un literaturdeki yerini ve hemen ardindan bizim bu faktor icin nasil
 metric'ler kullandigimizi aciklayabiliriz.}
-
 \todo{zero subj ile obj'lara ayri bir bakalim}
 \todo{global topicality icin tum metindeki frekansina da bakabilir miyiz?}
 \todo{\cite[62--3]{ariel-2001-accessibility} discusses the zero/overt issue.}
@@ -24,60 +23,32 @@ metric'ler kullandigimizi aciklayabiliriz.}
 discusssion over these distinctions.}
 
 
-The accounts of referential choice can be broadly categorized into two main approaches:
-\textit{mapping} and \textit{inferential}.\footnote{\cite{arnold-zerkle-2019-why}, make a
-  similar distinction between what they call \textquote{pragmatic selection models} and
-  \textquote{rational models}. The reason we diverge from their terminology is that no
-account of referential choice is indifferent to \emph{pragmatics} and all accounts thrive
-to explain the \emph{selection} of referential form.}
+The accounts of referential choice can be broadly categorized into two main
+approaches: \textit{mapping} and
+\textit{inferential}.\footnote{\cite{arnold-zerkle-2019-why}, make a similar
+  distinction between what they call \enquote{pragmatic selection models} and
+\enquote{rational models}. The reason we diverge from their terminology is that
+no account of referential choice is indifferent to \emph{pragmatics} and all
+accounts thrive to explain the \emph{selection} of referential form.}
+%
+Mapping approaches posit a correspondence between some sort of status of the
+referent and the form of the referring expression used by the speaker. The
+nature of this status varies between different accounts. Cognitive approaches,
+most notably \textcite{prince-1981-taxonomy, givon-1983-introduction,
+gundel-etal-1993-cognitive, chafe-1994-discourse, ariel-1990-accessing}, take
+the relevant status of a referent to be a non-linguistic mental representation
+associated with the referent entity, where the representations are usually
+ordered along a scale of activation or accessibility (e.g.\ the Familiarity
+Scale of \cite{prince-1981-taxonomy}, the Givenness Scale of
+\cite{gundel-etal-1993-cognitive}, which is an elaboration of the former, and
+Accessibility Scale of \cite{ariel-1990-accessing}.)\footnote{More discourse structure
+oriented computational approaches like, for instance, Centering Theory
+\parencite{grosz-etal-1995-centering} can also be considered as mapping accounts,
+as it thrives on the ordering of candidate entities that can be referred to in
+an utterance, where the highest ordered candidate is referred to with a pronoun.
+What differentiates Centering from the above approaches is its determining
+factors being more structural and formal than psychological.}
 
-The key idea behind mapping approaches is the correspondence between a
-\enquote{status} of a referent and the form of the expression used to refer to
-it. Accounts differ in the nature of \enquote{status}. On one hand there are
-cognitive approaches that take the status of a referent to be the degree of
-activation of the referent in the addressee's mind, as assumed by the speaker
-\parencite{prince-1981-taxonomy,givon-1983-introduction,chafe-1994-discourse,ariel-1990-accessing,},
-and on the other hand there are more linguistically oriented approaches that
-concentrate on the structural and formal factors influencing referential choice
-\parencite{gundel-etal-1993-cognitive, grosz-etal-1995-centering}.
-
-
-Mapping approaches focus on the relationship between linguistic forms and their
-referential functions, often emphasizing the role of syntactic and semantic properties in
-determining which referring expression is chosen. These approaches typically rely on the
-idea that speakers have a set of linguistic forms at their disposal, and they select the
-most appropriate form based on the properties of the referent and the context in which it
-is being referred to. For example, a speaker might choose a definite description (e.g.,
-\textit{the dog}) when the referent is known to the listener and is uniquely
-identifiable, while an indefinite description (e.g., \textit{a dog}) might be used when
-the referent is not known or is one of many possible candidates. Mapping approaches often
-draw on principles of information structure, such as the distinction between given and new
-information, to explain how speakers select referring expressions that are appropriate for
-the communicative context.
-
-
-The task at hand in case of Centering Theory, then, is to define the partial
-ordering of forward looking centers of an utterance.
-
-
-\cite[337]{bach-1998-review} nicely describes the rational paradigm: \enquote{The obvious alternative is that the
-different degrees of accessibility associated with different types of referring
-expressions are not encoded at all and that the correlation is instead a by-
-product of the interaction between semantic information that *is* encoded by
-these expressions and general facts about rational communication.}
-
-
-The common denominator of the major accounts of referential choice is the
-following paradigm: When speakers intend to refer to an entity, they select a
-referential form that they find congruent to the level of activation of the
-entity in their addressee's mind. The more activated they consider the entity to
-be in their addressee's mind, the more attenuated a form they select for
-referring to it. Authors, though, differ on what decides on the level of
-activation.
-
-Familiarity scale of \cite{prince-1981-taxonomy}, Givennes Scale of
-\cite{gundel-etal-1993-cognitive}, which is an elaboration of the former, Accessibility Scale
-\cite{ariel-1990-accessing}.
 
 An influential approach to referential form is to claim that speakers pick their
 referential forms on the basis of the cognitive status of the referent that they
@@ -99,6 +70,61 @@ referent in the addressee's mind as perceived by the speaker.
 
 \cite{ariel-2001-accessibility} takes accessibility to be a \enquote{complex
 psychological concept}.
+
+Mapping approaches focus on the relationship between linguistic forms and their
+referential functions, often emphasizing the role of syntactic and semantic properties in
+determining which referring expression is chosen. These approaches typically rely on the
+idea that speakers have a set of linguistic forms at their disposal, and they select the
+most appropriate form based on the properties of the referent and the context in which it
+is being referred to. For example, a speaker might choose a definite description (e.g.,
+\textit{the dog}) when the referent is known to the listener and is uniquely
+identifiable, while an indefinite description (e.g., \textit{a dog}) might be used when
+the referent is not known or is one of many possible candidates. Mapping approaches often
+draw on principles of information structure, such as the distinction between given and new
+information, to explain how speakers select referring expressions that are appropriate for
+the communicative context.
+
+
+The task at hand in case of Centering Theory, then, is to define the partial
+ordering of forward looking centers of an utterance.
+
+Accessiblity of the referent as a non-linguistic mental representation of the
+entity the reference is made to \cite[188-9]{arnold-2010-speakers}.
+
+The alternative to the mapping approach is the inferential approach, which does
+not attribute to referential expressions any inherent function of guiding the
+hearer in reference resolution. This approach, as nicely put by
+\cite[337]{bach-1998-review}, holds \enquote{that the different degrees of
+  accessibility associated with different types of referring expressions are not
+  encoded at all and that the correlation is instead a by-product of the
+  interaction between semantic information that \emph{is} encoded by these
+expressions and general facts about rational communication.} The paradigm is
+based on the Quantity Maxim of \textcite{grice-1975-logic}. The Ratianal Speech Act
+models of reference production TODO and coherence-based Bayesian models
+\parencite{kehler-etal-2008-coherence,kehler-rohde-2013-probabilistic} are
+typical examples of the inferential paradigm.
+
+In the present paper we do not take a stance on which model is better (see
+\cite{arnold-zerkle-2019-why, orita-etal-2021-informativity} for comparative
+reviews). Instead, we focus on determining the relative weights of certain
+features that are utilized in both approaches. In the rest of this section we
+discuss these features in turn.
+
+
+% \enquote{The obvious alternative is that the different degrees of accessibility
+%   associated with different types of referring expressions are not encoded at
+%   all and that the correlation is instead a by-product of the interaction
+%   between semantic information that \emph{is} encoded by these expressions and
+% general facts about rational communication.}
+
+The common denominator of the major accounts of referential choice is the
+following paradigm: When speakers intend to refer to an entity, they select a
+referential form that they find congruent to the level of activation of the
+entity in their addressee's mind. The more activated they consider the entity to
+be in their addressee's mind, the more attenuated a form they select for
+referring to it. Authors, though, differ on what decides on the level of
+activation.
+
 
 In this cognitive status based perspective the main research question of the
 present paper boils down to studying the factors that determine the cognitive
