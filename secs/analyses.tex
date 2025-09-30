@@ -1,6 +1,7 @@
-Current research on reference often analyzes mostly individual factors that affect the selection of referring expressions. Although these studies have single-handedly highlighted the influence of discourse features on referential choices, a more thorough understanding requires examining the complex interaction between them. By integrating analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and syntactic positioning, this chapter aims to reveal how each dimension — individually and in combination — shapes referential form choice in situated dialogs. The following sections present the results of these analyses.
+\section{Results}
+Current research on reference often analyzes mostly individual factors that affect the selection of referring expressions. Although these studies have single-handedly highlighted the influence of discourse features on referential choices, a more thorough understanding requires examining the complex interaction between them. By integrating analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and sentential positioning, this section reveals how each dimension — individually and in combination — shapes referential form choice in situated dialogs. 
 
-The initial dataset comprised a total of 5732 observations. In this study, each \textit{observation} corresponds to a single instance of referential expression production within the corpus. Specifically, an observation is defined as a collection of:
+Here, each \textit{observation} corresponds to a single instance of referential expression production within dialogs. Specifically, an observation is defined as a collection of:
 
 \begin{itemize}
     \item the referring expression (i.e., full noun phrase, overt pronoun, or zero pronoun),
@@ -14,7 +15,8 @@ Therefore, each observation captures a complete referential act within a dialog,
 
 %The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 2796 observations and 27 features.
 
-In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). The results are as follows:
+In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). 
+The initial dataset comprised a total of 5732??? observations. When we focus only on the mentions referring to discourse participants, there remained XXXX. The distribution of remaining mentions are as follows:
 
 \begin{itemize}
 \item Full noun phrases (fullnp): 1375 occurrences
@@ -24,28 +26,33 @@ In the dataset, we analyzed the overall distribution of referring expressions (R
 
 The distribution of referring expression forms in our dataset was not uniform. Full noun phrases (n = 1375, 49\%), zero pronouns (n = 978, 35\%), and overt pronouns (n = 443, 16\%) showed substantial differences in frequency. 
 
-These results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
+When mentions of participants are removed, the results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
 
 \section{The task role of the discourse participants}
-The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \citep{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: the presenter, who has access to the target shape, provides instructions to the operator, who controls the mouse to manipulate the shapes but cannot see the target shape. Given these role differences, we examined the distribution of referring expressions (REs) produced by each participant type.
+The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \citep{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: 
+
+The presenter has access to the target shape, provides instructions to operator.
+The operator controls the mouse to manipulate the shapes but cannot see the target shape. 
+
+Given these role differences, we examined the distribution of referring expressions (REs) produced by each participant type.
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=\linewidth]{figures/speakerrole.png}
-    \caption{Speaker role}
+    \caption{Speaker roles and distribution of referring expression forms}
     \label{fig:speakerrole}
 \end{figure}
 
-The results show distinct patterns based on participant roles:
+As seen in the figure, the results show distinct patterns based on participant roles:
 \begin{itemize}
-\item Presenter: The presenter, whose role involves giving detailed instructions, produced the majority of full noun phrases (51\%). These explicit expressions likely help ensure clarity in describing the target shape and its components. The presenter also used zero pronouns in 33\% of their REs, likely relying on shared context established earlier in the dialog. Overt pronouns accounted for 16\% of their REs, likely for referencing previously mentioned entities.
-\item Operator: The operator, whose role is to follow the presenter's instructions and execute them, relied heavily on zero pronouns, which made up 51\% of their REs. This reflects the operator's dependence on the shared understanding established by the presenter's instructions. Full noun phrases accounted for 32\% of their REs, likely used when seeking clarification or confirming specific components of the task. Overt pronouns were used in 17\% of the operator's REs.
+\item The presenter, whose role involves giving detailed instructions, produced the majority of full noun phrases (51\%). These explicit expressions likely help ensure clarity in describing the target shape and its components. The presenter also used zero pronouns in 33\% of their REs, likely relying on shared context established earlier in the dialog. Overt pronouns accounted for 16\% of their REs, likely for referencing previously mentioned entities.
+\item The operator, whose role is to follow the presenter's instructions and execute them, relied heavily on zero pronouns, which made up 51\% of their REs. This reflects the operator's dependence on the shared understanding established by the presenter's instructions. Full noun phrases accounted for 32\% of their REs, likely used when seeking clarification or confirming specific components of the task. Overt pronouns were used in 17\% of the operator's REs.
 \end{itemize}
 
 This asymmetry highlights the influence of role-specific tasks on the linguistic forms chosen in communication. The presenter's focus on planning and managing the task necessitates explicit references, while the operator, responding within an established context, relies more on implicit forms like zero pronouns. This difference underscores the interplay between task demands and language production in dialog-based interaction.
 
 \subsection{Turn-Taking and Referential Form}
-Turn-taking is a fundamental characteristic of conversational interaction and has been shown to shape linguistic choices in real time. As speakers alternate turns, they must manage referential continuity to ensure successful communication. Prior research suggests that turn boundaries introduce discourse discontinuities which may affect the accessibility of referents and, consequently, the form of referring expressions. Specifically, speakers tend to use reduced forms such as overt and zero pronouns when maintaining reference within the same turn, where discourse coherence and topicality are preserved. In contrast, referential expressions produced across turn boundaries, particularly when the interlocutor intervenes or when discourse continuity is disrupted, are more likely to take the form of full noun phrases to re-establish referent identity for the listener. The current analysis aims to investigate how referring expression forms (full noun phrases, overt pronouns, and zero pronouns) are distributed across different turn-taking contexts, with particular attention to the distinction between turns based on sentential and mention boundaries. We defined two features to capture turn-taking patterns in relation to referring expressions, namely sentence and mention level features.
+Turn-taking has been shown to shape linguistic choices in real-time conversational interaction ???. As speakers alternate turns, they must manage referential continuity to ensure successful communication. Prior research suggests that turn boundaries introduce discourse discontinuities which may affect the accessibility of referents and, consequently, the form of referring expressions. Specifically, speakers tend to use reduced forms such as overt and zero pronouns when maintaining reference within the same turn, where discourse coherence and topicality are preserved. In contrast, referential expressions produced across turn boundaries, particularly when the interlocutor intervenes or when discourse continuity is disrupted, are more likely to take the form of full noun phrases to re-establish referent identity for the listener. The current analysis aims to investigate how referring expression forms (full noun phrases, overt pronouns, and zero pronouns) are distributed across different turn-taking contexts, with particular attention to the distinction between turns based on sentential and mention boundaries. We defined two features to capture turn-taking patterns in relation to referring expressions, namely sentence and mention level features.
 
 \subsubsection{Turn-Taking at Sentence Level}
 The distribution of referring expression forms varied systematically as a function of turn-taking at the sentence level (Table~\ref{tab:tt_sentence_rform}). Full noun phrases were more likely to be produced at the beginning of new speaker turns compared to overt and zero pronouns, whereas reduced forms were generally favored in same-turn contexts.
@@ -103,21 +110,22 @@ We analyzed the relationship between \texttt{aform} (full noun phrases, overt pr
     \end{tabular}     
 \end{table}
 
-Table~\ref{tab:aform_rform} shows the distribution of referring expression forms as a function of antecedent form. When the antecedent was a full noun phrase, the referent was also most likely to be realized as a full noun phrase (1033 instances), although a notable number of cases shifted to zero pronouns (322 instances). When the antecedent was an overt pronoun, referents were more evenly distributed across full noun phrases (109 instances), overt pronouns (114 instances), and zero pronouns (172 instances). Similarly, antecedents that were zero pronouns often led to full noun phrase referents (233 instances) or remained as zero pronouns (484 instances). Overall, while there is a tendency for form continuity between antecedents and referring expressions, shifts — especially toward zero pronouns — were frequent, suggesting flexible referential strategies in discourse.    
+Table~\ref{tab:aform_rform} shows the distribution of referring expression forms as a function of antecedent form. When the antecedent was a full noun phrase, the referent was also most likely to be realized as a full noun phrase (1033 instances), although a notable number of cases shifted to zero pronouns (322 instances). When the antecedent was an overt pronoun, mentions were more evenly distributed across full noun phrases (109 instances), overt pronouns (114 instances), and zero pronouns (172 instances). Similarly, antecedents that were zero pronouns often led to full noun phrase referents (233 instances) or remained as zero pronouns (484 instances). Overall, while there is a tendency for form continuity between antecedents and referring expressions, shifts — especially toward zero pronouns — were frequent, suggesting flexible referential strategies in discourse.    
 
 A Pearson's Chi-squared test revealed a highly significant association between antecedent form (\texttt{aform}) and referring expression form (\texttt{rform}), $\chi^2$(4) = 498.96, p < .05. The strength of the association was close to moderate (Cramér's V = 0.299; Contingency Coefficient = 0.389), indicating that the form of the antecedent plays a meaningful role in shaping the form of subsequent referring expressions, with both form continuity and form shifts being characteristic features of discourse reference patterns.
 
 
 \subsection{Grammatical Role}
-To understand the relationship between the referential form of grammatical role of referring expressions, and we conducted a Pearson's Chi-squared test along with additional visualizations. Below are the results and interpretations.
+To understand the relationship between the referential form of grammatical role of referring expressions, we conducted a Pearson's Chi-squared test along with additional visualizations.
 
 \subsubsection{Grammatical Role of the Antecedent} 
-We explored the relationship between \texttt{arole} (\texttt{obj}: object,
+First, we explored the relationship between \texttt{arole} (\texttt{obj}: object,
 \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
+
 \begin{table}[ht]
     \centering
     \caption{Distribution of grammatical roles across referential forms}
-    \label{tab:roles_by_form_updated}
+    \label{tab:roles_by_form}
     \begin{tabular}{lccccc}
     \toprule
              & \texttt{obj} & \texttt{poss} & \texttt{s\_obj} & \texttt{s\_subj} & \texttt{subj} \\
@@ -134,9 +142,10 @@ A Pearson's Chi-squared test revealed a statistically significant association be
 
 \subsection{Grammatical Role of the Referring Expression}   
 We also investigated the relationship between \texttt{rrole} (\texttt{subj}: subject)\texttt{obj}: object, \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns). 
+
 \begin{table}[ht]
     \centering
-    \caption{Cross-tabulation of Referring Expression Form (\texttt{\texttt{rform}}) and Grammatical Role of the Referent (\texttt{\texttt{rrole}})}
+    \caption{Cross-tabulation of Referring Expression Form (\texttt{\texttt{rform}}) and Grammatical Role of the Mention (\texttt{\texttt{rrole}})}
     \label{tab:rform_rrole}
     \begin{tabular}{lrrrrr}
     \toprule
@@ -149,14 +158,14 @@ We also investigated the relationship between \texttt{rrole} (\texttt{subj}: sub
     \end{tabular} 
 \end{table}
 
-Table~\ref{tab:rform_rrole} presents the distribution of referring expression forms across different grammatical roles of the referent. Full noun phrases were most frequently used when the referent served as an object (745 instances) or a possessor (344 instances), while zero pronouns were common for both objects (456 instances) and possessors (308 instances). Overt pronouns appeared less frequently across all roles but showed a relatively higher presence for objects (266 instances) and subjects (87 instances). Overall, the grammatical role of the referent showed some influence on the choice of referring expression form, with objects and possessors being the most prominent roles for all forms.    
+Table~\ref{tab:rform_rrole} presents the distribution of referring expression forms across different grammatical roles of the referents. Full noun phrases were most frequently used when the referent served as an object (745 instances) or a possessor (344 instances), while zero pronouns were common for both objects (456 instances) and possessors (308 instances). Overt pronouns appeared less frequently across all roles but showed a relatively higher presence for objects (266 instances) and subjects (87 instances). Overall, the grammatical role of the referent showed some influence on the choice of referring expression form, with objects and possessors being the most prominent roles for all forms.    
 
 A Pearson's Chi-squared test revealed a statistically significant association between referring expression form (\texttt{\texttt{rform}}) and the grammatical role of the referent (\texttt{rrole}), $\chi^2$(8) = 81.00, p < .05. Although the association was statistically robust, the effect size was weak (Cramér's V = 0.12; Contingency Coefficient = 0.168), indicating that while grammatical role influenced referring form choice, its contribution was modest relative to other discourse factors.
 
 The results indicate that the grammatical role of the referent (\texttt{rrole}) shows a stronger association with referring expression form than the grammatical role of the antecedent (\texttt{arole}). While both associations were statistically significant, the effect size for \texttt{rrole} (Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V = 0.054), suggesting that the grammatical role at the point of reference — when the speaker produces the referring expression — exerts greater influence on form choice than the grammatical role of the previously mentioned antecedent. 
 
 \section{Correlation Analysis of Continuous Features}
-This section presents a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and potential non-normality of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below.
+We conducted  a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and non-normal distribution of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below.
 
 \begin{figure}[ht]
     \centering
@@ -167,7 +176,16 @@ This section presents a detailed correlation analysis among the continuous featu
 
 \subsection{General Patterns}
 
-The correlations ranged from weak (r < .3) to very strong (r > .8), revealing several tightly connected clusters. These patterns support a theoretically motivated grouping of the features into cognitive-contextual domains: \textit{competition}, \textit{distance/recency}, \textit{salience}, and \textit{word order}.
+The correlations ranged from weak (r < .3) to very strong (r > .8), revealing several tightly connected clusters. These patterns support a theoretically motivated grouping of the features into cognitive-contextual domains: \textit{competition}, \textit{distance/recency}, \textit{topicality}, and \textit{word order}.
+
+\subsubsection*{Competition Metrics}
+
+\begin{itemize}
+    \item Mention-based competition metrics (\texttt{mcomp0}--\texttt{mcomp3}) and entity-based competition metrics (\texttt{ecomp0}--\texttt{ecomp3}) were strongly correlated at each level (r $\approx$ 0.85--0.95), reflecting that more mentions generally introduce more discourse entities.
+    
+    \item Correlations between different levels of competition were slightly weaker, suggesting a distinction between local and global referential competition, suggesting a \textit{Centering theoretic analyis}.
+\end{itemize}
+
 
 \subsubsection{Distance/Recency Measures}
 
@@ -177,13 +195,6 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
     \item \textbf{Antecedent sentence (asent)} and \textbf{referent sentence (rsent)} indexes were also highly correlated (r $\approx$ 0.80--0.90), reflecting global discourse progression.
 \end{itemize}
 
-\subsubsection*{Competition Metrics}
-
-\begin{itemize}
-    \item Mention-based competition metrics (\texttt{mcomp0}--\texttt{mcomp3}) and entity-based competition metrics (\texttt{ecomp0}--\texttt{ecomp3}) were strongly correlated at each level (r $\approx$ 0.85--0.95), reflecting that more mentions generally introduce more discourse entities.
-    
-    \item Correlations between different levels of competition were slightly weaker, suggesting a distinction between local and global referential competition, suggesting a Centering theoretic analyis.
-\end{itemize}
 
 \subsubsection*{Density Metrics (Density and Mention Rank)}
 
@@ -238,14 +249,14 @@ We also measured unique entities using:
 To assess the relationship between mention-level and entity-level competition, Spearman's rank correlations were computed between mention counts and unique entity counts across several discourse windows. Within the referent's sentence, mention competition (\texttt{mcomp0}) and entity competition (\texttt{ecomp0}) were extremely strongly correlated \(\rho = 0.89, \, p < .05\), indicating that increased mention density was closely associated with an increase in the number of unique entities. A similarly strong correlation was observed between mention and entity competition across the discourse between the antecedent and referent (\texttt{mcomp3} and \texttt{ecomp3}, \(\rho = 0.90, \, p < .05\)), suggesting that intervening discourse typically introduced new entities rather than repeating existing ones. In the referent's sentence combined with the preceding sentence (\texttt{mcomp1} and \texttt{ecomp1}), the correlation was slightly weaker \(\rho = 0.76, \, p < .05\), and a comparable pattern was found within the antecedent's sentence (\texttt{mcomp2} and \texttt{ecomp2}, \(\rho = 0.79, \, p < .05\)). Overall, these results indicate a strong coupling between mention frequency and entity diversity, although the relationship slightly weakens over larger discourse windows. Given the high degree of collinearity among these measures, only mention-based were used separately in subsequent models to avoid multicollinearity issues.
 
 \subsection{Distribution of Referring Expressions Across Competitor Mentions} 
-To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms—full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero)—across competitor mentions . Key descriptive statistics for each form are presented below.
+To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms across competitor mentions. Key descriptive statistics for each form are presented below.
 
 \subsubsection{\texttt{rform} \texttt{mcomp0}}
 Table~\ref{tab:rform_mcomp0} presents descriptive statistics for mention competition (\texttt{\texttt{mcomp0}}) across different referring expression forms. Full noun phrases were associated with the highest average number of competitor mentions (M = 1.73, SD = 1.22), followed by overt pronouns (M = 1.33, SD = 1.11) and zero pronouns (M = 1.26, SD = 1.03). The distribution of mention competition values was positively skewed for all forms, with overt pronouns exhibiting the highest skewness (1.221) and kurtosis (2.418), suggesting that while most instances involved few competitors, there were occasional cases with substantially higher competition levels. Overall, referring expressions differed systematically in the degree of local competition they were associated with.
 
 \begin{table}[ht]
     \centering
-    \caption{Descriptive Statistics of Mention Competition (\texttt{\texttt{mcomp0}}) by Referring Expression Form (\texttt{\texttt{rform}})}
+    \caption{Descriptive Statistics of Local Competition (\texttt{\texttt{mcomp0}}) by Referring Expression Form (\texttt{\texttt{rform}})}
     \label{tab:rform_mcomp0}
     \begin{tabular}{lrrrrrrrr}
     \toprule
