@@ -28,7 +28,7 @@ The distribution of referring expression forms in our dataset was not uniform. F
 
 When mentions of participants are removed, the results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
 
-\section{The task role of the discourse participants}
+\subsection{The task role of the discourse participants}
 The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \parencite{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: 
 
 The presenter has access to the target shape, provides instructions to operator.
@@ -118,7 +118,7 @@ A Pearson's Chi-squared test revealed a highly significant association between a
 \subsection{Grammatical Role}
 To understand the relationship between the referential form of grammatical role of referring expressions, we conducted a Pearson's Chi-squared test along with additional visualizations.
 
-\subsubsection{Grammatical Role of the Antecedent} 
+
 First, we explored the relationship between \texttt{arole} (\texttt{obj}: object,
 \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
 
@@ -140,7 +140,7 @@ First, we explored the relationship between \texttt{arole} (\texttt{obj}: object
 
 A Pearson's Chi-squared test revealed a statistically significant association between referring expression form (\texttt{rform}) and the grammatical role of the antecedent (\texttt{arole}), $\chi^2$(8) = 16.50, p = .036. However, the strength of this association was very weak (Cramér's V = 0.054; Contingency Coefficient = 0.077), suggesting that while grammatical role exerts some influence on the choice of referring form, it is likely to be one of several factors shaping referential decisions.
 
-\subsection{Grammatical Role of the Referring Expression}   
+  
 We also investigated the relationship between \texttt{rrole} (\texttt{subj}: subject)\texttt{obj}: object, \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns). 
 
 \begin{table}[ht]
@@ -164,7 +164,7 @@ A Pearson's Chi-squared test revealed a statistically significant association be
 
 The results indicate that the grammatical role of the referent (\texttt{rrole}) shows a stronger association with referring expression form than the grammatical role of the antecedent (\texttt{arole}). While both associations were statistically significant, the effect size for \texttt{rrole} (Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V = 0.054), suggesting that the grammatical role at the point of reference — when the speaker produces the referring expression — exerts greater influence on form choice than the grammatical role of the previously mentioned antecedent. 
 
-\section{Correlation Analysis of Continuous Features}
+\subsection{Correlation Analysis of Continuous Features}
 We conducted  a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and non-normal distribution of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below.
 
 \begin{figure}[ht]
@@ -174,11 +174,10 @@ We conducted  a detailed correlation analysis among the continuous features usin
     \label{fig:comatrix}
     \end{figure}
 
-\subsection{General Patterns}
+
 
 The correlations ranged from weak (r < .3) to very strong (r > .8), revealing several tightly connected clusters. These patterns support a theoretically motivated grouping of the features into cognitive-contextual domains: \textit{competition}, \textit{distance/recency}, \textit{topicality}, and \textit{word order}.
 
-\subsubsection*{Competition Metrics}
 
 \begin{itemize}
     \item Mention-based competition metrics (\texttt{mcomp0}--\texttt{mcomp3}) and entity-based competition metrics (\texttt{ecomp0}--\texttt{ecomp3}) were strongly correlated at each level (r $\approx$ 0.85--0.95), reflecting that more mentions generally introduce more discourse entities.
@@ -187,7 +186,7 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
 \end{itemize}
 
 
-\subsubsection{Distance/Recency Measures}
+
 
 \begin{itemize}
     \item \textbf{Sentence distance (sdist)} and \textbf{word distance (wdist)} showed a very strong positive correlation (r $\approx$ 0.80--0.90), as expected in natural discourse.
@@ -196,7 +195,7 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
 \end{itemize}
 
 
-\subsubsection*{Density Metrics (Density and Mention Rank)}
+
 
 \begin{itemize}
     \item Density metrics (\texttt{mdensity\_a}, \texttt{mdensity\_as}, \texttt{mdensity\_m}, and \texttt{mdensity\_s}) were strongly positively correlated (r $\approx$ 0.70--0.95), reflecting shared discourse salience mechanisms.
@@ -204,7 +203,6 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
     \item Mention rank (\texttt{mrank}) showed moderate correlations with density metrics (r $\approx$ 0.30--0.50), as it reflects cumulative mention frequency rather than recency per se.
 \end{itemize}
 
-\subsubsection{Word Order and Distance}
 
 \begin{itemize}
     \item Antecedent word order (\texttt{awo}) and referent word order (\texttt{rwo}) were strongly positively correlated (r $\approx$ 0.80), indicating positional continuity across referential links.
@@ -212,7 +210,7 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
     \item Both \texttt{awo} and \texttt{rwo} were moderately negatively correlated with density measures (r $\approx$ -0.30 to -0.50), supporting the view that salient referents tend to appear earlier in the clause.
 \end{itemize}
 
-\subsubsection*{Cross-Domain Relationships}
+\subsubsection{Cross-Domain Relationships}
 
 \begin{itemize}
     \item Competition metrics and distance measures exhibited very weak correlations (r $\approx$ 0.00--0.20), indicating that local ambiguity and discourse distance function largely independently.
@@ -222,14 +220,14 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
 
 Overall, the correlation structure supports the theoretical distinction between competition, distance, salience, and word order pressures. The high within-domain correlations and low cross-domain correlations justify the inclusion of all feature groups in the subsequent modeling phase, also highlighting features with high colinearity. Importantly, these results confirm that referential form selection is influenced by multiple complementary mechanisms operating simultaneously in discourse.
 
-\section{Competition in Referring Expressions}
+\subsection{Competition}
 The concept of competition in referring expressions refers to the presence of other mentions (competitors) within the discourse context that may create ambiguity or require more explicit reference to clarify the intended referent. In our dataset, we analyzed the competition dynamics by examining the frequency and distribution of referring expressions (REs) under competitive conditions. These conditions are quantified based on the number of competitor mentions and competitor entities co-occurring in specific sentences or across dialog segments.
 
 When examining competition, we observed that the linguistic form of REs (full noun phrases, overt pronouns, and zero pronouns) interacts with the level of competition in the discourse. For instance, full noun phrases are often used in high-competition contexts to disambiguate the target referent from other entities or mentions. Overt pronouns are more likely to appear when competition is moderate, as they provide enough clarity while still being concise. Zero pronouns are predominantly used in low-competition contexts, where the referent can be easily inferred due to the shared discourse context.
 
 This distribution aligns with the general principle that the explicitness of a referring expression increases with competition to ensure clarity and avoid ambiguity.
 
-\subsection{Quantifying Competition}
+
 We used several measures to capture the competition levels in the discourse:
 \begin{itemize}
     \item \texttt{mcomp0}: The number of competitor mentions in the same sentence as the referent
@@ -248,7 +246,7 @@ We also measured unique entities using:
 
 To assess the relationship between mention-level and entity-level competition, Spearman's rank correlations were computed between mention counts and unique entity counts across several discourse windows. Within the referent's sentence, mention competition (\texttt{mcomp0}) and entity competition (\texttt{ecomp0}) were extremely strongly correlated \(\rho = 0.89, \, p < .05\), indicating that increased mention density was closely associated with an increase in the number of unique entities. A similarly strong correlation was observed between mention and entity competition across the discourse between the antecedent and referent (\texttt{mcomp3} and \texttt{ecomp3}, \(\rho = 0.90, \, p < .05\)), suggesting that intervening discourse typically introduced new entities rather than repeating existing ones. In the referent's sentence combined with the preceding sentence (\texttt{mcomp1} and \texttt{ecomp1}), the correlation was slightly weaker \(\rho = 0.76, \, p < .05\), and a comparable pattern was found within the antecedent's sentence (\texttt{mcomp2} and \texttt{ecomp2}, \(\rho = 0.79, \, p < .05\)). Overall, these results indicate a strong coupling between mention frequency and entity diversity, although the relationship slightly weakens over larger discourse windows. Given the high degree of collinearity among these measures, only mention-based were used separately in subsequent models to avoid multicollinearity issues.
 
-\subsection{Distribution of Referring Expressions Across Competitor Mentions} 
+\subsubsection{Distribution of Referring Expressions Across Competitor Mentions} 
 To analyze the effect of competition on the choice of referring expressions (REs), we examined the distributions of linguistic forms across competitor mentions. Key descriptive statistics for each form are presented below.
 
 \subsubsection{\texttt{rform} \texttt{mcomp0}}
@@ -316,7 +314,7 @@ Our descriptive analyses revealed that the number of competitor mentions between
 A Kruskal-Wallis test indicated a highly significant effect of referring expression form on intervening competition, $\chi^2$(2) = 817.34, p < .05, with a moderate effect size ($\varepsilon^2$ = 0.088). Post-hoc pairwise comparisons with Bonferroni correction showed that full noun phrases were associated with significantly more intervening competitor mentions than both overt pronouns (Z = 19.49, p < .05) and zero pronouns (Z = 26.03, p < .05), whereas overt and zero pronouns did not differ significantly from each other (p = 1.00). These findings suggest that full noun phrases tend to be used in contexts where referential continuity is more disrupted by intervening mentions.
 
 
-\section{Distance/Recency}
+\subsection{Distance/Recency}
 To examine whether there are significant differences in the number of intervening sentences (\texttt{sdist}) based on the form of referring expressions (\texttt{rform}: full noun phrases, overt pronouns, and zero pronouns), we generated a stacked percentage bar plot  (Figure~\ref{fig:rform_sdist}).
 
 \begin{figure}[ht]
@@ -333,10 +331,10 @@ A Kruskal-Wallis test revealed a highly significant effect of referring expressi
 
 These findings indicate that as sentence distance increases, speakers increasingly opt for fuller, more explicit referring expressions, a pattern consistent with accessibility-based models of reference. Zero and overt pronouns, by contrast, tend to be used when the antecedent remains highly accessible within a close discourse span.
 
-\section{Sentential position}
+\subsection{Sentential position}
 Another related factor influencing the referential form is the syntactic position of the  referring expressions within the sentence. In languages with flexible word order, earlier sentence positions often correlate with greater syntactic prominence and discourse accessibility due to information structure, which may in turn influence how referents are later encoded. To investigate this, we examined the relationship between the word order of antecedent and anaphor (encoded as a normalized score ranging from 0 for sentence-initial to 1 for sentence-final positions) and the form of the referring expression (full noun phrases, overt pronouns, and zero pronouns). This analysis aims to find out whether referential form vary according to syntactic postistion in line with status-based theories of reference production.
 
-\subsection{The word order of the antecedent and referential form}
+\subsubsection{The word order of the antecedent and referential form}
 To explore how word order of antecedents affects the choice of referential form by speakers, we first examined the distribution of antecedent position within the sentence (\texttt{awo}) across different referring expression types.
 
 The table \ref{tab:awo_rform} summarizes how the antecedent's position (scaled between 0 for sentence-initial and 1 for sentence-final) varies by referring expression form. Full noun phrases (\texttt{fullnp}) had the highest mean \texttt{awo} (M = 0.39), indicating they are more likely to refer back to later-occurring antecedents. Overt pronouns (\texttt{overt}) had a moderate mean (M = 0.29), while zero pronouns (\texttt{zero}) were associated with antecedents in the earliest positions (M = 0.21). The increasing skewness from full NPs (0.20) to zero pronouns (1.13) further reflects that zero pronouns overwhelmingly refer to antecedents in sentence-initial positions. These trends suggest that reduced forms prefer antecedents that appear earlier and are likely more prominent in the sentence structure.
@@ -371,7 +369,7 @@ A Kruskal-Wallis test confirmed that the differences among referring forms were 
 
 Taken together, these findings indicate that word order systematically affects referential form choice, with fuller forms (i.e., full noun phrases) tending to occur in later positions, while more reduced forms (i.e., zero pronouns) are favored at sentence beginnings. This pattern aligns with the idea that reduced forms are more likely to be used when they can rely on sentence-initial salience or topic continuity.
 
-\subsection{The word order of the referring expression and referential form}
+\subsubsection{The word order of the referring expression and referential form}
 To further explore how referring expression form \texttt{rform} interacts with word order, we analyzed the distribution of forms of referring expressions along the sentence structure using the word order of expression \texttt{rwo} itself. This measure captures the linear position of a mention within the sentence, enabling us to assess whether different forms (i.e. \texttt{fullnp}, \texttt{overt}, and \texttt{zero}) exhibit systematic tendencies towards earlier or later positions.
 
 \begin{table}[htbp]
@@ -404,7 +402,7 @@ A Kruskal-Wallis test confirmed that the effect of \texttt{rform} on \texttt{rwo
 
 In summary, the relationship between referring expression form (\texttt{rform}) and relative word order position (\texttt{rwo}) reveals a systematic pattern that reflects the syntactic distribution of referential forms. As illustrated in the figure, \textit{zero pronouns} predominantly occur at the beginning of the sentence (i.e., low \texttt{rwo} values), whereas \textbf{full noun phrases (fullNPs)} tend to appear in relatively later positions. \textit{Overt pronouns} show an intermediate distribution, occupying positions between zeros and full noun phrases.
 
-\section{Discourse Density}
+\subsection{Discourse Density}
 
 In addition to linear positioning measures such as word order, discourse-level density metrics offer critical insights into the contextual conditions that shape referential choices. In particular, referential density reflects the extent to which an entity is mentioned or remains salient across discourse segments. Higher density typically indicates increased discourse prominence or competition, which may influence the form of referring expressions used by speakers. 
 
@@ -412,7 +410,7 @@ In this thesis, four complementary density measures were calculated. The first t
 
 By examining the distribution of referring expression forms (\textit{full noun phrases}, \textit{overt pronouns}, and \textit{zero pronouns}) across these density metrics, we aim to explore whether the choice of referring expression is sensitive to global and/or local discourse density. The following sections report the results of this analysis.
 
-\subsection{Global Discourse Density (mdensity\_a)}
+\subsubsection{Global Discourse Density (mdensity\_a)}
 This section examines how \texttt{mdensity\_a} varies across different referring expression forms (\texttt{rform}), specifically full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). By investigating this relationship, we aim to better understand how the cumulative discourse prominence of a referent influences speakers' referential choices.
 
 \begin{table}[ht]
@@ -442,7 +440,7 @@ The Kruskal-Wallis rank sum test indicated a statistically significant differenc
 
 Overall, these findings suggest that full noun phrases tend to be used in contexts with lower antecedent mention density, likely reflecting a need for higher informativeness and explicitness. In contrast, overt and zero pronouns are more frequent when antecedent mentions are more dense, indicating that pronouns are preferred when referents are already salient and easily retrievable from the discourse. Notably, overt and zero pronouns did not differ significantly from each other in terms of antecedent density, implying that other factors, such as syntactic or discourse constraints, may influence the choice between them.
 
-\subsection{Local Discourse Density (mdensity\_m)}
+\subsubsection{Local Discourse Density (mdensity\_m)}
 
 In addition to global measures of discourse density, the local density of mentions may play a critical role in shaping referential choice. To investigate this, we examined \texttt{mdensity\_m}, which reflects the local discourse density calculated as the number of mentions within the last $n$ sentences divided by $n$. This measure captures how frequently an entity has been referred to in the immediately preceding discourse and serves as an index of local salience. In this analysis, we explored the relationship between \texttt{mdensity\_m} and the referring expression form (\texttt{rform}), comparing the distributions of this density measure across full noun phrases, overt pronouns, and zero pronouns. Descriptive statistics for each category are presented in Table~\ref{tab:mdensity_m_rform}.
 
@@ -467,10 +465,7 @@ According to the Kruskal-Wallis test, the distributions differed significantly (
 
 Overall, these findings are consistent with the expectation that pronouns are used preferentially when referents are more accessible and prominent in local discourse, whereas full noun phrases are favored in conditions of lower local mention density, where additional explicitness is beneficial for referent identification.
 
-\section{Feature Selection and Preparation}
-
-\subsection{Overview}
-
+\subsection{Feature Selection and Preparation}
 The process of selecting features for the XGBoost model was guided by theoretical, empirical, and statistical considerations. The ultimate goal was to identify a set of predictors that could best capture the cognitive and discourse factors underlying referential form selection, while avoiding redundancy, multicollinearity, and noise. The following criteria were applied systematically:
 
 \begin{itemize}
@@ -479,7 +474,7 @@ The process of selecting features for the XGBoost model was guided by theoretica
     \item \textbf{Statistical independence and efficiency}: Highly collinear variables and redundant measures were excluded to improve model interpretability and avoid issues in learning.
 \end{itemize}
 
-\subsection{Included Features and Motivations}
+\subsubsection{Included Features and Motivations}
 
 The final feature set for the XGBoost model comprised a diverse range of variables reflecting linguistic form, grammatical role, discourse structure, salience, and competition. The selection of these features was motivated by both statistical evidence and theoretical rationale, as outlined below.
 
@@ -499,7 +494,7 @@ The final feature set for the XGBoost model comprised a diverse range of variabl
 
 \paragraph{Word Order: \texttt{awo}} Antecedent word order was included as it captures topicality and sentence-level salience effects. Empirical findings indicated moderate effects ($\varepsilon^2 = 0.088$).
 
-\subsection{Excluded Features and Motivations}
+\subsubsection{Excluded Features and Motivations}
 
 Several candidate features were excluded after careful evaluation to improve model parsimony and avoid redundancy.
 
@@ -511,7 +506,7 @@ Several candidate features were excluded after careful evaluation to improve mod
 
 \paragraph{Additional Distance Metrics: \texttt{asent}, \texttt{rsent}, \texttt{sdist}} These were excluded because they were strongly correlated with \texttt{wdist}, which was retained for its theoretical interpretability and strong empirical relationship with referring expression form.
 
-\subsection{Data Preparation for XGBoost Modeling}
+\subsubsection{Data Preparation for XGBoost Modeling}
 
 Following feature selection, data preparation steps were implemented to ensure compatibility with the XGBoost algorithm:
 
@@ -522,7 +517,7 @@ Following feature selection, data preparation steps were implemented to ensure c
     \item \textbf{XGBoost Input Format}: The prepared predictor matrix and target vector were assembled into a \texttt{DMatrix} format for efficient modeling and memory management.
 \end{itemize}
 
-\subsection{XGBoost for Reference Prediction}
+\subsubsection{XGBoost for Reference Prediction}
 
 We selected XGBoost for the following reasons:
 
@@ -533,7 +528,7 @@ We selected XGBoost for the following reasons:
     \item \textbf{Interpretability via Feature Importance}: The algorithm provides interpretable feature importance measures, which can be aggregated to examine the relative influence of cognitive and linguistic predictors.
 \end{itemize}
 
-\subsection{Summary of Included Features}
+\subsubsection{Summary of Included Features}
 To highlight the conceptual organization of the selected features, Table~\ref{tab:included_features} presents the variables grouped by their theoretical motivations. This organization emphasizes the multidimensional nature of reference production, spanning cognitive, discourse, and interactional factors.
 
 \begin{table}[htbp]
@@ -563,13 +558,13 @@ To highlight the conceptual organization of the selected features, Table~\ref{ta
     \end{tabular}
 \end{table}
 
-\section{XGBoost Modeling and Results}
+\subsection{XGBoost Modeling and Results}
 Our dataset contains a diverse set of variables, including categorical features
 (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition
 metrics (mcomp0, mcomp2). We used XGBoost from the family of Gradient Boosting
 trees \parencite{chen-guestrin-2016-xgboost}, which effectively handles such mixed data types and uncovers interactions between them. Reference selection involves non-linear relationships and complex interactions between linguistic, discourse, and contextual features. XGBoost is very appropriate for modeling these relations through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (i.e., fullnps and zero pronouns) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency.
 
-\subsection{Target Variable and Feature Selection}
+\subsubsection{Target Variable and Feature Selection}
 The goal of the present analysis was to model and predict the referential form selection in Turkish situated dialog. The dependent variable was the \textbf{Referential Form} (\texttt{rform}), consisting of three categories:
 
 \begin{itemize}
@@ -594,11 +589,11 @@ The independent variables were selected based on theoretical motivations and emp
 
 Categorical variables were converted to factors and then one-hot encoded for processing via XGBoost.
 
-\subsection{Modeling with XGBoost}
+\subsubsection{Modeling with XGBoost}
 
 The referential form prediction was conducted using an XGBoost classifier with the \texttt{multi:softprob} objective and \texttt{mlogloss} evaluation metric. The model was optimized using 5-fold cross-validation and early stopping. The final model was trained with the optimal number of rounds.
 
-\subsubsection*{Overall Performance}
+\subsubsection{Overall Performance}
 
 \begin{itemize}
     \item \textbf{Accuracy}: 70\% (95\% CI: 66.4\% -- 74.1\%)
@@ -607,7 +602,7 @@ The referential form prediction was conducted using an XGBoost classifier with t
     \item \textbf{McNemar's Test}: p < .05
 \end{itemize}
 
-\subsubsection*{Confusion Matrix}
+\subsubsection{Confusion Matrix}
 
 \begin{table}[h]
 \centering
@@ -623,7 +618,7 @@ The referential form prediction was conducted using an XGBoost classifier with t
 \end{tabular}
 \end{table}
 
-\subsubsection*{Class-wise Statistics}
+\subsubsection{Class-wise Statistics}
 
 \begin{itemize}
     \item \textbf{FullNP}: Sensitivity = 0.81, Balanced Accuracy = 0.81
@@ -633,7 +628,7 @@ The referential form prediction was conducted using an XGBoost classifier with t
 
 The model successfully captured the patterns for \textit{full noun phrases} and \textit{zero pronouns}, whereas \textit{overt pronouns} remained more challenging to predict.
 
-\subsection{ Feature Importance}
+\subsubsection{ Feature Importance}
 
 Feature importance analysis was conducted using Gain scores from the trained model. Since one-hot encoding introduced multiple dummy variables, the importance scores were aggregated by parent features to improve interpretability.
 

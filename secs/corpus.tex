@@ -1,89 +1,34 @@
 \section{Corpus}
 \label{sc:corpus}
 
-\subsection{Motivation}
-
 %Coreference is a good testbed for investigating the function and properties of referring expressions. Work on coreference corpora started with the Message Understanding Conference (MUC) \parencite{hirschman-etal-1997-automating}, followed by the ACE Program \parencite{doddington-etal-2004-automatic} and MATE/GNOME \parencite{poesio-2004-mate}, which focused on linguistic approaches \todo{burda linguistic approaches'tan kastimiz ne?}. Subsequent corpora like OntoNotes \parencite{weischedel-etal-2013-ontonotes}, ARRAU \parencite{uryupina-etal-2020-annotating}, and PoCoS \parencite{krasavina-chiarcos-2007-pocos} expanded the annotation scope to languages like Arabic and Chinese, as well as new coreference types. Psychological approaches \todo{bu bizim tanimimiz mi, yoksa literaturde ya da kendileri boyle mi diyorlar RefLex icin}, such as RefLex \parencite{baumann-riester-2012-referential}, have taken a broader view of coreference. Crucially, with a few exceptions, major corpora in the field have focused on well-studied languages like English, German, and Spanish. 
 
 %Most coreference corpora include a limited amount of spoken language data, and mainly are comprised of written texts like news articles and stories. A few exceptions on this count are as follows. OntoNotes 5.0 includes telephone conversations and written dialogues in English, Chinese, and Arabic \parencite{weischedel-etal-2013-ontonotes}. ACE 2005 covers published speech and telephone conversations in the same three languages \parencite{doddington-etal-2004-automatic}. ARRAU includes English task-oriented spoken dialogues \parencite{uryupina-etal-2020-annotating}. The GUM corpus contains English interviews, chat dialogues, and spoken video blogs \parencite{zeldes-2017-gum}. MuDoCo provides simulated user-agent dialogues in English across various task-oriented domains \parencite{martin-etal-2020-mudoco}.
 
 
-Our motivations in building the corpus are twofold. First, we aim to provide a
-comprehensive dataset for coreference resolution in Turkish, a low-resourced language with
-rich morphology and a high degree of null elements. Second, we seek to develop a
-comprehensive annotation scheme that can be applied to Turkish and other morphologically
-rich languages. The scheme is designed to accommodate the unique properties of Turkish,
-such as its inflectional morphology and the frequent use of phonologically null referring
-expressions. By addressing these challenges, we aim to contribute to the advancement of
-coreference resolution in Turkish and similar languages.
+% Our motivations in building the corpus are twofold. First, we aim to provide a comprehensive dataset for coreference resolution in Turkish, a low-resourced language with rich morphology and a high degree of null elements. Second, we seek to develop a comprehensive annotation scheme that can be applied to Turkish and other morphologically rich languages. The scheme is designed to accommodate the unique properties of Turkish,such as its inflectional morphology and the frequent use of phonologically null referring expressions. By addressing these challenges, we aim to contribute to the advancement of coreference resolution in Turkish and similar languages.
 
+% The important aspects of the present corpus are:
 
-Eşgönderim konusundaki derlem çalışmaları Message Understanding Conference (MUC)
-(Hirschman vd., 1997) ile başlamış, ardından ACE Programı (Doddington vd., 2004) ve
-MATE/GNOME (Poesio, 2004) gibi dilbilim odaklı yaklaşımlar geliştirilmiştir. OntoNotes
-(Weischedel vd., 2013), ARRAU (Uryupina vd., 2020) ve PoCoS (Krasavina ve Chiarcos, 2007)
-derlemleri etiketleme kapsamını Arapça ve Çince gibi diller ve yeni artgönderim türleriyle
-genişletmiştir. RefLex (Riester ve Baumann, 2012) gibi psikolojik yaklaşımlar, eşgönderimi
-daha geniş çerçevede ele almıştır. Gönderim alanındaki belli başlı derlemler İngilizce,
-Almanca, İspanyolca gibi çok çalışılmış diller üzerinedir. Bu haber, makale, ve hikaye
-gibi metinleri içeren öncü çalışmaları çeşitli dillerde ve türlerde sınırlı sayıda
-konuşmaya dayalı metinler içeren eşgönderim derlemi takip etmiştir. OntoNotes 5.0,
-İngilizce, Çince ve Arapça dillerinde telefon görüşmeleri ve yazılı diyalogları
-içermektedir (Weischedel vd., 2013). ACE 2005, aynı üç dilde yayın konuşmaları, telefon
-görüşmelerini kapsamaktadır (Doddington vd., 2004). ARRAU, İngilizce görev odaklı sözlü
-diyalogları içermektedir (Uryupina vd., 2020). GUM derlemi, İngilizce röportajlar, sohbet
-diyalogları ve konuşmaya dayalı video blogları içermektedir (Zeldes, 2017). MuDoCo, çok
-sayıda görev odaklı alanda İngilizce simüle edilmiş kullanıcı–sanal asistan diyalogları
-sunmaktadır (Martin vd., 2020). Görüldüğü üzere diyalog metinleri içeren derlemler belirli
-dillerde yoğunlaşmakta ve Türkçe gibi farklı yapısal özelliklere sahip dillerde var olan
-veri kümesi eksikliğini ortaya koymaktadır.
-While significant progress has been achieved for widely studied
-languages like English and German, low-resourced languages, such as Turkish, still lack
-sufficient theoretical work and annotated datasets. Thanks to its rich inflectional
-morphology and extensive use of phonologically null referring expressions, Turkish poses
-some challenges for existing annotation schemes, mainly designed for well-studied
-languages that lack these properties. We aim to address these challenges by proposing a
-novel coreference annotation scheme tailored for Turkish and languages with similar
-properties. The scheme accommodates overt noun phrases, morphological agreement markers,
-and null forms.
-
-
-Türkçe veri kümeleri Türkçe gibi az çalışılmış dillerde eşgönderim verisi açısından iki
-önemli nokta vardır: (i) veri eksikliği, (ii) Türkçe gibi boş adıllara ve nesne düşürme
-gibi metin içinde fiziksel olarak bulunmayan kategorilere sahip dillerde etiketleme
-süreçlerinin düzenlenmesi. Bu eksikliklerin giderilmesi yönünde sınırlı sayıda çalışma
-bulunmaktadır. Tablo 2’de özetlediğimiz Türkçe’de söylem seviyesinde eşgönderimi
-etiketleyen mevcut veri kümeleri içinde veri büyüklüğü olarak Marmara Türkçe Eşgönderim
-Derlemi (Schüller 2017) öne çıkmaktadır. Arslan ve Eryiğit (2023) bu veri setine
-biçimbilimsel bigilere dayanarak 3. tekil şahıs boş adılları otomatik olarak eklemiştir.
-Yakın zamanda, projemiz bağlamında bir pilot çalışma olarak gördüğümüz Büyüktekin ve Özge
-(2024) tarafından geliştirilen derlem, gönderen biçimi açısından şu ana kadar yapılmış en
-kapsamlı derlemdir ve metin türü (genre) olarak doğal ortamda toplanmış diyalojik
-konuşmaları kullanmıştır.
-
-
-
-The important aspects of the present corpus are:
-
-\ex.
-\a. situated dialogs
-\b. natural setting
-\b. goal-directed communication
-\b. null elements
+% \ex.
+% \a. situated dialogs
+% \b. natural setting
+% \b. goal-directed communication
+% \b. null elements
 
 %This section describes the development of the coreference corpus that forms the empirical basis of this study. It begins by presenting the rationale behind genre selection, followed by a detailed explanation of the experimental setup and the characteristics of the collected data. It then describes the annotation scheme developed to capture coreference phenomena in Turkish situated dialogs, including both overt and null referring expressions. Finally, the chapter reports corpus statistics and inter-annotator agreement, demonstrating the reliability and scope of the corpus. Overall the chapter illustrates the contribution of the corpus to the study of reference in typologically diverse and ecologically valid contexts.
 
 %While much of the existing research on coreference has relied on monologic and often written text genres (e.g., news, narrative, and articles), dialog presents distinct opportunities and challenges. It introduces features such as turn-taking, spontaneous speech phenomena (e.g., disfluencies, repairs, ungrammaticalities), and shared task contexts that shape referential choices in ways not typically observed in written language. Moreover, Turkish, as a morphologically rich, pro-drop language with flexible word order, presents unique patterns of referential omission and realization that necessitate data-driven investigation. In this section, we describe the methodology used to create the corpus, including the selection of dialog data, text preparation, annotation procedures, and the steps taken to ensure the accuracy and consistency of the annotations. This corpus forms the empirical basis for all subsequent analyses reported in this thesis.
 
-The creation of a reliably annotated coreference corpus constitutes a critical foundation for the empirical study of referential phenomena in discourse. Our goal was to build a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions in situated, task-oriented dialog. Therefore, we selected situated dialogs as the genre for our corpus. Most existing coreference corpora started with texts like news texts, and continued with articles, and stories \parencite{uryupina-etal-2020-annotating}. However, in this study, we chose to annotate situated dialogs involving spontaneous speech. The language in this genre exhibit certain features. The utterances/sentences are relatively short compared to the genres like news and articles and therefore syntactically less complicated. Speakers might often produce ungrammatical forms and disfluencies and add fillers, which is associated with cognitive load and planning.
+The empirical study of referential phenomena requires a corpus that is both reliably annotated and representative of natural language use.The best test bed for this is the creation of a coreference corpus that captures the relevant linguistic phenomena in a naturalistic setting.
 
-Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
+To this end we built a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions in situated, task-oriented dialog. Therefore, we selected situated dialogs as the genre for our corpus. Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
 
-\subsection{The source of our texts}
-Our dialogs were taken from an experimental study where pairs were expected to solve tangram puzzles \parencite{mance-calisir-2018-genis}. The study was designed to investigate the social cognitive skills of individuals diagnosed with Atusim Spectrum Disorder. The task setting included a task where participants with specific roles were asked to solve a tangram puzzle where they were to construct a target shape using geometric shapes called tans. The pairs were exposed to the problem through a tangram simulator similar to the one used by Spanger et al. (2009) and Tokunaga et al. (2010). The simulator displays two distinct areas: a part for the target shape and another part for the working space, as in Figure 3.2. The working space enables the operator to move, flip, and rotate the pieces shown on the computer screen.
+\subsection{Experimental setup}
+Our data were taken from an experimental study where pairs were expected to solve tangram puzzles \parencite{mance-calisir-2018-genis}. The study was designed to investigate the social cognitive skills of individuals diagnosed with Atusim Spectrum Disorder. The task setting included a task where participants with specific roles were asked to solve a tangram puzzle where they were to construct a target shape using geometric shapes called tans. The pairs were exposed to the problem through a tangram simulator similar to the one used by Spanger et al. (2009) and Tokunaga et al. (2010). The simulator displays two distinct areas: a part for the target shape and another part for the working space, as in Figure . The working space enables the operator to move, flip, and rotate the pieces shown on the computer screen.
  
 
-\subsubsection{Experimental setup}
+
 \textbf{Apparatus:}
 \begin{itemize}
     \item Eyetribe Eye Trackers: (2 pieces 60 Hz)
@@ -95,7 +40,7 @@ Our dialogs were taken from an experimental study where pairs were expected to s
     \item Keyboard (2 pieces)
 \end{itemize}
 
-\textbf{Participants}:
+
 Forty-seven participants were recruited for the experiment. While 23 of them have been diagnosed with ASD diagnosed according to DSM-V criteria, 24 of the participants were adults typically developed non-clinical controls (NCC). The participants coming in pairs perform the first four tangrams with their relatives or friends and the last four tangrams with the experimenter. The participants without partners performs only the last 4 tangrams with the experimenter. Eye movements and speech of each participant and their partners during the task were recorded together with an eye movement tracking device. 
 
 \begin{figure}[h]
@@ -104,10 +49,10 @@ Forty-seven participants were recruited for the experiment. While 23 of them hav
     \label{fig:goals}
   \end{figure}
 
-\textbf{Task}:
+
 The participants were asked to solve tangram puzzles together. The task requires them to build a target shape by manipulating seven geometric shapes through a computer simulator. They are seated face to face and perform the tasks through shared screens. The separator between the tables prevents them from seeing each other. They are assigned specific roles, which aims to promote real-life language production. The presenter has access to the target shape and is expected to give instructions to the other participant about how to build the shape and the operator cannot see the shape but has control over the mouse to manipulate the geometric shapes to achieve the goal. Before the experiment, the participants went through a training session where they asked to achieve a target shape. Once they understood their roles, the task, and how to manipulate the shapes with the mouse, the experiment started. Each pair solved eight target shapes with similar difficulty levels. The geometric shapes are given in distinct colors so that they can use colors to refer to these objects. 
 
-\subsection{Text preparation}
+\subsection{Corpus preparation}
 For corpus data, we included only the sessions conducted with adults typically developed non-clinical controls.This amounts to 60 tangram solving tasks. We firstly transcribed the speech between the participants in the form of dialogs, indicating the roles of the pairs (ie. presenter and operator). Then, we manually split them into sentences and added punctuation where necessary. We added anchors for the entities available in the physical context at the beginning of each dialog. These are discourse participants and seven geometric including shapes two small triangles, one middle triangle, and two big triangles, small square, small parallelogram (see Table~\ref{tab:anchors}). We then encoded the dialogs in \texttt{JSON} format.
 
 \begin{table}
@@ -131,7 +76,7 @@ Grey parallelgram & greyp            \\
 \end{tabular}
 \end{table}
 
-\subsection{Tool choice}
+\subsubsection{Tool choice}
 As a result of our evaluation of various annotation tools, we decided to use \textcite{labelbox-2024}. It offers inherent templates for conversational texts, relatively easy annotation, and most importantly allows morpheme and character selection to capture morphological and null elements. It was also the most suitable tool to work with dyadic dialog data.
 
 \begin{figure}[t]
@@ -140,13 +85,13 @@ As a result of our evaluation of various annotation tools, we decided to use \te
   \label{fig:annotation}
 \end{figure}
 
-\subsection{Training the annotators}
+\subsubsection{Training the annotators}
 We hired three graduate students, who are native speakers of Turkish with the necessary linguistic background for annotation. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
 
-\section{Annotation scheme development}
+\subsection{Annotation scheme development}
 We evaluated available schemes reviewed in the second chapter and found out that they were lacking the devices that are required for the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced languages which frequently utilize null elements, especially Turkic languages.
 
-\subsection{Scope}
+
 Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows \textcite{van-deemter-kibble-2000-coreferring}: ``$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
 
 However, certain anaphoric relations fall beyond the scope of this work.
@@ -174,7 +119,7 @@ We limited ourselves to strict coreference between referents, leaving out looser
 
 Our scheme also involves annotating the grammatical roles of the mentions with the embedding level (matrix or subordinate) of their occurrences. 
 
-\subsection{Markables}
+
 Our scheme restricts the class of mentions which are to be annotated as referential noun phrases and their manifestations as agreement markers on predicates, possessive suffixes, and null elements. We correlate referentiality of a referring expression with case-marking \parencite{ozturk-2005-case}. Although it is problematic at times especially at the conceptual level, it provides a strong basis for decision-making during annotation. The other condition is that the noun phrase should refer to another expression with an identity relation either anaphorically or cataphorically. Therefore, a mention qualifies as a markable only if it is case-marked and part of a coreferential chain. We annotate the full span of the overt entities due to maximal projection principle, which is established in most schemes. Here are the types of Turkish markables included in the present work: 
 
 \noindent\textit{Overt nominals:}
@@ -215,7 +160,7 @@ man.Gen  read.Rel.Agr book \\
 I I/she read.Conv slept\\
 'I fell asleep, while I/she was reading.'
 
-\subsection{Non-markables} 
+ 
 We did not include and therefore annotate the following categories:
 
 \textbf{Singletons:} We left out mentions that occur only once throughout the text and therefore do not take part in a coreferential chain. \textcite{zhu-etal-2023-incorporating} showed that incorporating singleton information along with entity type and information status could help coreference models generalize better. However, since our main focus was on the choice of specific referring expression form, including such mentions could noise in our data, let alone 
@@ -238,10 +183,10 @@ Ali \textbf{teacher}  become.Past.\\
 \textbf{like this} do \\
 'Do \textbf{like this}.'
 
-\subsection{Various issues in coreference annotation}
+\subsubsection{Various issues in coreference annotation}
 The annotation process revealed a number of issues and challenges that, in our opinion, might be of help for researchers planning to build similar corpora for languages like Turkish. 
 
-\subsubsection{Embedded mentions} One issue that complicated the annotation process was the annotation of embedded mentions. As a principle stated above, we annotate the whole noun phrase but sometimes the phrase can consist of other mentions. For instance in a form like in \ref{ex:embed}, the markable \emph{the book}  is embedded in \emph{the man who brough the book}. We annotated the embedded mention along with the larger one, in cases where there is a reference back to the embedded markable in the text.
+One issue that complicated the annotation process was the annotation of embedded mentions. As a principle stated above, we annotate the whole noun phrase but sometimes the phrase can consist of other mentions. For instance in a form like in \ref{ex:embed}, the markable \emph{the book}  is embedded in \emph{the man who brough the book}. We annotated the embedded mention along with the larger one, in cases where there is a reference back to the embedded markable in the text.
 
 \exig.\label{ex:embed}[[Kitabı]$_{M2}$ getiren adam]$_{M1}$ gitti.\\  
 book-Acc bring.Rel man.Nom left\\
@@ -250,29 +195,29 @@ book-Acc bring.Rel man.Nom left\\
 
 A similar issue arose with coordinated noun phrases where there are separate references to both the entire NP and individually to its components. 
 
-\subsubsection{Mentions in compounds} Turkish noun-noun compounds do not involve case marking on the dependent noun. Although this Such phrases pose a problem to our referentiality criterion. They do not have a case marking but still could be an entity in the real world. We apply the criterion here we use for the emebedded mentions and annotate them if there is a reference to that item.
+\textbf{Mentions in compounds} Turkish noun-noun compounds do not involve case marking on the dependent noun. Although this Such phrases pose a problem to our referentiality criterion. They do not have a case marking but still could be an entity in the real world. We apply the criterion here we use for the emebedded mentions and annotate them if there is a reference to that item.
 
 \exg. {Mevlana} türbesi \\
 {Rumi} tomb \\
 `The tomb of Rumi.'
 
 
-\subsubsection{Appositives} We include the appositives like \emph{Istanbul, Turkey's most crowded city} in the markable of the nominal expression they attach to. Our rationale for doing this is the possible significance of this modification type for modelling efforts of coreference phenomena which might be conducted on the corpus in the future (See also \textcite{weischedel-etal-2011-ontonotes} and \textcite{hirschman-etal-1997-automating} for discussion of appositives).
+\textbf{Appositives} We include the appositives like \emph{Istanbul, Turkey's most crowded city} in the markable of the nominal expression they attach to. Our rationale for doing this is the possible significance of this modification type for modelling efforts of coreference phenomena which might be conducted on the corpus in the future (See also \textcite{weischedel-etal-2011-ontonotes} and \textcite{hirschman-etal-1997-automating} for discussion of appositives).
 
-\subsubsection{Genitive-possessive constructions} Turkish makes extensive use of genitive-possessive agreement both on a type and a token basis. There are 3 major constructions that depend on the agreement of a genitive marked noun phrase and a possessive marked head: Genitive-possesive NPs, object relative clauses, and subordinate clauses. The genitive marked possessor can be dropped in all these constructions. Therefore, it is imperative for a coreference corpus to systematically handle these constructions. In this regard, we annotated all the possessive suffixes as markables and linked them to their null and overt possessors.
+\textbf{Genitive-possessive constructions} Turkish makes extensive use of genitive-possessive agreement both on a type and a token basis. There are 3 major constructions that depend on the agreement of a genitive marked noun phrase and a possessive marked head: Genitive-possesive NPs, object relative clauses, and subordinate clauses. The genitive marked possessor can be dropped in all these constructions. Therefore, it is imperative for a coreference corpus to systematically handle these constructions. In this regard, we annotated all the possessive suffixes as markables and linked them to their null and overt possessors.
 
-\subsubsection{Grammatical coreference} We left out all coreference relations that are governed by syntax rather than discourse, such as control structures, Turkish versions of \emph{want}-type constructions, reflexive binding, and so on. Our aim here was to simplify the annotation process, as the mentioned dependencies can be automatically discovered by accurate syntactic parsing in the future.
+\textbf{Grammatical coreference} We left out all coreference relations that are governed by syntax rather than discourse, such as control structures, Turkish versions of \emph{want}-type constructions, reflexive binding, and so on. Our aim here was to simplify the annotation process, as the mentioned dependencies can be automatically discovered by accurate syntactic parsing in the future.
 
-\subsubsection{Split anaphora} In split anaphora, which is a rather rare case of anaphora slightly more complex than standard anaphora \parencite{yu-etal-2021-stay}, the antecedent of the anaphor can be the addition of previous discourse entities, which is also called aggregation. These cases are included in our dataset. 
+\textbf{Split anaphora} In split anaphora, which is a rather rare case of anaphora slightly more complex than standard anaphora \parencite{yu-etal-2021-stay}, the antecedent of the anaphor can be the addition of previous discourse entities, which is also called aggregation. These cases are included in our dataset. 
 
 \ex. \underline{Ali} \underline{Ayşe}’yi bekliyor. \textbf{Onlar} birlikte gelecek.\\
 `\underline{Ali} is waiting for \underline{Ayşe}. \textbf{They} will come together.'
 
-\subsubsection{Null elements}
+\textbf{Null elements}
 Turkish is a pro drop language, where zero pronouns are abundant in both spoken and written text, and get involved in coreference chains. In cases where a null markable has an overt morphosyntactic agreement like a verbal inflection or a possessive suffix, we annotated the corresponding suffix in lieu of the markable itself. However, when it comes to null objects there is no overt agreement correlate.  It is still a matter of discussion how to treat such cases in annotation. For instance, \textcite{pradhan-etal-2012-conll} inserted a small *pro* into the  place the null element is omitted, but the detection of the correct place is also problematic on its own. We employed a convention of marking the space character just before the head predicate to represent a dropped object. The information concerning both types of null anaphora is recovered during post-processing, abstracting away from the conventions we employed in the annotation process.
 
 
-\subsection{Annotation procedure}
+\subsubsection{Annotation procedure}
 Our scheme basically requires detecting a mention, assigning a grammatical role to it, and establishing a link with its antecedent. Although it might look complicated, we clearly defined the steps which our annotators need to follow.
 
 \begin{enumerate}
@@ -286,12 +231,12 @@ Our scheme basically requires detecting a mention, assigning a grammatical role 
     \item Connect the markable with its closest antecedent.
 \end{enumerate}
 
-\section{Corpus statistics}
+\subsection{Corpus statistics}
 Each text in the corpus has been independently annotated by two annotators. They identified the mentions in the texts  and  established the identity relations between them.  This provided us with the unique entities and their realizations in the texts, in other words, their mentions. They labeled these mentions with the grammatical information with the categories subject, object, and other. 
 
 We built a custom tool in Python that (i) exports the annotated texts from our annotation tool, LabelBox, (ii) compared the annotations and calculated inter-coder agreement, (iii) extracted a graph representation of the coreference patterns of the dialogs, (iv) performed basic statistics, and (v) encoded the corpus in \texttt{JSON} format.
 
-\subsection{Inter-Annotator Agreement}
+\subsubsection{Inter-annotator agreement}
 \textit{Coreference annotation} has been traditionally associated with two subtasks (reference?). \textit{Mention annotation} involves detecting the mentions and their boundaries and \textit{relation annotation} requires creating a link between an anaphor and its antecedent. Our annotation workflow also involves detecting mentions and establishing relations. Cohen's $\kappa$ \parencite{cohen-1960-coefficient} and Krippendorf's $\alpha$ \parencite{krippendorff-1970-estimating} are two widely used coefficients to measure inter-annotator agreement reliability in NLP annotation tasks \parencite{artstein-poesio-2008-intercoder}. Cohen's $\kappa$ has been developed to measure inter-annotator reliability between two annotators for nominal data taking chance factor into account. Fleiss $\kappa$ \parencite{fleiss-1971-measuring} is an extension which can measure the agreement between two or more coders. Similarly, Krippendorf's $\alpha$ can measure the agreement between two or more coders, but can be applied to different metrics (eg. nominal, ordinal, interval, and etc.).
 
 However, these coefficients are not the best candidates for coreference annotation because mentions and relations are not fixed and the negative cases are unknown \parencite{deleger-etal-2012-building}. Under such circumstances, it has been shown that the agreement between annotators can be measured with standard measures like precision, recall, and F-score \parencite{brants-2000-interannotator,hripcsak-rothschild-2005-agreement}. We took one of the annotations to be predictions and the other one to be our gold standard to calculate F1 score to measure the agreement between our annotators for each text using the formulae below. We adopted the basic metrics introduced in \textcite{sang-de-meulder-2003-introduction} and implemented a strict evaluation based on the exact matches between both mentions and relations. 
@@ -324,7 +269,7 @@ Our annotators achieved high precision, recall  and F1 scores (0.96) for mention
     \end{tabular}  
 \end{table}
 
-\subsection{Descriptive statistics of the corpus}
+\subsubsection{Descriptive statistics of the corpus}
 We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
 
 \begin{table}[h]
