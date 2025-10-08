@@ -1,5 +1,6 @@
 \section{The Model}
 \label{sc:model}
+Current research on reference analyzes mostly individual factors that affect the selection of referring expressions. Although these studies have highlighted the influence of discourse features on referential choices individually, a more thorough understanding requires examining the complex interaction between them.
 
 \subsection{Correlation Analysis of Continuous Features}
 We conducted  a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and non-normal distribution of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below.
@@ -10,8 +11,6 @@ We conducted  a detailed correlation analysis among the continuous features usin
     \caption{Correlation Analysis of Continuous Features}
     \label{fig:comatrix}
     \end{figure}
-
-
 
 The correlations ranged from weak (r < .3) to very strong (r > .8), revealing several tightly connected clusters. These patterns support a theoretically motivated grouping of the features into cognitive-contextual domains: \textit{competition}, \textit{distance/recency}, \textit{topicality}, and \textit{word order}.
 
@@ -155,7 +154,9 @@ To highlight the conceptual organization of the selected features, Table~\ref{ta
 Our dataset contains a diverse set of variables, including categorical features
 (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition
 metrics (mcomp0, mcomp2). We used XGBoost from the family of Gradient Boosting
-trees \parencite{chen-guestrin-2016-xgboost}, which effectively handles such mixed data types and uncovers interactions between them. Reference selection involves non-linear relationships and complex interactions between linguistic, discourse, and contextual features. XGBoost is very appropriate for modeling these relations through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (i.e., fullnps and zero pronouns) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency.
+trees \parencite{chen-guestrin-2016-xgboost}, which effectively handles mixed data types and uncovers interactions between them as in reference selection. 
+
+%Reference selection involves non-linear relationships and complex interactions between linguistic, discourse, and contextual features. XGBoost is very appropriate for modeling these relations through its boosted decision tree architecture, which builds successive trees to correct errors from previous ones. In our dataset, certain reference types (i.e., fullnps and zero pronouns) may occur more frequently than others. XGBoost includes mechanisms such as weighted loss functions to handle class imbalance, ensuring that less frequent classes are adequately represented in the model's predictions. XGBoost provides detailed feature importance metrics, making it possible to identify the most influential variables in reference selection. These insights align with theoretical models of salience, topicality, and accessibility in linguistic research. XGBoost is optimized for both accuracy and computational efficiency.
 
 \subsubsection{Target Variable and Feature Selection}
 The goal of the present analysis was to model and predict the referential form selection in Turkish situated dialog. The dependent variable was the \textbf{Referential Form} (\texttt{rform}), consisting of three categories:
