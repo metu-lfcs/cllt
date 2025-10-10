@@ -20,9 +20,7 @@
 
 %While much of the existing research on coreference has relied on monologic and often written text genres (e.g., news, narrative, and articles), dialog presents distinct opportunities and challenges. It introduces features such as turn-taking, spontaneous speech phenomena (e.g., disfluencies, repairs, ungrammaticalities), and shared task contexts that shape referential choices in ways not typically observed in written language. Moreover, Turkish, as a morphologically rich, pro-drop language with flexible word order, presents unique patterns of referential omission and realization that necessitate data-driven investigation. In this section, we describe the methodology used to create the corpus, including the selection of dialog data, text preparation, annotation procedures, and the steps taken to ensure the accuracy and consistency of the annotations. This corpus forms the empirical basis for all subsequent analyses reported in this thesis.
 
-The empirical study of referential phenomena requires a corpus that is both reliably annotated and representative of natural language use.The best test bed for this is the creation of a coreference corpus that includes the relevant linguistic structures in a naturalistic setting.
-
-To this end, we built a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions. We selected situated dialogs as the genre for our corpus. Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
+The empirical study of referential phenomena requires a corpus that is both reliably annotated and representative of natural language use. To this end, we built a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions in a naturalistic setting. We selected situated dialogs as the genre for our corpus. Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
 
 \subsection{Experimental setup}
 Our data were taken from an experimental study where pairs were expected to communicate to achieve their goal \parencite{mance-calisir-2018-genis}. The task setting included tangram puzzles where participants with specific roles were asked to solve a tangram puzzle where they were to construct a target shape using geometric shapes called tans. The pairs were exposed to the problem through a tangram simulator similar to the one used by Spanger et al. (2009) and Tokunaga et al. (2010). The simulator displays two distinct areas: a part for the target shape and another part for the working space, as in Figure . The working space enables the operator to move, flip, and rotate the pieces shown on the computer screen.
@@ -77,21 +75,20 @@ Grey parallelgram & greyp            \\
 \end{tabular}
 \end{table}
 
-\subsubsection{Tool choice}
-As a result of our evaluation of various annotation tools, we decided to use \textcite{labelbox-2024}. It offers inherent templates for conversational texts, relatively easy annotation, and most importantly allows morpheme and character selection to capture morphological and null elements. It was also the most suitable tool to work with dyadic dialog data.
+%\subsubsection{Tool choice}
+%As a result of our evaluation of various annotation tools, we decided to use \textcite{labelbox-2024}. It offers inherent templates for conversational texts, relatively easy annotation, and most importantly allows morpheme and character selection to capture morphological and null elements. It was also the most suitable tool to work with dyadic dialog data.
 
-\begin{figure}[t]
-  \includegraphics[width=\columnwidth]{figures/annotation.jpg}
-  \caption{Annotation sample from the annotation tool}
-  \label{fig:annotation}
-\end{figure}
+%\begin{figure}[t]
+%  \includegraphics[width=\columnwidth]{figures/annotation.jpg}
+%  \caption{Annotation sample from the annotation tool}
+%  \label{fig:annotation}
+%\end{figure}
 
-\subsubsection{Training the annotators}
-We hired three graduate students, who are native speakers of Turkish with the necessary linguistic background for annotation. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
+%\subsubsection{Training the annotators}
+%We hired three graduate students, who are native speakers of Turkish with the necessary linguistic background for annotation. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
 
 \subsection{Annotation scheme development}
-We evaluated available schemes reviewed in the second chapter and found out that they were lacking the devices that are required for the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced languages which frequently utilize null elements, especially Turkic languages.
-
+We evaluated available schemes and found out that they do not capture the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced languages which frequently utilize null elements, especially Turkic languages.
 
 Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows \textcite{van-deemter-kibble-2000-coreferring}: ``$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
 
@@ -218,19 +215,19 @@ A similar issue arose with coordinated noun phrases where there are separate ref
 Turkish is a pro drop language, where zero pronouns are abundant in both spoken and written text, and get involved in coreference chains. In cases where a null markable has an overt morphosyntactic agreement like a verbal inflection or a possessive suffix, we annotated the corresponding suffix in lieu of the markable itself. However, when it comes to null objects there is no overt agreement correlate.  It is still a matter of discussion how to treat such cases in annotation. For instance, \textcite{pradhan-etal-2012-conll} inserted a small *pro* into the  place the null element is omitted, but the detection of the correct place is also problematic on its own. We employed a convention of marking the space character just before the head predicate to represent a dropped object. The information concerning both types of null anaphora is recovered during post-processing, abstracting away from the conventions we employed in the annotation process.
 
 
-\subsubsection{Annotation procedure}
-Our scheme basically requires detecting a mention, assigning a grammatical role to it, and establishing a link with its antecedent. Although it might look complicated, we clearly defined the steps which our annotators need to follow.
+%\subsubsection{Annotation procedure}
+%Our scheme basically requires detecting a mention, assigning a grammatical role to it, and establishing a link with its antecedent. Although it might look complicated, we clearly defined the steps which our annotators need to follow.
 
-\begin{enumerate}
-    \item Identify the markable.
-    \item Check whether it is a referential phrase or not. Case marking is an important indicator here.
-    \item If referential, continue.
-    \item Check whether it is a singleton or not.
-    \item If not singleton, continue.
-    \item Check whether it is realized at the subordinate or matrix clause level.
-    \item Assign its grammatical role and syntactic level accordingly.
-    \item Connect the markable with its closest antecedent.
-\end{enumerate}
+%\begin{enumerate}
+%    \item Identify the markable.
+%    \item Check whether it is a referential phrase or not. Case marking is an important indicator here.
+%    \item If referential, continue.
+%    \item Check whether it is a singleton or not.
+%    \item If not singleton, continue.
+%    \item Check whether it is realized at the subordinate or matrix clause level.
+%    \item Assign its grammatical role and syntactic level accordingly.
+%    \item Connect the markable with its closest antecedent.
+%\end{enumerate}
 
 \subsection{Corpus statistics}
 Each text in the corpus has been independently annotated by two annotators. They identified the mentions in the texts  and  established the identity relations between them.  This provided us with the unique entities and their realizations in the texts, in other words, their mentions. They labeled these mentions with the grammatical information with the categories subject, object, and other. 
@@ -238,37 +235,11 @@ Each text in the corpus has been independently annotated by two annotators. They
 We built a custom tool in Python that (i) exports the annotated texts from our annotation tool, LabelBox, (ii) compared the annotations and calculated inter-coder agreement, (iii) extracted a graph representation of the coreference patterns of the dialogs, (iv) performed basic statistics, and (v) encoded the corpus in \texttt{JSON} format.
 
 \subsubsection{Inter-annotator agreement}
-\textit{Coreference annotation} has been traditionally associated with two subtasks (reference?). \textit{Mention annotation} involves detecting the mentions and their boundaries and \textit{relation annotation} requires creating a link between an anaphor and its antecedent. Our annotation workflow also involves detecting mentions and establishing relations. Cohen's $\kappa$ \parencite{cohen-1960-coefficient} and Krippendorf's $\alpha$ \parencite{krippendorff-1970-estimating} are two widely used coefficients to measure inter-annotator agreement reliability in NLP annotation tasks \parencite{artstein-poesio-2008-intercoder}. Cohen's $\kappa$ has been developed to measure inter-annotator reliability between two annotators for nominal data taking chance factor into account. Fleiss $\kappa$ \parencite{fleiss-1971-measuring} is an extension which can measure the agreement between two or more coders. Similarly, Krippendorf's $\alpha$ can measure the agreement between two or more coders, but can be applied to different metrics (eg. nominal, ordinal, interval, and etc.).
+\textit{Coreference annotation} has been traditionally associated with two subtasks (reference?). \textit{Mention annotation} involves detecting the mentions and their boundaries and \textit{relation annotation} requires creating a link between an anaphor and its antecedent. Our annotation workflow also involves detecting mentions and establishing relations. 
 
-However, these coefficients are not the best candidates for coreference annotation because mentions and relations are not fixed and the negative cases are unknown \parencite{deleger-etal-2012-building}. Under such circumstances, it has been shown that the agreement between annotators can be measured with standard measures like precision, recall, and F-score \parencite{brants-2000-interannotator,hripcsak-rothschild-2005-agreement}. We took one of the annotations to be predictions and the other one to be our gold standard to calculate F1 score to measure the agreement between our annotators for each text using the formulae below. We adopted the basic metrics introduced in \textcite{sang-de-meulder-2003-introduction} and implemented a strict evaluation based on the exact matches between both mentions and relations. 
+%Cohen's $\kappa$ \parencite{cohen-1960-coefficient} and Krippendorf's $\alpha$ \parencite{krippendorff-1970-estimating} are two widely used coefficients to measure inter-annotator agreement reliability in NLP annotation tasks \parencite{artstein-poesio-2008-intercoder}. Cohen's $\kappa$ has been developed to measure inter-annotator reliability between two annotators for nominal data taking chance factor into account. Fleiss $\kappa$ \parencite{fleiss-1971-measuring} is an extension which can measure the agreement between two or more coders. Similarly, Krippendorf's $\alpha$ can measure the agreement between two or more coders, but can be applied to different metrics (eg. nominal, ordinal, interval, and etc.).However, these coefficients are not the best candidates for coreference annotation because mentions and relations are not fixed and the negative cases are unknown \parencite{deleger-etal-2012-building}. Under such circumstances,The agreement between annotators can be measured with standard measures like precision, recall, and F-score \parencite{brants-2000-interannotator,hripcsak-rothschild-2005-agreement}. 
 
-\begin{equation}
-\text{Precision} = \frac{ \text{True Positives} }{ \text{True Positives} + \text{False Positives} }
-\end{equation}
-
-\begin{equation}
-\text{Recall} = \frac{ \text{True Positives} }{ \text{True Positives} + \text{False Negatives} }
-\end{equation}
-
-\begin{equation}
-F_1 = 2 \cdot \frac{ \text{Precision} \cdot \text{Recall} }{ \text{Precision} + \text{Recall} }
-\end{equation}
-
-Our annotators achieved high precision, recall  and F1 scores (0.96) for mentions and (0.90) for relations on average, which is quite satisfactory for corefererence annotation task (See Table~\ref{tab:fscore} for interannotator agreement scores). 
-
-\begin{table}[h]
-    \centering
-    \caption{Interannotator agreement scores}
-    \label{tab:fscore}
-    \begin{tabular}{cccc}
-    \hline
-         & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
-    \hline
-    \textbf{Mentions}   & 0.96 & 0.96 & 096 \\
-    \textbf{Relations}  & 0.90 & 090 & 0.90 \\
-    \hline
-    \end{tabular}  
-\end{table}
+We took one of the annotations to be predictions and the other one to be our gold standard to calculate F1 score to measure the agreement between our annotators for each text using the formulae below. We adopted the basic metrics introduced in \textcite{sang-de-meulder-2003-introduction} and implemented a strict evaluation based on the exact matches between both mentions and relations. Our annotators achieved high precision, recall  and F1 scores (0.96) for mentions and (0.90) for relations on average, which is quite satisfactory for corefererence annotation task (See Table~\ref{tab:fscore} for interannotator agreement scores). 
 
 \subsubsection{Descriptive statistics of the corpus}
 We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
@@ -306,33 +277,34 @@ Our analysis indicated that there is an average of 12.3 entities and 102.4 menti
 %    \label{tab:mentions}
 %\end{table}
 
-We  also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. (See Figure~\ref{fig:roles} for the percentage of grammatical roles of mentions)
+%\section{Grammatical functions of the mentions}
+%We  also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. (See Figure~\ref{fig:roles} for the percentage of grammatical roles of mentions)
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[scale=0.5]{figures/roles.png}
-    \caption{Grammatical Roles}
-    \label{fig:roles}
-\end{figure}
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/roles.png}
+%    \caption{Grammatical Roles}
+%    \label{fig:roles}
+%\end{figure}
 
-We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\% (See Figure~\ref{fig:form} for the percentage of forms of the mentions).
+%We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\% (See Figure~\ref{fig:form} for the percentage of forms of the mentions).
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[scale=0.5]{figures/form.png}
-    \caption{Linguistic forms}
-    \label{fig:form}
-\end{figure}
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/form.png}
+%    \caption{Linguistic forms}
+%    \label{fig:form}
+%\end{figure}
 
-We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms (See Figure~\ref{fig:grammaticalfunction}  for null forms in subject and non-subject positions). Consequently, our data indicated that there can be a strong  relationship between subjecthood and linguistic form of the mentions.
+%We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms (See Figure~\ref{fig:grammaticalfunction}  for null forms in subject and non-subject positions). Consequently, our data indicated that there can be a strong  relationship between subjecthood and linguistic form of the mentions.
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[scale=0.5]{figures/grammaticalfunction.png}
-    \caption{Grammatical Roles}
-    \label{fig:grammaticalfunction}
-\end{figure}
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/grammaticalfunction.png}
+%    \caption{Grammatical Roles}
+%    \label{fig:grammaticalfunction}
+%\end{figure}
 
-In conclusion, we  proposed a novel comprhensive annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement showed that our scheme can be reliably applied to languages similar to Turkish in the relevant respects. We created a new corpus of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises  60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of  entities in text in addition to overt noun phrases and pronouns.
+%we  proposed a novel comprhensive annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement showed that our scheme can be reliably applied to languages similar to Turkish in the relevant respects. We created a new corpus of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises  60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of  entities in text in addition to overt noun phrases and pronouns.
 
 
