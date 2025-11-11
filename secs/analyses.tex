@@ -1,4 +1,72 @@
 \section{Results}
+\subsubsection{Descriptive statistics of the corpus}
+We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
+
+\begin{table}[h]
+    \centering
+    \caption{Counts of the corpus}
+    \label{tab:tokens}
+    \begin{tabular}{cccc}
+    \hline
+         & \textbf{tokens} & \textbf{mentions}& \textbf{entities} \\
+    \hline
+    \textbf{mean} & 306 & 102 & 12 \\
+    \textbf{min}  & 127 & 43 & 7 \\
+    \textbf{max}  & 961 & 280 & 19 \\
+    \textbf{std } & 167 & 48 & 2.5 \\
+    \hline
+    \textbf{total}& 18360 & 6120 & 720 \\
+    \hline
+    \end{tabular}  
+\end{table}
+
+Our analysis indicated that there is an average of 12.3 entities and 102.4 mentions per dialogue, which means that each entity is mentioned approximately 8.2 times on average throughout a dialog. 
+
+%\begin{table}[h]
+%    \centering
+%    \begin{tabular}{ccc}
+%    \hline
+%    \textbf{mentions} & \textbf{entities} & \textbf{mentions/entities}\\
+%    \hline
+%    102.4& 12.3& 8.2\\
+%    \hline
+%    \end{tabular}
+%    \caption{Average number of entities and mentions}
+%    \label{tab:mentions}
+%\end{table}
+
+%\section{Grammatical functions of the mentions}
+%We  also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. (See Figure~\ref{fig:roles} for the percentage of grammatical roles of mentions)
+
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/roles.png}
+%    \caption{Grammatical Roles}
+%    \label{fig:roles}
+%\end{figure}
+
+%We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\% (See Figure~\ref{fig:form} for the percentage of forms of the mentions).
+
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/form.png}
+%    \caption{Linguistic forms}
+%    \label{fig:form}
+%\end{figure}
+
+%We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms (See Figure~\ref{fig:grammaticalfunction}  for null forms in subject and non-subject positions). Consequently, our data indicated that there can be a strong  relationship between subjecthood and linguistic form of the mentions.
+
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[scale=0.5]{figures/grammaticalfunction.png}
+%    \caption{Grammatical Roles}
+%    \label{fig:grammaticalfunction}
+%\end{figure}
+
+%we  proposed a novel comprhensive annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement showed that our scheme can be reliably applied to languages similar to Turkish in the relevant respects. We created a new corpus of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises  60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of  entities in text in addition to overt noun phrases and pronouns.
+
+
+\subsection{Analyses of Referential Form Choice}
 By performing analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and sentential positioning, this section reveals how each dimension individually shapes referential form choice in situated dialogs. 
 
 Here, each \textit{observation} corresponds to a single instance of referential expression production within dialogs. Specifically, an observation is defined as a collection of a referring expression (i.e., full noun phrase, overt pronoun, or zero pronoun), its associated linguistic, syntactic, and discourse-level features (e.g., grammatical role, distance, topicality, and competition), and its antecedent and referent properties, including discourse context and speaker information.

@@ -20,10 +20,10 @@
 
 %While much of the existing research on coreference has relied on monologic and often written text genres (e.g., news, narrative, and articles), dialog presents distinct opportunities and challenges. It introduces features such as turn-taking, spontaneous speech phenomena (e.g., disfluencies, repairs, ungrammaticalities), and shared task contexts that shape referential choices in ways not typically observed in written language. Moreover, Turkish, as a morphologically rich, pro-drop language with flexible word order, presents unique patterns of referential omission and realization that necessitate data-driven investigation. In this section, we describe the methodology used to create the corpus, including the selection of dialog data, text preparation, annotation procedures, and the steps taken to ensure the accuracy and consistency of the annotations. This corpus forms the empirical basis for all subsequent analyses reported in this thesis.
 
-The empirical study of referential phenomena requires a corpus that is both reliably annotated and representative of natural language use. To this end, we built a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions in a naturalistic setting. We selected situated dialogs as the genre for our corpus. Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
+The empirical study of referential phenomena requires a dataset that is both representative of natural language use and reliably annotated. To this end, we built a corpus specifically designed to capture how Turkish speakers select among alternative referring expressions in a problem solving setting. We selected situated dialogs as the genre for our corpus. Our decision to focus on situated dialogs as our texts was motivated by several reasons. First, situated dialogs provide rich contextual information, including the nature of the task, the setting, discourse participants, entities in the physical context, and shared knowledge among participants. Additionally, situated dialogs possess the spontaneity and complexity of natural language interaction absent in experimental stimuli or controlled experiments. This makes them valuable for testing cognitive and linguistic theories and hypotheses. Moreover, they offer diverse linguistic structures since they are produced in a situated context. Analyzing them can help investigate how these forms evolve throughout the text.
 
 \subsection{Experimental setup}
-Our data were taken from an experimental study where pairs were expected to communicate to achieve their goal \parencite{mance-calisir-2018-genis}. The task setting included tangram puzzles where participants with specific roles were asked to solve a tangram puzzle where they were to construct a target shape using geometric shapes called tans. The pairs were exposed to the problem through a tangram simulator similar to the one used by Spanger et al. (2009) and Tokunaga et al. (2010). The simulator displays two distinct areas: a part for the target shape and another part for the working space, as in Figure . The working space enables the operator to move, flip, and rotate the pieces shown on the computer screen.
+Our data were taken from an experimental study where pairs were expected to communicate to achieve their goal \parencite{mance-calisir-2018-genis}. The task setting included tangram puzzles where participants with specific roles were asked to solve a tangram puzzle where they were to construct a target shape using geometric shapes called tans. The pairs were exposed to the problem through a tangram simulator similar to the one used by Spanger et al. (2009) and Tokunaga et al. (2010). The simulator displays two distinct areas: a part for the target shape and another part for the working space, as in Figure X. The working space enables the operator to move, flip, and rotate the pieces shown on the computer screen.
 
 %The study was designed to investigate the social cognitive skills of individuals diagnosed with Atusim Spectrum Disorder.
 
@@ -88,37 +88,20 @@ Grey parallelgram & greyp            \\
 %We hired three graduate students, who are native speakers of Turkish with the necessary linguistic background for annotation. We conducted training sessions with materials that were not included in the corpus to familiarize them with the coreference task and test our annotation scheme. We detected the challenging issues and specified how to handle them.
 
 \subsection{Annotation scheme development}
-We evaluated available schemes and found out that they do not capture the annotation of sub-word morphological units and null elements.  Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced languages which frequently utilize null elements, especially Turkic languages.
+We examined available schemes and found out that they do not capture the annotation of sub-word morphological units and null elements necessary for Turkish. Therefore, we developed a scheme which is comprehensive enough to handle all realizations of mentions at different levels of Turkish structure. In this way, the scheme could be a model for morphologically rich low-resourced languages which frequently utilize null elements, especially Turkic languages. Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows \textcite{van-deemter-kibble-2000-coreferring}: ``$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
 
-Our annotation scheme mainly focuses on how to annotate co-referring expressions. Our definition of coreference follows \textcite{van-deemter-kibble-2000-coreferring}: ``$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) = Referent($\alpha_2$)"
+%However, certain anaphoric relations fall beyond the scope of this work.Discourse deixis \parencite{webber-1988-discourse} can be associated with coreference but discourse deictic expressions may refer to preceding or succeeding discourse segments, such as clauses or sentences. Given that the antecedents in these cases are non-nominal expressions \parencite{calli-2012-demonstrative}, we do not include them in our dataset. Additionally, there exists another type of relationship between an anaphor and its antecedent beyond identity relations. Bridging anaphora \parencite{clark-1975-bridging}, also known as associative anaphora \parencite{hawkins-1978-definiteness}, requires the hearer or reader to establish an indirect connection between the anaphor and its antecedent, drawing on their world knowledge. In sentence \ref{ex:cover}, the cover functions as the anaphor and \emph{a book} as its antecedent. The reader infers the relationship because it is commonly understood that covers are parts of books. 
 
-However, certain anaphoric relations fall beyond the scope of this work.
-Discourse deixis \parencite{webber-1988-discourse} can be associated with
-coreference but discourse deictic expressions may refer to preceding or
-succeeding discourse segments, such as clauses or sentences. Given that the
-antecedents in these cases are non-nominal expressions
-\parencite{calli-2012-demonstrative}, we do not include them in our dataset.
-Additionally, there exists another type of relationship between an anaphor and
-its antecedent beyond identity relations. Bridging anaphora
-\parencite{clark-1975-bridging}, also known as associative anaphora \parencite{hawkins-1978-definiteness}, requires the hearer or reader to establish an indirect connection between the anaphor and its antecedent, drawing on their world knowledge. In sentence \ref{ex:cover}, the cover functions as the anaphor and \emph{a book} as its antecedent. The reader infers the relationship because it is commonly understood that covers are parts of books. 
+%\ex.\label{ex:cover}The man brought \underline{a book}. \textbf{The cover} has a nice illustration.
 
-\ex.\label{ex:cover}The man brought \underline{a book}. \textbf{The cover} has a nice illustration.
+%Following this, our dataset relies on referentiality and strict coreference of noun phrases. The operational test we employ for referentiality is case-marking. In this regard, we ignore all the nominal expressions that come in non-case-marked positions (see below for examples and exceptions).  
 
-This brings us to the central aspects of the present study:  
-
-\begin{itemize}
-\item referentiality 
-\item strict coreference.
-\end{itemize}
-
-The present work is limited to the annotation of referential noun phrases. The operational test we employ for referentiality is case-marking. In this regard, we ignore all the nominal expressions that come in non-case-marked positions (see below for examples and exceptions).  
-
-We limited ourselves to strict coreference between referents, leaving out looser linking relations like discourse deixis and bridging anaphora.
-
-Our scheme also involves annotating the grammatical roles of the mentions with the embedding level (matrix or subordinate) of their occurrences. 
+%We limited ourselves to strict coreference between referents, leaving out looser linking relations like discourse deixis and bridging anaphora.
 
 
-Our scheme restricts the class of mentions which are to be annotated as referential noun phrases and their manifestations as agreement markers on predicates, possessive suffixes, and null elements. We correlate referentiality of a referring expression with case-marking \parencite{ozturk-2005-case}. Although it is problematic at times especially at the conceptual level, it provides a strong basis for decision-making during annotation. The other condition is that the noun phrase should refer to another expression with an identity relation either anaphorically or cataphorically. Therefore, a mention qualifies as a markable only if it is case-marked and part of a coreferential chain. We annotate the full span of the overt entities due to maximal projection principle, which is established in most schemes. Here are the types of Turkish markables included in the present work: 
+
+
+Our scheme restricts the class of mentions which are to be annotated as referential noun phrases and their manifestations as agreement markers on predicates, possessive suffixes, and null elements. We correlate referentiality of a referring expression with case-marking \parencite{ozturk-2005-case}. Although it is problematic at times especially at the conceptual level, it provides a strong basis for decision-making during annotation. The other condition is that the noun phrase should refer to another expression with an identity relation either anaphorically or cataphorically. Therefore, a mention qualifies as a markable only if it is case-marked and part of a coreferential chain. We annotate the full span of the overt entities due to maximal projection principle, which is established in most schemes. Our scheme also involves annotating the grammatical roles of the mentions with the embedding level (matrix or subordinate) of their occurrences.  Here are the types of Turkish markables included in the present work: 
 
 \noindent\textit{Overt nominals:}
 
@@ -182,18 +165,15 @@ Ali \textbf{teacher}  become.Past.\\
 'Do \textbf{like this}.'
 
 \subsubsection{Various issues in coreference annotation}
-The annotation process revealed a number of issues and challenges that, in our opinion, might be of help for researchers planning to build similar corpora for languages like Turkish. 
-
-One issue that complicated the annotation process was the annotation of embedded mentions. As a principle stated above, we annotate the whole noun phrase but sometimes the phrase can consist of other mentions. For instance in a form like in \ref{ex:embed}, the markable \emph{the book}  is embedded in \emph{the man who brough the book}. We annotated the embedded mention along with the larger one, in cases where there is a reference back to the embedded markable in the text.
+The annotation process revealed a number of issues and challenges. One issue that complicated the annotation process was the annotation of embedded mentions. As a principle stated above, we annotate the whole noun phrase but sometimes the phrase can consist of other mentions. For instance in a form like in \ref{ex:embed}, the markable \emph{the book}  is embedded in \emph{the man who brough the book}. We annotated the embedded mention along with the larger one, in cases where there is a reference back to the embedded markable in the text.
 
 \exig.\label{ex:embed}[[Kitabı]$_{M2}$ getiren adam]$_{M1}$ gitti.\\  
 book-Acc bring.Rel man.Nom left\\
 `{\bf The man} who brought {\bf the book} left.'
 
-
 A similar issue arose with coordinated noun phrases where there are separate references to both the entire NP and individually to its components. 
 
-\textbf{Mentions in compounds} Turkish noun-noun compounds do not involve case marking on the dependent noun. Although this Such phrases pose a problem to our referentiality criterion. They do not have a case marking but still could be an entity in the real world. We apply the criterion here we use for the emebedded mentions and annotate them if there is a reference to that item.
+\textbf{Mentions in compounds} Turkish noun-noun compounds do not involve case marking on the dependent noun. Although such phrases pose a problem to our referentiality criterion. They do not have a case marking but still could be an entity in the real world. We apply the criterion here we use for the emebedded mentions and annotate them if there is a reference to that item.
 
 \exg. {Mevlana} türbesi \\
 {Rumi} tomb \\
@@ -240,71 +220,3 @@ We built a custom tool in Python that (i) exports the annotated texts from our a
 %Cohen's $\kappa$ \parencite{cohen-1960-coefficient} and Krippendorf's $\alpha$ \parencite{krippendorff-1970-estimating} are two widely used coefficients to measure inter-annotator agreement reliability in NLP annotation tasks \parencite{artstein-poesio-2008-intercoder}. Cohen's $\kappa$ has been developed to measure inter-annotator reliability between two annotators for nominal data taking chance factor into account. Fleiss $\kappa$ \parencite{fleiss-1971-measuring} is an extension which can measure the agreement between two or more coders. Similarly, Krippendorf's $\alpha$ can measure the agreement between two or more coders, but can be applied to different metrics (eg. nominal, ordinal, interval, and etc.).However, these coefficients are not the best candidates for coreference annotation because mentions and relations are not fixed and the negative cases are unknown \parencite{deleger-etal-2012-building}. Under such circumstances,The agreement between annotators can be measured with standard measures like precision, recall, and F-score \parencite{brants-2000-interannotator,hripcsak-rothschild-2005-agreement}. 
 
 We took one of the annotations to be predictions and the other one to be our gold standard to calculate F1 score to measure the agreement between our annotators for each text using the formulae below. We adopted the basic metrics introduced in \textcite{sang-de-meulder-2003-introduction} and implemented a strict evaluation based on the exact matches between both mentions and relations. Our annotators achieved high precision, recall  and F1 scores (0.96) for mentions and (0.90) for relations on average, which is quite satisfactory for corefererence annotation task (See Table~\ref{tab:fscore} for interannotator agreement scores). 
-
-\subsubsection{Descriptive statistics of the corpus}
-We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
-
-\begin{table}[h]
-    \centering
-    \caption{Counts of the corpus}
-    \label{tab:tokens}
-    \begin{tabular}{cccc}
-    \hline
-         & \textbf{tokens} & \textbf{mentions}& \textbf{entities} \\
-    \hline
-    \textbf{mean} & 306 & 102 & 12 \\
-    \textbf{min}  & 127 & 43 & 7 \\
-    \textbf{max}  & 961 & 280 & 19 \\
-    \textbf{std } & 167 & 48 & 2.5 \\
-    \hline
-    \textbf{total}& 18360 & 6120 & 720 \\
-    \hline
-    \end{tabular}  
-\end{table}
-
-Our analysis indicated that there is an average of 12.3 entities and 102.4 mentions per dialogue, which means that each entity is mentioned approximately 8.2 times on average throughout a dialog. 
-
-%\begin{table}[h]
-%    \centering
-%    \begin{tabular}{ccc}
-%    \hline
-%    \textbf{mentions} & \textbf{entities} & \textbf{mentions/entities}\\
-%    \hline
-%    102.4& 12.3& 8.2\\
-%    \hline
-%    \end{tabular}
-%    \caption{Average number of entities and mentions}
-%    \label{tab:mentions}
-%\end{table}
-
-%\section{Grammatical functions of the mentions}
-%We  also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. (See Figure~\ref{fig:roles} for the percentage of grammatical roles of mentions)
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/roles.png}
-%    \caption{Grammatical Roles}
-%    \label{fig:roles}
-%\end{figure}
-
-%We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\% (See Figure~\ref{fig:form} for the percentage of forms of the mentions).
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/form.png}
-%    \caption{Linguistic forms}
-%    \label{fig:form}
-%\end{figure}
-
-%We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms (See Figure~\ref{fig:grammaticalfunction}  for null forms in subject and non-subject positions). Consequently, our data indicated that there can be a strong  relationship between subjecthood and linguistic form of the mentions.
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/grammaticalfunction.png}
-%    \caption{Grammatical Roles}
-%    \label{fig:grammaticalfunction}
-%\end{figure}
-
-%we  proposed a novel comprhensive annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement showed that our scheme can be reliably applied to languages similar to Turkish in the relevant respects. We created a new corpus of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises  60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of  entities in text in addition to overt noun phrases and pronouns.
-
-

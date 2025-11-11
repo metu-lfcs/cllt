@@ -150,7 +150,7 @@ To highlight the conceptual organization of the selected features, Table~\ref{ta
     \end{tabular}
 \end{table}
 
-\subsection{XGBoost Modeling and Results}
+\subsection{Machine learning analysis}
 Our dataset contains a diverse set of variables, including categorical features
 (e.g., arole, rrole), continuous features (e.g., sdist, mrank), and competition
 metrics (mcomp0, mcomp2). We used XGBoost from the family of Gradient Boosting
@@ -182,6 +182,8 @@ The independent variables were selected based on theoretical motivations and emp
 \end{itemize}
 
 Categorical variables were converted to factors and then one-hot encoded for processing via XGBoost.
+
+
 
 \subsubsection{Modeling with XGBoost}
 
@@ -236,3 +238,4 @@ The results indicated that discourse-related features were dominant:
 
 The XGBoost modeling results provide evidence that referential form selection in Turkish dialog is best predicted by discourse-level variables, particularly \texttt{competition} and \texttt{distance}. Linguistic factors play a secondary role, while interactional variables contribute minimally. These findings align with current theories that emphasize the role of discourse structure and accessibility in reference production.
 
+%Evaluating feature importance using Sequential Forward Search and Recursive Feature Elimination methods confirmed the robustness of these results, with competition and distance consistently ranking as top predictors across different selection strategies.
