@@ -1,75 +1,11 @@
-\section{Results}
-\subsubsection{Descriptive statistics of the corpus}
-We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
+\section{Analyses}
 
-\begin{table}[h]
-    \centering
-    \caption{Counts of the corpus}
-    \label{tab:tokens}
-    \begin{tabular}{cccc}
-    \hline
-         & \textbf{tokens} & \textbf{mentions}& \textbf{entities} \\
-    \hline
-    \textbf{mean} & 306 & 102 & 12 \\
-    \textbf{min}  & 127 & 43 & 7 \\
-    \textbf{max}  & 961 & 280 & 19 \\
-    \textbf{std } & 167 & 48 & 2.5 \\
-    \hline
-    \textbf{total}& 18360 & 6120 & 720 \\
-    \hline
-    \end{tabular}  
-\end{table}
-
-Our analysis indicated that there is an average of 12.3 entities and 102.4 mentions per dialogue, which means that each entity is mentioned approximately 8.2 times on average throughout a dialog. 
-
-%\begin{table}[h]
-%    \centering
-%    \begin{tabular}{ccc}
-%    \hline
-%    \textbf{mentions} & \textbf{entities} & \textbf{mentions/entities}\\
-%    \hline
-%    102.4& 12.3& 8.2\\
-%    \hline
-%    \end{tabular}
-%    \caption{Average number of entities and mentions}
-%    \label{tab:mentions}
-%\end{table}
-
-%\section{Grammatical functions of the mentions}
-%We  also looked at the grammatical functions of the mentions. We found out that 50.5\% of the mentions occupy a subject position in a sentence. 49.5\% of the mentions occupy an object position or part of a genitive possessive construction. (See Figure~\ref{fig:roles} for the percentage of grammatical roles of mentions)
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/roles.png}
-%    \caption{Grammatical Roles}
-%    \label{fig:roles}
-%\end{figure}
-
-%We also analyzed the form of our referring expressions. We observed a relatively close distribution of null and overt form in our mentions. The percentage of mentions which have overt forms is 57.3\% while the percentage of null forms is 42.7\% (See Figure~\ref{fig:form} for the percentage of forms of the mentions).
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/form.png}
-%    \caption{Linguistic forms}
-%    \label{fig:form}
-%\end{figure}
-
-%We aligned the grammatical function of the referring expressions along with their forms to see if the grammatical function has a relation with the form. When we looked at the mentions which occupy the subject position, we observed that 61.91\% of the expressions have null forms. However, when we looked at the non-subject positions including objects and all other positions, our analysis showed that only 23.34\% of referring expressions have null forms (See Figure~\ref{fig:grammaticalfunction}  for null forms in subject and non-subject positions). Consequently, our data indicated that there can be a strong  relationship between subjecthood and linguistic form of the mentions.
-
-%\begin{figure}[h]
-%    \centering
-%    \includegraphics[scale=0.5]{figures/grammaticalfunction.png}
-%    \caption{Grammatical Roles}
-%    \label{fig:grammaticalfunction}
-%\end{figure}
-
-%we  proposed a novel comprhensive annotation scheme about how to annotate coreferential phenomena including both overt and null mentions in a morphologically rich and pro drop Turkic language. The high inter-annotator agreement showed that our scheme can be reliably applied to languages similar to Turkish in the relevant respects. We created a new corpus of situated dialogs manually annotated for mentions and coreference relations. Our work has made novel contributions in a number of ways. Our dataset comprises  60 conversational texts. To our knowledge, it has been the first dialog corpus, which has been annotated for mentions and coreference relations in Turkish. Another significant contribution is that it includes null elements, agreement markers, and possessive suffixes as realizations of  entities in text in addition to overt noun phrases and pronouns.
-
-
-\subsection{Analyses of Referential Form Choice}
+In this section we provide the analyses of the features we discussed in \S\ref{sc:litrev}.
 By performing analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and sentential positioning, this section reveals how each dimension individually shapes referential form choice in situated dialogs. 
 
 Here, each \textit{observation} corresponds to a single instance of referential expression production within dialogs. Specifically, an observation is defined as a collection of a referring expression (i.e., full noun phrase, overt pronoun, or zero pronoun), its associated linguistic, syntactic, and discourse-level features (e.g., grammatical role, distance, topicality, and competition), and its antecedent and referent properties, including discourse context and speaker information.
+
+\subsection{Analyses of Referential Form Choice}
 
 %Therefore, each observation captures a complete referential act within a dialog, reflecting a speaker's choice of referential form under specific cognitive, grammatical, and interactional conditions. As such, the unit of analysis is not the referent or entity, but the referential form decision made at a particular point in the dialog and the collection.
 
@@ -77,19 +13,21 @@ Here, each \textit{observation} corresponds to a single instance of referential 
 
 %The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 2796 observations and 27 features.
 
-In the dataset, we analyzed the overall distribution of referring expressions (REs) across three linguistic forms: full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). 
-The initial dataset comprised a total of 5732??? observations. When we focus only on the mentions referring to discourse participants, there remained XXXX. The distribution of remaining mentions are as follows:
+In the dataset, we analyzed the overall distribution of referring expressions
+(REs) across three linguistic forms: full noun phrases (\feature{fullnp}), overt
+pronouns (\feature{overt}), and zero pronouns (\feature{zero}).
+The initial dataset comprised a total of 5732??? observations. When we exclude
+the mentions referring to discourse participants, there remained XXXX. The
+distribution of remaining mentions are as follows:\todo{sayilar kac, ve niye
+exclude ettik.}
 
 \begin{itemize}
-\item Full noun phrases (fullnp): 1375 occurrences
-\item Overt pronouns (overt): 443 occurrences
-\item Zero pronouns (zero): 978 occurrences
+    \item Full noun phrases (fullnp): 1375 occurrences (49\%)
+\item Overt pronouns (overt): 443 occurrences (16\%)
+\item Zero pronouns (zero): 978 occurrences (35\%)
 \end{itemize}
 
-The distribution of referring expression forms in our dataset was not uniform. Full noun phrases (n = 1375, 49\%), zero pronouns (n = 978, 35\%), and overt pronouns (n = 443, 16\%) showed substantial differences in frequency. 
-
 When mentions of participants are removed, the results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
-
 
 \subsection{Distance/Recency}
 To examine whether there are significant differences in the number of intervening sentences (\texttt{sdist}) based on the form of referring expressions (\texttt{rform}: full noun phrases, overt pronouns, and zero pronouns), we generated a stacked percentage bar plot  (Figure~\ref{fig:rform_sdist}).
@@ -103,12 +41,34 @@ To examine whether there are significant differences in the number of intervenin
 
 The plot shows how the distribution of referring forms changes as the sentence distance between antecedent and referent increases. When the referent follows closely after the antecedent (\texttt{sdist} = 1 and 2), zero pronouns dominate, comprising over half of all referring forms. However, as sentence distance increases (\texttt{sdist} = 3 and 5), the use of full noun phrases becomes more prevalent, while the proportion of zero pronouns decreases. This pattern suggests that greater discourse distance is associated with a shift toward more explicit referring expressions, likely reflecting the reduced accessibility of the antecedent across longer spans. To statistically assess whether the observed differences in sentence distance across referring forms are significant, a Kruskal-Wallis test was conducted comparing \texttt{sdist} values across the three referring expression types. 
 
-A Kruskal-Wallis test revealed a highly significant effect of referring expression form (\texttt{rform}) on the number of sentences between the antecedent and referent (\texttt{sdist}), $\chi^2(2) = 704.96$, $p < .05$. The effect size was large ($\varepsilon^2 = 0.252$), suggesting that referential form is strongly influenced by the temporal distance from its antecedent. Post-hoc pairwise comparisons with Bonferroni correction showed that full noun phrases occurred at significantly greater sentence distances than both overt pronouns ($Z = 16.48$, $p < .05$) and zero pronouns ($Z = 24.98$, $p < .05$), and overt pronouns also occurred at slightly greater distances than zero pronouns ($Z = 2.52$, $p = .035$). 
+A Kruskal-Wallis test revealed a highly significant effect of referring
+expression form (\texttt{rform}) on the number of sentences between the
+antecedent and referent (\feature{sdist}), $\chi^2(2) = 704.96$, $p < .05$. The
+effect size was large ($\varepsilon^2 = 0.252$), suggesting that referential
+form is strongly influenced by the sentential distance from its antecedent.
+Post-hoc pairwise comparisons with Bonferroni correction showed that full noun
+phrases occurred at significantly greater sentence distances than both overt
+pronouns ($Z = 16.48$, $p < .05$) and zero pronouns ($Z = 24.98$, $p < .05$),
+and overt pronouns also occurred at slightly greater distances than zero
+pronouns ($Z = 2.52$, $p = .035$).
 
 These findings indicate that as sentence distance increases, speakers increasingly opt for more explicit referring expressions, a pattern consistent with accessibility-based models of reference. Zero and overt pronouns, by contrast, tend to be used when the antecedent remains highly accessible within a close discourse span.
 
+\todo{wdist eklenecek}
+
+\todo{grafige count'lar eklenecek}
+
+\todo{clark sengul isi dusunulecek}
+
 \subsection{Grammatical Role}
-To understand the relationship between the referential form of grammatical role of referring expressions, we conducted a Pearson's Chi-squared test along with additional visualizations.
+To understand how the grammatical role of the antecedent affects the referential
+form, we conducted a Pearson's Chi-squared test along with additional
+visualizations. We looked at three potential effects. (1) the effect of the role
+of the antecedent (\feature{arole}) on the referential form (\feature{rform});
+(2) the effect of the role of the referent (\feature{rrole}) on the referential
+form (\feature{rform}); and finally (3) the role of the transition of roles from
+the antecedent to the referent (e.g., subject to subject, object to subject,
+etc.) on the referential form (\feature{rform}).
 
 \subsubsection{Antecedent role}
 First, we explored the relationship between antecedent role \texttt{arole} (\texttt{obj}: object,
@@ -116,7 +76,8 @@ First, we explored the relationship between antecedent role \texttt{arole} (\tex
 
 \begin{table}[ht]
     \centering
-    \caption{Distribution of grammatical roles across referential forms}
+    \caption{Distribution of grammatical roles (\feature{arole}) across
+    referential forms (\feature{rform})}
     \label{tab:roles_by_form}
     \begin{tabular}{lccccc}
     \toprule
@@ -130,10 +91,17 @@ First, we explored the relationship between antecedent role \texttt{arole} (\tex
     
     \end{table}
 
-A Pearson's Chi-squared test revealed a statistically significant association between referring expression form (\texttt{rform}) and the grammatical role of the antecedent (\texttt{arole}), $\chi^2$(8) = 16.50, p = .036. However, the strength of this association was very weak (Cramér's V = 0.054; Contingency Coefficient = 0.077), suggesting that while grammatical role exerts some influence on the choice of referring form, it is likely to be one of several factors shaping referential decisions.
+A Pearson's Chi-squared test revealed a statistically significant association
+between referring expression form (\texttt{rform}) and the grammatical role of
+the antecedent (\texttt{arole}), $\chi^2$(8) = 16.50, p = .036. However, the
+strength of this association was very weak (Cramér's V = 0.054; Contingency
+Coefficient = 0.077), suggesting that while grammatical role exerts some
+influence on the choice of referring form, it is likely to be one of several
+factors shaping referential decisions.\todo{bu finding kime contradictory, kime
+complementary}
 
-\subsubsection{Mention role}  
-We also investigated the relationship between \texttt{rrole} (\texttt{subj}: subject)\texttt{obj}: object, \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns). 
+\subsubsection{Mention role}
+We also investigated the relationship between \texttt{rrole} (\texttt{subj}: subject)\texttt{obj}: object, \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
 
 \begin{table}[ht]
     \centering
@@ -147,14 +115,14 @@ We also investigated the relationship between \texttt{rrole} (\texttt{subj}: sub
     Overt Pronoun   & 266 &  55 & 15 & 20 &  87 \\
     Zero Pronoun    & 456 & 308 & 11 & 28 & 175 \\
     \bottomrule
-    \end{tabular} 
+    \end{tabular}
 \end{table}
 
-Table~\ref{tab:rform_rrole} presents the distribution of referring expression forms across different grammatical roles of the referents. Full noun phrases were most frequently used when the referent served as an object (745 instances) or a possessor (344 instances), while zero pronouns were common for both objects (456 instances) and possessors (308 instances). Overt pronouns appeared less frequently across all roles but showed a relatively higher presence for objects (266 instances) and subjects (87 instances). Overall, the grammatical role of the referent showed some influence on the choice of referring expression form, with objects and possessors being the most prominent roles for all forms.    
+Table~\ref{tab:rform_rrole} presents the distribution of referring expression forms across different grammatical roles of the referents. Full noun phrases were most frequently used when the referent served as an object (745 instances) or a possessor (344 instances), while zero pronouns were common for both objects (456 instances) and possessors (308 instances). Overt pronouns appeared less frequently across all roles but showed a relatively higher presence for objects (266 instances) and subjects (87 instances). Overall, the grammatical role of the referent showed some influence on the choice of referring expression form, with objects and possessors being the most prominent roles for all forms.
 
 A Pearson's Chi-squared test revealed a statistically significant association between referring expression form (\texttt{\texttt{rform}}) and the grammatical role of the referent (\texttt{rrole}), $\chi^2$(8) = 81.00, p < .05. Although the association was statistically robust, the effect size was weak (Cramér's V = 0.12; Contingency Coefficient = 0.168), indicating that while grammatical role influenced referring form choice, its contribution was modest relative to other discourse factors.
 
-The results indicate that the grammatical role of the referent (\texttt{rrole}) shows a stronger association with referring expression form than the grammatical role of the antecedent (\texttt{arole}). While both associations were statistically significant, the effect size for \texttt{rrole} (Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V = 0.054), suggesting that the grammatical role at the point of reference — when the speaker produces the referring expression — exerts greater influence on form choice than the grammatical role of the previously mentioned antecedent. 
+The results indicate that the grammatical role of the referent (\texttt{rrole}) shows a stronger association with referring expression form than the grammatical role of the antecedent (\texttt{arole}). While both associations were statistically significant, the effect size for \texttt{rrole} (Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V = 0.054), suggesting that the grammatical role at the point of reference — when the speaker produces the referring expression — exerts greater influence on form choice than the grammatical role of the previously mentioned antecedent.
 
 
 \subsection{Topicality}
