@@ -43,7 +43,8 @@ The plot shows how the distribution of referring forms changes as the sentence d
 
 A Kruskal-Wallis test revealed a highly significant effect of referring
 expression form (\texttt{rform}) on the number of sentences between the
-antecedent and referent (\feature{sdist}), $\chi^2(2) = 704.96$, $p < .05$. The
+antecedent and referent (\feature{sdist}), $\chi^2(2) = 704.96$, $p <
+.05$.\todo{revise} The
 effect size was large ($\varepsilon^2 = 0.252$), suggesting that referential
 form is strongly influenced by the sentential distance from its antecedent.
 Post-hoc pairwise comparisons with Bonferroni correction showed that full noun
@@ -71,8 +72,11 @@ the antecedent to the referent (e.g., subject to subject, object to subject,
 etc.) on the referential form (\feature{rform}).
 
 \subsubsection{Antecedent role}
-First, we explored the relationship between antecedent role \texttt{arole} (\texttt{obj}: object,
-\texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
+First, we explored the relationship between antecedent role \texttt{arole}
+(\texttt{obj}: object,
+\texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the
+\texttt{rform} (\feature{fullnp}, \feature{overt} pronoun, \feature{zero}
+pronoun).\todo{tabloya ek grafik, yuzdeleri de gosteren bar plot}
 
 \begin{table}[ht]
     \centering
@@ -88,7 +92,7 @@ First, we explored the relationship between antecedent role \texttt{arole} (\tex
     \textbf{zero}   & 555 & 235 & 14 & 26 & 148 \\
     \bottomrule
     \end{tabular}
-    
+
     \end{table}
 
 A Pearson's Chi-squared test revealed a statistically significant association
@@ -101,34 +105,52 @@ factors shaping referential decisions.\todo{bu finding kime contradictory, kime
 complementary}
 
 \subsubsection{Mention role}
-We also investigated the relationship between \texttt{rrole} (\texttt{subj}: subject)\texttt{obj}: object, \texttt{s\_subj}: subordinate subject, \texttt{subj}: subject) and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
+We also investigated the relationship between \texttt{rrole} (\texttt{subj}:
+subject), \texttt{obj}: object, \texttt{s\_subj}: subordinate subject,
+\texttt{subj}: subject) and the \texttt{rform} (\feature{fullnp},
+\feature{overt}, \feature{zero}).
 
 \begin{table}[ht]
     \centering
-    \caption{Cross-tabulation of Referring Expression Form (\texttt{\texttt{rform}}) and Grammatical Role of the Mention (\texttt{\texttt{rrole}})}
+    \caption{Cross-tabulation of Referring Expression Form (\texttt{rform}) and Grammatical Role (\texttt{rrole})}
     \label{tab:rform_rrole}
     \begin{tabular}{lrrrrr}
     \toprule
     \textbf{Referring Form} & \texttt{obj} & \texttt{poss} &  \texttt{s\_obj} &  \texttt{s\_subj} &  \texttt{subj} \\
     \midrule
-    Full NP         & 745 & 344 & 40 & 60 & 186 \\
-    Overt Pronoun   & 266 &  55 & 15 & 20 &  87 \\
-    Zero Pronoun    & 456 & 308 & 11 & 28 & 175 \\
+    \feature{fullnp}         & 745 & 344 & 40 & 60 & 186 \\
+    \feature{overt}   & 266 &  55 & 15 & 20 &  87 \\
+    \feature{zero}    & 456 & 308 & 11 & 28 & 175 \\
     \bottomrule
     \end{tabular}
 \end{table}
 
 Table~\ref{tab:rform_rrole} presents the distribution of referring expression forms across different grammatical roles of the referents. Full noun phrases were most frequently used when the referent served as an object (745 instances) or a possessor (344 instances), while zero pronouns were common for both objects (456 instances) and possessors (308 instances). Overt pronouns appeared less frequently across all roles but showed a relatively higher presence for objects (266 instances) and subjects (87 instances). Overall, the grammatical role of the referent showed some influence on the choice of referring expression form, with objects and possessors being the most prominent roles for all forms.
 
-A Pearson's Chi-squared test revealed a statistically significant association between referring expression form (\texttt{\texttt{rform}}) and the grammatical role of the referent (\texttt{rrole}), $\chi^2$(8) = 81.00, p < .05. Although the association was statistically robust, the effect size was weak (Cramér's V = 0.12; Contingency Coefficient = 0.168), indicating that while grammatical role influenced referring form choice, its contribution was modest relative to other discourse factors.
+A Pearson's Chi-squared test revealed a statistically significant association
+between referring expression form (\texttt{\texttt{rform}}) and the grammatical
+role of the referent (\texttt{rrole}), $\chi^2$(8) = 81.00, p $<$ .05. Although the association was statistically robust, the effect size was weak (Cramér's V = 0.12; Contingency Coefficient = 0.168), indicating that while grammatical role influenced referring form choice, its contribution was modest relative to other discourse factors.
 
-The results indicate that the grammatical role of the referent (\texttt{rrole}) shows a stronger association with referring expression form than the grammatical role of the antecedent (\texttt{arole}). While both associations were statistically significant, the effect size for \texttt{rrole} (Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V = 0.054), suggesting that the grammatical role at the point of reference — when the speaker produces the referring expression — exerts greater influence on form choice than the grammatical role of the previously mentioned antecedent.
+The results indicate that the grammatical role of the referent (\texttt{rrole})
+shows a stronger association with referring expression form (\feature{rform})
+than the grammatical role of the antecedent (\texttt{arole}). While both
+associations were statistically significant, the effect size for \texttt{rrole}
+(Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V
+= 0.054), suggesting that the grammatical role at the point of reference — when
+the speaker produces the referring expression — exerts greater influence on form
+choice than the grammatical role of the previously mentioned
+antecedent.\todo{bunu include edecek miyiz?}
 
 
 \subsection{Topicality}
-Discourse-level density metrics offer critical insights into the contextual conditions that shape referential choices. In particular, topicality reflects the extent to which an entity is mentioned and remains salient across discourse segments. Higher topicality typically indicates increased discourse prominence or competition, which may influence the form of referring expressions used by speakers. 
 
-%In this study, four complementary density measures were calculated. The first two metrics, \textit{mdensity\_a} and \textit{mdensity\_as}, capture the global density of mentions and mention-bearing sentences, respectively, since the first mention of the entity. These measures reflect cumulative discourse salience and accessibility. In contrast, \textit{mdensity\_m} and \textit{mdensity\_s} provide local estimates of density based on the most recent discourse window (i.e., mentions or mention-bearing sentences within the last $n$ sentences). 
+We distinguish between two types of topicality as in \S\ref{sc:topicality}:
+sentence topicality and discourse topicality. We analyze the effects of the
+topicality status of the antecedent in both dimensions on the referential form (\feature{rform}).
+
+% Discourse-level density metrics offer critical insights into the contextual conditions that shape referential choices. In particular, topicality reflects the extent to which an entity is mentioned and remains salient across discourse segments. Higher topicality typically indicates increased discourse prominence or competition, which may influence the form of referring expressions used by speakers.
+
+%In this study, four complementary density measures were calculated. The first two metrics, \textit{mdensity\_a} and \textit{mdensity\_as}, capture the global density of mentions and mention-bearing sentences, respectively, since the first mention of the entity. These measures reflect cumulative discourse salience and accessibility. In contrast, \textit{mdensity\_m} and \textit{mdensity\_s} provide local estimates of density based on the most recent discourse window (i.e., mentions or mention-bearing sentences within the last $n$ sentences).
 
 %By examining the distribution of referring expression forms (\textit{full noun phrases}, \textit{overt pronouns}, and \textit{zero pronouns}) across these density metrics, we aim to explore whether the choice of referring expression is sensitive to global and/or local discourse density. The following sections report the results of this analysis.
 
