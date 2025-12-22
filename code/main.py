@@ -381,8 +381,8 @@ def to_excel(system: List[nx.DiGraph]):
     with pd.ExcelWriter(f'report-{make_file_tag()}.xlsx', mode='w') as xls:
         salience_metrics = report_salience_metrics(system)
         report_raw_data(system).to_excel(xls, index=False, sheet_name='data')
-        report_edges(system,include_sent_mates=True, include_participants=True).to_excel(xls, index=False, sheet_name='refs')
-        report_chains(system).to_excel(xls, index=False, sheet_name='chains') 
+        report_edges(system,include_sent_mates=True, include_participants=False).to_excel(xls, index=False, sheet_name='refs')
+        report_chains(system).to_excel(xls, index=False, sheet_name='chains')
         report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
         salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
 #         report_form_rankings(system,salience_metrics).to_excel(xls, index=False, sheet_name='form_ranks')
