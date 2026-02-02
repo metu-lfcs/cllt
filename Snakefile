@@ -1,20 +1,27 @@
+import base64
 import glob
+import json
 from pathlib import Path
+
+import yaml
 
 configfile: "configs/pipeline.yaml"
 
 RAW = config["raw_data"]
-PAPER_TEX = config["paper_tex"]
+CLEAN = config.get("clean_data", "data/processed/clean.parquet")
 
+
+
+RAW = config["raw_data"]
+PAPER_TEX = config["paper_tex"]
+PAPER_PDF = str(Path(PAPER_TEX).with_suffix(".pdf"))
 PAPER_DIR = str(Path(PAPER_TEX).parent)
 PAPER_TEX_BASENAME = Path(PAPER_TEX).name
-PAPER_PDF = str(Path(PAPER_TEX).with_suffix(".pdf"))
 
-# Hand-written LaTeX sources (safe to glob)
 TEX_SOURCES = (
     [PAPER_TEX]
     + glob.glob("latex/sections/**/*.tex", recursive=True)
-    + glob.glob("latex/bib/**/*.bib", recursive=True)   # includes latex/bib/references.bib
+    + glob.glob("latex/bib/**/*.bib", recursive=True)
     + glob.glob("latex/**/*.sty", recursive=True)
     + glob.glob("latex/**/*.cls", recursive=True)
     + glob.glob("latex/**/*.bbx", recursive=True)
@@ -24,11 +31,39 @@ TEX_SOURCES = (
 def analyses():
     return config.get("analyses", {})
 
-def enabled(name):
-    return analyses().get(name, {}).get("enabled", False)
+def enabled_analyses():
+    return [k for k, v in analyses().items() if v.get("enabled", False)]
 
-def a(name):
+def analysis_spec(name):
     return analyses()[name]
+
+def notebook_params_dict(name):
+    p = analysis_spec(name).get("params")
+    if not p:
+        return {}
+    with open(p, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+def output_paths(name):
+    # dict {logical_name: path}
+    return analysis_spec(name).get("outputs", {}) or {}
+
+def enabled_artifact_paths():
+    paths = []
+    for name in enabled_analyses():
+        paths += list(output_paths(name).values())
+    return paths
+
+def merged_cfg(name, clean_path):
+    return {
+        "analysis": name,
+        "inputs": {
+            "raw_data": config["raw_data"],
+            "clean_data": clean_path,
+        },
+        "outputs": output_paths(name),
+        "nb": notebook_params_dict(name),
+    }
 
 def write_manifest(out_path, paths):
     p = Path(out_path)
@@ -39,54 +74,46 @@ rule all:
     input:
         PAPER_PDF
 
-# Preprocess runs only when raw_data.json OR preprocess.yaml OR preprocess.py changes.
 rule preprocess:
     input:
         raw=RAW,
         cfg="configs/preprocess.yaml",
         script="code/steps/preprocess.py",
     output:
-        "data/processed/clean.json"
+        clean=CLEAN
     shell:
-        "python {input.script} --in {input.raw} --out {output} --cfg {input.cfg}"
+        "python {input.script} --in {input.raw} --out {output.clean} --cfg {input.cfg}"
 
-# Descriptives notebook: outputs are declared in pipeline config (editable there).
-# Papermill gets notebook parameters from its own YAML file (-f), plus we pass paths via -p. [web:297]
-rule descriptives_nb:
+rule run_notebook:
     input:
-        nb=lambda wc: a("descriptives")["notebook"],
-        nb_cfg=lambda wc: a("descriptives")["params"],
-        clean="data/processed/clean.json",
+        nb=lambda wc: analysis_spec(wc.analysis)["notebook"],
+        clean=CLEAN,
     output:
-        nb_out=lambda wc: a("descriptives")["outputs"]["executed_nb"],
-        tab=lambda wc: a("descriptives")["outputs"]["table"],
-        fig=lambda wc: a("descriptives")["outputs"]["figure"],
+        nb_out="runs/{analysis}.executed.ipynb"
+    params:
+        cfg_b64=lambda wc: base64.b64encode(
+            json.dumps({
+                "analysis": wc.analysis,
+                "inputs": {
+                    "raw_data": RAW,
+                    "clean_data": CLEAN,      # parquet
+                },
+                "outputs": output_paths(wc.analysis),
+                "nb": notebook_params_dict(wc.analysis),
+            }).encode("utf-8")
+        ).decode("ascii")
     shell:
-        "papermill {input.nb} {output.nb_out} "
-        "-f {input.nb_cfg} "
-        "-p clean_data {input.clean} "
-        "-p table_out {output.tab} "
-        "-p figure_out {output.fig}"
+        "papermill {input.nb} {output.nb_out} -p cfg_b64 {params.cfg_b64}"
 
-# Enabled artifacts are collected generically from pipeline config, no step-specific if-blocks.
-def enabled_artifacts():
-    outs = []
-    for name, spec in analyses().items():
-        if spec.get("enabled", False):
-            o = spec.get("outputs", {})
-            # Only the artifacts that LaTeX includes need to be tracked here.
-            for key in ("table", "figure"):
-                if key in o:
-                    outs.append(o[key])
-    return outs
 
 rule artifacts_manifest:
     input:
-        enabled_artifacts()
+        outs=lambda wc: enabled_artifact_paths(),
+        execs=lambda wc: expand("runs/{analysis}.executed.ipynb", analysis=enabled_analyses()),
     output:
         "latex/.artifacts.manifest"
     run:
-        write_manifest(output[0], list(input))
+        write_manifest(output[0], list(input.outs))
 
 rule paper:
     input:
@@ -95,3 +122,4 @@ rule paper:
         PAPER_PDF
     shell:
         "latexmk -pdf -interaction=nonstopmode -halt-on-error -cd {PAPER_DIR} {PAPER_TEX_BASENAME}"
+

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workflow"
+version = "0.1.0"
+description = "Local workflow utilities (nbconfig, notebook scaffolding)"
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6",
+  "nbformat>=5",
+]
+
+[tool.setuptools]
+packages = ["workflow"]
+
+[tool.jupytext]
+formats = "ipynb,py:percent"
+
+[project.scripts]
+new-notebook = "workflow.new_notebook:main"
+

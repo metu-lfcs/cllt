@@ -391,17 +391,13 @@ def to_excel(system: List[nx.DiGraph]):
         report_chains(system).to_excel(xls, index=False, sheet_name='chains')
         report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
         salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
-    src = Path(excel_name)
-    dst = Path("../stats/report.xlsx")          # or a directory like Path("path/to/dir/")
-
-    shutil.copy2(src, dst)
 
 #         report_form_rankings(system,salience_metrics).to_excel(xls, index=False, sheet_name='form_ranks')
 
 ## Construction
 
-def load_data(file_name:str) ->  List[List[Callable]]:
-    with open('data.json', 'r') as inf:
+def load_data(file_path) ->  List[List[Callable]]:
+    with open(file_path, 'r') as inf:
         data: List[Dict] = json.load(inf)
     return [{"dialog_text": dialog["text"],
               "dialog_name": dialog["dialog"],
@@ -731,10 +727,69 @@ def sentence_to_rank(sentence_id: int,
                       'participant', mentions_in_sentence(sentence_id, g))]
     return sorted(mentions, key=lambda m:m['score'], reverse=True)
 
-if __name__=="__main__":
+def to_parquet(system, cfg):
 
-    system = [to_graph(x) for x in load_data(file_name='data.json')]
-    g=system[0]
+    df = report_edges(system,
+                 include_sent_mates=cfg.include_sent_mates,
+                 include_participants=cfg.include_participants)
+    df[cfg.categorical_cols] = df[cfg.categorical_cols].astype('category')
+
+    return df.to_parquet(cfg.out, index=False)
+
+
+
+import argparse
+from pathlib import Path
+import yaml
+
+def load_yaml(path: str | None) -> dict:
+    if not path:
+        return {}
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+
+def make_parser():
+    p = argparse.ArgumentParser()
+    p.add_argument("--cfg")
+
+    p.add_argument("--in",  dest="inp", required=True)
+    p.add_argument("--out", dest="out", required=True)
+
+    # List-valued options: default comes from YAML as a Python list
+    p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
+    p.add_argument("--categorical-cols", dest="categorical_cols", nargs="*", default=[])
+    p.add_argument("--include-sent-mates", dest="include_sent_mates", action="store_true")
+    p.add_argument("--include-participants", dest="include_participants", action="store_true")
+    p.add_argument("--drop-na", dest="drop_na", action="store_true")
+
+    return p
+
+def parse_args(argv=None):
+    mini = argparse.ArgumentParser(add_help=False)
+    mini.add_argument("--cfg")
+    cfg_ns, _ = mini.parse_known_args(argv)
+
+    cfg = load_yaml(cfg_ns.cfg)
+
+    p = make_parser()
+    p.set_defaults(**cfg)
+    args = p.parse_args(argv)
+
+    return args
+
+def main(argv=None):
+    args = parse_args(argv)
+    inp = Path(args.inp)
+    out = Path(args.out)
+
+    system = [to_graph(x) for x in load_data(file_path=inp)]
+    to_parquet(system, args)
+
+
+if __name__ == "__main__":
+    main()
+
+
+
 
 #     form_weights_before_cleaning={'distance': 424.0,
 #                                  'persistence': 1302.0,
@@ -754,7 +809,6 @@ if __name__=="__main__":
 
 #     salience_metrics = report_salience_metrics(system)
 
-    to_excel(system)
 
 
 

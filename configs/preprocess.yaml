@@ -1,0 +1,16 @@
+# configs/preprocess.yaml
+allow_sentence_mates: true
+include_participants: false
+
+data_file: "../data/processed/data.xlsx"
+
+categorical_cols:
+  - rform
+  - rrole
+  - aform
+  - arole
+  - speaker
+
+drop_cols:
+  - blah
+

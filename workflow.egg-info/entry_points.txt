@@ -1,0 +1,2 @@
+[console_scripts]
+new-notebook = workflow.new_notebook:main
