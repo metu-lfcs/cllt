@@ -736,8 +736,6 @@ def to_parquet(system, cfg):
 
     return df.to_parquet(cfg.out, index=False)
 
-
-
 import argparse
 from pathlib import Path
 import yaml
@@ -784,53 +782,5 @@ def main(argv=None):
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_parquet(system, args)
 
-
 if __name__ == "__main__":
     main()
-
-
-
-
-#     form_weights_before_cleaning={'distance': 424.0,
-#                                  'persistence': 1302.0,
-#                                  'ant_role': 730.0,
-#                                  'pron': 223.0,
-#                                  'ant_form': 283.0,
-#                                  'ant_wo': 1149.0}
-#
-#     form_weights_uniform={'distance': 1.0,
-#                          'persistence': 1.0,
-#                          'ant_role': 1.0,
-#                          'pron': 1.0,
-#                          'ant_form': 1.0,
-#                          'ant_wo': 1.0}
-#     form_xgb={'distance': 484.0, 'persistence': 1184.0, 'ant_role': 696.0, 'pron': 188.0, 'ant_form': 285.0, 'ant_wo': 952.0}
-#     form_mlp={'ant_role': 323.0, 'distance': 232.0, 'persistence': 158.0, 'ant_form': 121.0, 'ant_wo': 112.0, 'pron': 55.0}
-
-#     salience_metrics = report_salience_metrics(system)
-
-
-
-
-#     gd = lambda dname: [g  for g in system if g.graph['dialog_name']==dname][0]
-#     gn = lambda g,n: g.nodes[n]
-#     gs = lambda g,s: [m for m in g if g.nodes[m]['sentence_id']==s]
-#     gss = lambda d,i,g: [s['text'] for s in g.graph['sentences'] if s['id']==i][0]
-
-#     w2fa = lambda weights:\
-#         compute_form_accuracy(system,report_salience_metrics(system,form_weights=weights),repeated=True)
-
-#    dump_form_rankings(system,report_salience_metrics(system,form_weights=mlp))
-#     count_entity = lambda ranks, entity: len([rank for rank in ranks if rank['entity'] == entity]) 
-#     remove_multiples = lambda ranks: [rank for rank in ranks if count_entity(ranks, rank['entity']) == 1] 
-#     rank_filter = lambda ranks:\
-#             remove_multiples(
-#                    [rank for rank in ranks if rank['type'] == 'mention'])
-#
-#
-#     entities_in_ranks = lambda ranks: list(set([r['entity'] for r in ranks]))
-#     part_wrt_entity = lambda ranks: [[r for r in ranks if r['entity']==e] for e in entities_in_ranks(ranks)] 
-#     rank_filter_wo = lambda ranks:\
-#             sorted([sorted(p,key=lambda x:x['start'])[0] for p in part_wrt_entity(ranks)], key=lambda x:x['score'],reverse=True)
-#     dump_rankings(system,report_salience_metrics(system),dimension='wo',
-#                  output='html',rank_filter=rank_filter_wo)

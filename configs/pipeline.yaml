@@ -4,7 +4,7 @@ paper_tex: latex/cllt.tex
 
 analyses:
   descriptives:
-    enabled: true
+    enabled: false
     notebook: notebooks/descriptives.ipynb
     params: configs/notebooks/descriptives.yaml
     outputs:
