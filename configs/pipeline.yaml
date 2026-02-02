@@ -1,0 +1,13 @@
+# configs/pipeline.yaml
+raw_data: data/raw/raw_data.json
+paper_tex: latex/cllt.tex
+
+analyses:
+  descriptives:
+    enabled: false
+    notebook: notebooks/descriptives.ipynb
+    params: configs/notebooks/descriptives.yaml
+    outputs:
+      executed_nb: runs/descriptives.executed.ipynb
+      table: latex/tables/summary.tex
+      figure: latex/figures/overwiev.png
