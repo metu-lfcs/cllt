@@ -1,0 +1,19 @@
+name: cllt
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - seaborn
+  - matplotlib
+  - pandas
+  - ipython
+  - jupyterlab
+  - jupytext
+  - papermill
+  - snakemake-minimal
+  - pyyaml
+  - jupyterlab_vim
+  - openpyxl

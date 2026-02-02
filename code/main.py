@@ -6,6 +6,7 @@ from functools import reduce
 import pandas as pd
 import re
 import sys
+import os
 import subprocess
 
 pdebug = lambda x: print(x) or x
@@ -378,13 +379,23 @@ def compute_form_accuracy(system: List[nx.DiGraph], salience_metrics: pd.DataFra
     return true/pdebug((false+true))
 
 def to_excel(system: List[nx.DiGraph]):
-    with pd.ExcelWriter(f'report-{make_file_tag()}.xlsx', mode='w') as xls:
+    from pathlib import Path
+    import shutil
+
+    excel_name = Path(f'report-{make_file_tag()}.xlsx')
+
+    with pd.ExcelWriter(excel_name, mode='w') as xls:
         salience_metrics = report_salience_metrics(system)
         report_raw_data(system).to_excel(xls, index=False, sheet_name='data')
         report_edges(system,include_sent_mates=True, include_participants=False).to_excel(xls, index=False, sheet_name='refs')
         report_chains(system).to_excel(xls, index=False, sheet_name='chains')
         report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
         salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
+    src = Path(excel_name)
+    dst = Path("../stats/report.xlsx")          # or a directory like Path("path/to/dir/")
+
+    shutil.copy2(src, dst)
+
 #         report_form_rankings(system,salience_metrics).to_excel(xls, index=False, sheet_name='form_ranks')
 
 ## Construction
@@ -745,10 +756,12 @@ if __name__=="__main__":
 
     to_excel(system)
 
-    gd = lambda dname: [g  for g in system if g.graph['dialog_name']==dname][0]
-    gn = lambda g,n: g.nodes[n]
-    gs = lambda g,s: [m for m in g if g.nodes[m]['sentence_id']==s]
-    gss = lambda d,i,g: [s['text'] for s in g.graph['sentences'] if s['id']==i][0]
+
+
+#     gd = lambda dname: [g  for g in system if g.graph['dialog_name']==dname][0]
+#     gn = lambda g,n: g.nodes[n]
+#     gs = lambda g,s: [m for m in g if g.nodes[m]['sentence_id']==s]
+#     gss = lambda d,i,g: [s['text'] for s in g.graph['sentences'] if s['id']==i][0]
 
 #     w2fa = lambda weights:\
 #         compute_form_accuracy(system,report_salience_metrics(system,form_weights=weights),repeated=True)
