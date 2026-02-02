@@ -1,13 +1,12 @@
-# configs/pipeline.yaml
 raw_data: data/raw/raw_data.json
+clean_data: data/processed/clean.parquet
 paper_tex: latex/cllt.tex
 
 analyses:
   descriptives:
-    enabled: false
+    enabled: true
     notebook: notebooks/descriptives.ipynb
     params: configs/notebooks/descriptives.yaml
     outputs:
-      executed_nb: runs/descriptives.executed.ipynb
-      table: latex/tables/summary.tex
-      figure: latex/figures/overwiev.png
+      summary_table: latex/tables/summary.tex
+      overview_fig: latex/figures/overview.png

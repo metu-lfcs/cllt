@@ -4,6 +4,7 @@ channels:
   - bioconda
 dependencies:
   - python=3.12
+  - pip
   - numpy
   - scipy
   - seaborn
@@ -17,3 +18,5 @@ dependencies:
   - pyyaml
   - jupyterlab_vim
   - openpyxl
+  - networkx
+  - fastparquet

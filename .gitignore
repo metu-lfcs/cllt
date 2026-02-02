@@ -1,4 +1,6 @@
 
+*.bk
+
 ## macos system files
 .DS_Store
 .swp
