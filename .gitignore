@@ -1,5 +1,6 @@
 workflow.egg-info/
 *.bk
+.snakemake/
 
 ## macos system files
 .DS_Store
@@ -20,6 +21,7 @@ tmp/*
 *.cb
 *.cb2
 .*.lb
+.latex.artifacts
 
 ## Intermediate documents:
 *.dvi
@@ -314,3 +316,45 @@ TSWLatexianTemp*
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
 /.vscode
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checker / linter caches
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Logs, temp files
+*.log
+*.tmp
+*.swp
+
+# Local configuration / secrets
+.env
+
+# IDEs
+.vscode/
+.idea/
+

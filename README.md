@@ -1,27 +1,52 @@
-### Setup
+# Quickstart
 
+## Setup (one command)
 
-First time:
+1) Clone the repo and cd into it.
 
-```
-mamba env create -f environment.yml
-mamba shell init --shell zsh
-mamba activate cllt
-pip install -e .
-```
+2) Run:
 
-### Creating a new notebook
+    make setup
 
-```
-new-notebook <notebook_name>
-```
+What this does:
+- Installs small macOS CLI tools from `Brewfile` using Homebrew Bundle (`brew bundle install`). [docs.brew](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
+- Creates or updates the conda env from `environment.yml`.
+- Installs this repo as an editable Python package in that env (`pip install -e .`) so notebooks can import `workflow`.
 
-For all parameter changes edit the appropriate file in `configs/` folder.
+## Run the workflow
 
-Usage:
-```
-make run                       # uses configs/pipeline.yaml
-make run CFG=configs/pipeline_fast.yaml # alternative pipeline
-make watch                  # monitor the progress
-make dry                    # dry run
-```
+Build the default target (configured in the Makefile):
+
+    make run
+
+Build a specific target:
+
+    make run TARGET=latex/cllt.pdf
+
+Dry run (shows what would run):
+
+    make dry
+
+## Auto-rebuild while editing
+
+Re-run the workflow whenever a tracked file changes:
+
+    make watch
+
+This watches only files returned by `git ls-files` (so generated outputs under `runs/` won’t retrigger builds).
+
+## Notebooks
+
+Start JupyterLab inside the conda env:
+
+    make jupyter
+
+Open a specific notebook:
+
+    make nb NOTEBOOK=notebooks/descriptives.ipynb
+
+Create a new notebook scaffold + matching params YAML:
+
+    make new-notebook KEY=my_analysis
+
+Then add an entry under `analyses:` in `configs/pipeline.yaml`.
