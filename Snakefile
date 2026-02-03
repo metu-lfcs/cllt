@@ -10,13 +10,12 @@ configfile: "configs/pipeline.yaml"
 RAW = config["raw_data"]
 CLEAN = config.get("clean_data", "data/processed/clean.parquet")
 
-
-
-RAW = config["raw_data"]
 PAPER_TEX = config["paper_tex"]
 PAPER_PDF = str(Path(PAPER_TEX).with_suffix(".pdf"))
-PAPER_DIR = str(Path(PAPER_TEX).parent)
+PAPER_DIR = str(Path(PAPER_TEX).parent.resolve())
 PAPER_TEX_BASENAME = Path(PAPER_TEX).name
+
+
 
 TEX_SOURCES = (
     [PAPER_TEX]
@@ -119,7 +118,8 @@ rule paper:
     input:
         TEX_SOURCES + ["latex/.artifacts.manifest"]
     output:
-        PAPER_PDF
+        str(Path(config["paper_tex"]).with_suffix(".pdf"))
     shell:
-        "latexmk -pdf -interaction=nonstopmode -halt-on-error -cd {PAPER_DIR} {PAPER_TEX_BASENAME}"
+        "cd {PAPER_DIR} && latexmk -pdf -interaction=nonstopmode -halt-on-error {PAPER_TEX_BASENAME}"
+
 
