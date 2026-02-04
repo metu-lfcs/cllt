@@ -32,7 +32,6 @@ STARTER = """\
 # seed = cfg["nb"].get("seed", 0)
 """
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("analysis_key")
@@ -59,7 +58,7 @@ def main():
     nb = new_notebook(
         cells=[
             new_markdown_cell(f"# {args.analysis_key}"),
-            new_code_cell(PARAM_CELL.format(analysis_key=args.analysis_key), metadata={"tags": ["parameters"]}),
+            new_code_cell(PARAM_CELL.format(analysis_key=args.analysis_key), metadata={"tags": ["parameters"], "jupytext": {"formats": "py:percent"}}),
             new_code_cell(STARTER),
         ]
     )
@@ -68,8 +67,3 @@ def main():
 
     print(f"Wrote {nb_path}")
     print(f"Wrote {params_path}")
-
-
-if __name__ == "__main__":
-    main()
-

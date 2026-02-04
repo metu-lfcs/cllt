@@ -3,6 +3,13 @@ clean_data: data/processed/clean.parquet
 paper_tex: latex/cllt.tex
 
 analyses:
+  counts:
+    enabled: false
+    notebook: notebooks/counts.ipynb
+    params: configs/notebooks/counts.yaml
+    outputs:
+      summary_table: latex/tables/summary.tex
+      overview_fig: latex/figures/overview.png
   descriptives:
     enabled: false
     notebook: notebooks/descriptives.ipynb

@@ -46,4 +46,3 @@ def load_cfg(*, analysis_key: str, cfg_b64: str = "", pipeline_path: str = "conf
         "outputs": spec.get("outputs", {}),
         "nb": nb_params,
     }
-

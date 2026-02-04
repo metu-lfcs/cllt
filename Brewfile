@@ -1,3 +1,3 @@
 brew "entr"
-cask "mactex"
+# cask "mactex"
 cask "miniforge"
