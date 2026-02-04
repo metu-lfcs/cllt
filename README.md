@@ -1,52 +1,66 @@
-# Quickstart
+### CLLT Workflow
 
-## Setup (one command)
+A workflow that brings together preprocessing, analyses and latex'ing for the
+paper "Title not fixed yet".
 
-1) Clone the repo and cd into it.
 
-2) Run:
+#### Prerequisites:
+
+- `brew`
+- `mamba`
+- `make`
+- `latex`
+
+#### Setup:
+
+One time command to set up the environment and install dependencies. You need to
+be at the root of the repository to run this:
 
     make setup
 
-What this does:
-- Installs small macOS CLI tools from `Brewfile` using Homebrew Bundle (`brew bundle install`). [docs.brew](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
-- Creates or updates the conda env from `environment.yml`.
-- Installs this repo as an editable Python package in that env (`pip install -e .`) so notebooks can import `workflow`.
+Re-run this after pulling changes to make sure your
+environment is up to date with the latest dependencies.
 
-## Run the workflow
+If you add packages to the environment, add them to `environment.yaml` and
+commit those changes.
 
-Build the default target (configured in the Makefile):
+#### Activate:
 
-    make run
+    conda activate cllt
 
-Build a specific target:
+If this fails, do `make setup` again, and follow the instructions there.
 
-    make run TARGET=latex/cllt.pdf
+#### Usage:
 
-Dry run (shows what would run):
+To see what will get run without executing:
 
-    make dry
+    wf-dry
 
-## Auto-rebuild while editing
+One-shot run, default is `latex/cllt.pdf`:
 
-Re-run the workflow whenever a tracked file changes:
+    wf-run <target>
 
-    make watch
+Continuous run with Snakemake watching changes:
 
-This watches only files returned by `git ls-files` (so generated outputs under `runs/` won’t retrigger builds).
+    wf-watch <target>
 
-## Notebooks
+Open jupyter lab:
 
-Start JupyterLab inside the conda env:
+    wf-jupyter
 
-    make jupyter
+Open an existing notebook:
 
-Open a specific notebook:
+    wf-open-nb <name>.ipynb
 
-    make nb NOTEBOOK=notebooks/descriptives.ipynb
+Create a new notebook:
 
-Create a new notebook scaffold + matching params YAML:
+    wf-new-nb <name> # without .ipynb suffix
 
-    make new-notebook KEY=my_analysis
+Once you create a notebook, enter it into `configs/pipeline.yaml` (see the
+previous ones for examples), and edit the
+notebook's dedicated config file generated in `configs/<name>.yaml` for setting
+parameters as needed.
 
-Then add an entry under `analyses:` in `configs/pipeline.yaml`.
+Clean the auixilary files (useful when latex gets jammed):
+
+    wf-clean

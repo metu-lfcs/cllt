@@ -1,0 +1,36 @@
+import argparse
+from pathlib import Path
+import shutil
+
+LATEX_EXTS = {
+    ".aux", ".log", ".toc", ".out", ".bbl", ".blg",
+    ".fls", ".fdb_latexmk", ".nav", ".snm",
+}
+
+def rm_tree(p: Path):
+    if p.exists():
+        shutil.rmtree(p)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--latex-dir", default="latex")
+    args = ap.parse_args()
+
+    rm_tree(Path("runs"))
+    rm_tree(Path(".snakemake"))
+    Path("latex/.artifacts.manifest").unlink(missing_ok=True)
+
+    latex = Path(args.latex_dir)
+    if latex.exists():
+        # delete common aux files
+        for p in latex.rglob("*"):
+            if p.is_file() and (p.suffix in LATEX_EXTS or p.name.endswith(".synctex.gz")):
+                p.unlink(missing_ok=True)
+        # delete minted dirs etc.
+        for p in latex.rglob("_minted*"):
+            if p.is_dir():
+                shutil.rmtree(p)
+        for p in latex.rglob(".latexmk"):
+            if p.is_dir():
+                shutil.rmtree(p)
+

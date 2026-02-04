@@ -13,11 +13,18 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["workflow"]
+packages = ["workflow", "workflow.cli"]
+
 
 [tool.jupytext]
 formats = "ipynb,py:percent"
 
 [project.scripts]
-new-notebook = "workflow.new_notebook:main"
+wf-run = "workflow.cli.run:main"
+wf-dry = "workflow.cli.dry:main"
+wf-watch = "workflow.cli.watch:main"
+wf-jupyter = "workflow.cli.jupyter:main"
+wf-open-nb = "workflow.cli.open_nb:main"
+wf-new-nb = "workflow.cli.new_nb:main"
+wf-clean = "workflow.cli.clean:main"
 
