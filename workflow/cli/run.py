@@ -1,5 +1,7 @@
 import argparse, subprocess
 
+from workflow.cli.common import repo_root
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cfg", default="configs/pipeline.yaml")
@@ -7,5 +9,5 @@ def main():
     ap.add_argument("--target", default="latex/cllt.pdf")
     args = ap.parse_args()
     cmd = ["snakemake", "--cores", str(args.cores), "--configfile", args.cfg, "--", args.target]
-    raise SystemExit(subprocess.call(cmd))
+    raise SystemExit(subprocess.call(cmd),cwd=str(root))
 

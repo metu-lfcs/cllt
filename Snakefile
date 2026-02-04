@@ -7,8 +7,10 @@ import yaml
 
 configfile: "configs/pipeline.yaml"
 
+REPO_ROOT = str(Path(workflow.basedir).resolve())
 RAW = config["raw_data"]
-CLEAN = config.get("clean_data", "data/processed/clean.parquet")
+REFS_DATA = config.get("refs_data", "data/processed/refs.parquet")
+WHOLE_DATA = config.get("whole_data", "data/processed/whole.parquet")
 
 PAPER_TEX = config["paper_tex"]
 PAPER_PDF = str(Path(PAPER_TEX).with_suffix(".pdf"))
@@ -79,23 +81,27 @@ rule preprocess:
         cfg="configs/preprocess.yaml",
         script="code/steps/preprocess.py",
     output:
-        clean=CLEAN
+        refs=REFS_DATA,
+        whole=WHOLE_DATA,
     shell:
-        "python {input.script} --in {input.raw} --out {output.clean} --cfg {input.cfg}"
+        "python {input.script} --in {input.raw} --refs-out {output.refs} --whole-out {output.whole} --cfg {input.cfg}"
 
 rule run_notebook:
     input:
         nb=lambda wc: analysis_spec(wc.analysis)["notebook"],
-        clean=CLEAN,
+        refs=REFS_DATA,
+        whole=WHOLE_DATA,
     output:
         nb_out="runs/{analysis}.executed.ipynb"
     params:
         cfg_b64=lambda wc: base64.b64encode(
             json.dumps({
+                "root": REPO_ROOT,
                 "analysis": wc.analysis,
                 "inputs": {
                     "raw_data": RAW,
-                    "clean_data": CLEAN,      # parquet
+                    "refs_data": REFS_DATA,      # parquet
+                    "whole_data": WHOLE_DATA,      # parquet
                 },
                 "outputs": output_paths(wc.analysis),
                 "nb": notebook_params_dict(wc.analysis),

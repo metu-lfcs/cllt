@@ -48,13 +48,21 @@ Open jupyter lab:
 
     wf-jupyter
 
-Open an existing notebook:
+Open an existing notebook, no extension `.ipynb` in `nb` commands:
 
-    wf-open-nb <name>.ipynb
+    wf-open-nb <name>
 
 Create a new notebook:
 
-    wf-new-nb <name> # without .ipynb suffix
+    wf-new-nb <name>
+
+Remove a notebook with its configs:
+
+    wf-remove-nb
+
+List notebooks:
+
+    wf-list-nb
 
 Once you create a notebook, enter it into `configs/pipeline.yaml` (see the
 previous ones for examples), and edit the

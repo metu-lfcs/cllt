@@ -27,4 +27,5 @@ wf-jupyter = "workflow.cli.jupyter:main"
 wf-open-nb = "workflow.cli.open_nb:main"
 wf-new-nb = "workflow.cli.new_nb:main"
 wf-clean = "workflow.cli.clean:main"
-
+wf-remove-nb = "workflow.cli.remove_nb:main"
+wf-list-nb = "workflow.cli.list_nb:main"

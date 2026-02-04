@@ -2,6 +2,8 @@ import argparse
 from pathlib import Path
 import shutil
 
+from workflow.cli.common import repo_root
+
 LATEX_EXTS = {
     ".aux", ".log", ".toc", ".out", ".bbl", ".blg",
     ".fls", ".fdb_latexmk", ".nav", ".snm",
@@ -16,11 +18,13 @@ def main():
     ap.add_argument("--latex-dir", default="latex")
     args = ap.parse_args()
 
-    rm_tree(Path("runs"))
-    rm_tree(Path(".snakemake"))
-    Path("latex/.artifacts.manifest").unlink(missing_ok=True)
+    root = repo_root()
 
-    latex = Path(args.latex_dir)
+    rm_tree(root / "runs")
+    rm_tree(root / ".snakemake")
+    (root / "latex" / ".artifacts.manifest").unlink(missing_ok=True)
+
+    latex = root / args.latex_dir
     if latex.exists():
         # delete common aux files
         for p in latex.rglob("*"):
@@ -33,4 +37,3 @@ def main():
         for p in latex.rglob(".latexmk"):
             if p.is_dir():
                 shutil.rmtree(p)
-
