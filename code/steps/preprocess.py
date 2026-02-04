@@ -223,7 +223,7 @@ def report_raw_data(system:List[nx.DiGraph]) -> pd.DataFrame:
                         columns=['dialog_name', 'id', 'tag', 'text', 'start',
                                  'end','wo', 'role', 'form', 'ant', 'pre',
                                  'out_link', 'in_link', 'sentence_id',
-                                 'speaker', 'type', 'entity','speaker'])
+                                 'speaker', 'type', 'entity'])
 
 def report_chains(system: List[nx.DiGraph]) -> pd.DataFrame:
     return pd.DataFrame(
@@ -729,12 +729,16 @@ def sentence_to_rank(sentence_id: int,
 
 def to_parquet(system, cfg):
 
-    df = report_edges(system,
+    refs = report_edges(system,
                  include_sent_mates=cfg.include_sent_mates,
                  include_participants=cfg.include_participants)
-    df[cfg.categorical_cols] = df[cfg.categorical_cols].astype('category')
+    refs[cfg.categorical_cols] = refs[cfg.categorical_cols].astype('category')
 
-    return df.to_parquet(cfg.out, index=False)
+    whole = report_raw_data(system)
+
+    refs.to_parquet(cfg.refs_out, index=False)
+    whole.to_parquet(cfg.whole_out, index=False)
+
 
 import argparse
 from pathlib import Path
@@ -750,7 +754,8 @@ def make_parser():
     p.add_argument("--cfg")
 
     p.add_argument("--in",  dest="inp", required=True)
-    p.add_argument("--out", dest="out", required=True)
+    p.add_argument("--refs-out", dest="refs_out", required=True)
+    p.add_argument("--whole-out", dest="whole_out", required=True)
 
     # List-valued options: default comes from YAML as a Python list
     p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
@@ -777,7 +782,6 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     inp = Path(args.inp)
-    out = Path(args.out)
 
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_parquet(system, args)

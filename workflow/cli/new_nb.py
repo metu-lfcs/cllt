@@ -1,16 +1,11 @@
+#!/usr/bin/env python3
 import argparse
 from pathlib import Path
 
 import nbformat as nbf
 from nbformat.v4 import new_notebook, new_code_cell, new_markdown_cell
 
-
-def find_repo_root() -> Path:
-    cwd = Path.cwd().resolve()
-    for p in [cwd] + list(cwd.parents):
-        if (p / ".git").exists():
-            return p
-    raise SystemExit(f"Cannot find repo root (no .git found above {cwd}).")
+from workflow.cli.common import repo_root
 
 
 PARAM_CELL = """\
@@ -21,16 +16,44 @@ from workflow.nbconfig import load_cfg
 cfg = load_cfg(analysis_key="{analysis_key}", cfg_b64=cfg_b64)
 """
 
+DEFAULT_IMPORTS = """\
+# Default imports
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+"""
+
+CONVENIENCE = """\
+# STARTER: cfg["root"] is the repo root (Path).
+# cfg["inputs"] / cfg["outputs"] contain Path objects.
+ROOT = cfg["root"]
+
+# Commonly used inputs (Paths)
+REFS_PATH = cfg["inputs"]["refs_data"]
+WHOLE_PATH = cfg["inputs"]["whole_data"]
+
+# Use ROOT to form other paths if needed.
+# Example: some_path = ROOT / "some_dir" / "some_file.txt"
+
+# Other notebook parameters live in cfg["nb"] (arbitrary YAML types)
+# Assuming you have a "seed" parameter in cfg["nb"], you can get it like this:
+# seed = cfg["nb"].get("seed", 0)
+"""
+
 DEFAULT_PARAMS_YAML = """\
 seed: 0
 """
 
-STARTER = """\
-# Example:
-# clean = cfg["inputs"]["clean_data"]
-# out_table = cfg["outputs"].get("summary_table")
-# seed = cfg["nb"].get("seed", 0)
-"""
+def pipeline_snippet(*, name: str, nbdir: str, paramsdir: str) -> str:
+    # This is meant to be pasted under `analyses:` in configs/pipeline.yaml
+    return (
+        f"  {name}:\n"
+        f"    enabled: true\n"
+        f"    notebook: {nbdir}/{name}.ipynb\n"
+        f"    params: {paramsdir}/{name}.yaml\n"
+    )
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -40,10 +63,13 @@ def main():
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    root = find_repo_root()
+    root = repo_root()
 
-    nbdir = (root / args.nbdir); nbdir.mkdir(parents=True, exist_ok=True)
-    paramsdir = (root / args.paramsdir); paramsdir.mkdir(parents=True, exist_ok=True)
+    nbdir = root / args.nbdir
+    nbdir.mkdir(parents=True, exist_ok=True)
+
+    paramsdir = root / args.paramsdir
+    paramsdir.mkdir(parents=True, exist_ok=True)
 
     nb_path = nbdir / f"{args.analysis_key}.ipynb"
     params_path = paramsdir / f"{args.analysis_key}.yaml"
@@ -58,12 +84,25 @@ def main():
     nb = new_notebook(
         cells=[
             new_markdown_cell(f"# {args.analysis_key}"),
-            new_code_cell(PARAM_CELL.format(analysis_key=args.analysis_key), metadata={"tags": ["parameters"], "jupytext": {"formats": "py:percent"}}),
-            new_code_cell(STARTER),
+            new_code_cell(
+                PARAM_CELL.format(analysis_key=args.analysis_key),
+                metadata={"tags": ["parameters"]},  # papermill uses this tag [web:1476]
+            ),
+            new_code_cell(DEFAULT_IMPORTS),
+            new_code_cell(CONVENIENCE),
         ]
     )
+
     with nb_path.open("w", encoding="utf-8") as f:
         nbf.write(nb, f)
 
     print(f"Wrote {nb_path}")
     print(f"Wrote {params_path}")
+    print()
+    print("Paste into configs/pipeline.yaml under analyses:")
+    print()
+    print(pipeline_snippet(name=args.analysis_key, nbdir=args.nbdir, paramsdir=args.paramsdir))
+    print()
+    print("Next step: once the entry is added, open via 'wf-open-nb <name>'.")
+    print()
+

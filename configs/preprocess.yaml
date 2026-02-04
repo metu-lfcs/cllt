@@ -2,7 +2,7 @@
 allow_sentence_mates: true
 include_participants: false
 
-data_file: "../data/processed/data.xlsx"
+raw_data: "../data/processed/data.xlsx"
 
 categorical_cols:
   - rform
@@ -13,4 +13,3 @@ categorical_cols:
 
 drop_cols:
   - blah
-

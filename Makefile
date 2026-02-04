@@ -6,7 +6,7 @@ ENV_FILE ?= environment.yaml
 help:
 	@echo "make setup   # brew deps + create/update env + pip install -e . (installs wf-* commands)"
 	@echo "Then:"
-	@echo "  mamba activate $(ENV_NAME)"
+	@echo "  conda activate $(ENV_NAME)"
 	@echo "  wf-run / wf-dry / wf-watch / wf-jupyter / wf-open-nb / wf-new-nb / wf-clean"
 
 brew:

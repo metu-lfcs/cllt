@@ -1,19 +1,13 @@
 raw_data: data/raw/raw_data.json
-clean_data: data/processed/clean.parquet
+refs_data: data/processed/refs.parquet
+whole_data: data/processed/whole.parquet
 paper_tex: latex/cllt.tex
 
 analyses:
   counts:
-    enabled: false
+    enabled: true
     notebook: notebooks/counts.ipynb
     params: configs/notebooks/counts.yaml
-    outputs:
-      summary_table: latex/tables/summary.tex
-      overview_fig: latex/figures/overview.png
-  descriptives:
-    enabled: false
-    notebook: notebooks/descriptives.ipynb
-    params: configs/notebooks/descriptives.yaml
     outputs:
       summary_table: latex/tables/summary.tex
       overview_fig: latex/figures/overview.png
