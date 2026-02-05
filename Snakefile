@@ -8,9 +8,10 @@ import yaml
 configfile: "configs/pipeline.yaml"
 
 REPO_ROOT = str(Path(workflow.basedir).resolve())
-RAW = config["raw_data"]
-REFS_DATA = config.get("refs_data", "data/processed/refs.parquet")
-WHOLE_DATA = config.get("whole_data", "data/processed/whole.parquet")
+RAW = config["inputs"]["raw_data"]
+REFS_DATA = config["inputs"]["refs_data"]
+WHOLE_DATA = config["inputs"]["whole_data"]
+DIALOGS_DATA = config["inputs"]["dialogs_data"]
 
 PAPER_TEX = config["paper_tex"]
 PAPER_PDF = str(Path(PAPER_TEX).with_suffix(".pdf"))
@@ -83,8 +84,9 @@ rule preprocess:
     output:
         refs=REFS_DATA,
         whole=WHOLE_DATA,
+        dialogs=DIALOGS_DATA,
     shell:
-        "python {input.script} --in {input.raw} --refs-out {output.refs} --whole-out {output.whole} --cfg {input.cfg}"
+        "python {input.script} --in {input.raw} --refs-out {output.refs} --whole-out {output.whole} --dialogs-out {output.dialogs} --cfg {input.cfg}"
 
 rule run_notebook:
     input:
