@@ -9,6 +9,11 @@ import sys
 import os
 import subprocess
 
+import argparse
+from pathlib import Path
+import yaml
+
+
 pdebug = lambda x: print(x) or x
 cpdebug = lambda x, cond: (print(x) if cond(x) else None) or x
 
@@ -204,6 +209,10 @@ def tt_mention(ref: dict, ant: dict) -> int:
     return int(ref['speaker'] != ant['speaker'])
 
 ## Reporters
+
+def report_dialogs(system: List[nx.DiGraph]) -> json:
+    return [g.graph for g in system]
+
 
 def report_edges(system: List[nx.DiGraph], include_sent_mates=True, include_participants=False) -> pd.DataFrame:
     return pd.DataFrame(flatten([[g.edges[i,j] for i,j in g.edges
@@ -727,7 +736,7 @@ def sentence_to_rank(sentence_id: int,
                       'participant', mentions_in_sentence(sentence_id, g))]
     return sorted(mentions, key=lambda m:m['score'], reverse=True)
 
-def to_parquet(system, cfg):
+def to_disk(system, cfg):
 
     refs = report_edges(system,
                  include_sent_mates=cfg.include_sent_mates,
@@ -736,13 +745,14 @@ def to_parquet(system, cfg):
 
     whole = report_raw_data(system)
 
-    refs.to_parquet(cfg.refs_out, index=False)
-    whole.to_parquet(cfg.whole_out, index=False)
+    dialogs = report_dialogs(system)
 
 
-import argparse
-from pathlib import Path
-import yaml
+    refs.to_parquet(Path(cfg.refs_out), index=False)
+    whole.to_parquet(Path(cfg.whole_out), index=False)
+    Path(cfg.dialogs_out).write_text(
+        json.dumps(dialogs, ensure_ascii=False, indent=2),
+        encoding='utf-8')
 
 def load_yaml(path: str | None) -> dict:
     if not path:
@@ -756,6 +766,7 @@ def make_parser():
     p.add_argument("--in",  dest="inp", required=True)
     p.add_argument("--refs-out", dest="refs_out", required=True)
     p.add_argument("--whole-out", dest="whole_out", required=True)
+    p.add_argument("--dialogs-out", dest="dialogs_out", required=True)
 
     # List-valued options: default comes from YAML as a Python list
     p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
@@ -784,7 +795,7 @@ def main(argv=None):
     inp = Path(args.inp)
 
     system = [to_graph(x) for x in load_data(file_path=inp)]
-    to_parquet(system, args)
+    to_disk(system, args)
 
 if __name__ == "__main__":
     main()

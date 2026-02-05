@@ -22,6 +22,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+import json
 """
 
 CONVENIENCE = """\
@@ -30,10 +31,18 @@ CONVENIENCE = """\
 ROOT = cfg["root"]
 
 # Commonly used inputs (Paths)
-REFS_PATH = cfg["inputs"]["refs_data"]
-WHOLE_PATH = cfg["inputs"]["whole_data"]
+REFS_PATH = cfg["inputs"]["refs_data"]      # parquet file
+WHOLE_PATH = cfg["inputs"]["whole_data"]    # parquet file
+DIALOGS_PATH = cfg["inputs"]["dialogs_data"] # json file
 
-# Use ROOT to form other paths if needed.
+REFS = pd.read_parquet(REFS_PATH)
+WHOLE = pd.read_parquet(WHOLE_PATH)
+DIALOGS = json.loads(DIALOGS_PATH.read_text(encoding="utf-8"))
+
+# For output paths defined for this notebook check cfg["outputs"]
+
+
+# Use ROOT to form other paths as needed.
 # Example: some_path = ROOT / "some_dir" / "some_file.txt"
 
 # Other notebook parameters live in cfg["nb"] (arbitrary YAML types)
@@ -105,4 +114,3 @@ def main():
     print()
     print("Next step: once the entry is added, open via 'wf-open-nb <name>'.")
     print()
-

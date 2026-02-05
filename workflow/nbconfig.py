@@ -7,7 +7,6 @@ import yaml
 
 
 def _find_repo_root(marker: str = "configs/pipeline.yaml") -> Path:
-    """Walk upwards from CWD to find repo root (where marker exists)."""
     cwd = Path.cwd().resolve()
     for p in [cwd] + list(cwd.parents):
         if (p / marker).exists():
@@ -31,13 +30,15 @@ def _as_path(root: Path, v):
 def _rehydrate_paths(root: Path, cfg: dict) -> dict:
     cfg = dict(cfg)
 
-    inputs = dict(cfg.get("inputs", {}))
-    for k in ("raw_data", "refs_data", "whole_data"):
-        if k in inputs and inputs[k] is not None:
-            inputs[k] = _as_path(root, inputs[k])
+    # inputs: convert every value to Path
+    inputs = dict(cfg.get("inputs", {}) or {})
+    for k, v in list(inputs.items()):
+        if v is not None:
+            inputs[k] = _as_path(root, v)
     cfg["inputs"] = inputs
 
-    outputs = dict(cfg.get("outputs", {}))
+    # outputs: convert every value to Path
+    outputs = dict(cfg.get("outputs", {}) or {})
     for k, v in list(outputs.items()):
         if v is not None:
             outputs[k] = _as_path(root, v)
@@ -50,26 +51,29 @@ def _rehydrate_paths(root: Path, cfg: dict) -> dict:
 def load_cfg(*, analysis_key: str, cfg_b64: str = "", pipeline_path: str = "configs/pipeline.yaml") -> dict:
     root = _find_repo_root(marker=pipeline_path)
 
+    # 1) If injected, decode and normalize (and prefer injected root if present)
     if cfg_b64:
         raw = json.loads(base64.b64decode(cfg_b64).decode("utf-8"))
-        # Optional: if you start injecting raw["root"], prefer it:
         if raw.get("root"):
             root = Path(raw["root"]).resolve()
         return _rehydrate_paths(root, raw)
 
+    # 2) Local notebook run: read pipeline.yaml
     pipeline = _load_yaml(root / pipeline_path)
+
+    # project-wide inputs live here
+    pipeline_inputs = pipeline.get("inputs", {}) or {}
+    if not isinstance(pipeline_inputs, dict):
+        raise TypeError("pipeline.yaml: 'inputs' must be a mapping like inputs: {refs_data: data/...}")
+
     spec = pipeline["analyses"][analysis_key]
     nb_params = _load_yaml(root / spec["params"]) if spec.get("params") else {}
 
     raw = {
         "analysis": analysis_key,
-        "inputs": {
-            "raw_data": pipeline["raw_data"],
-            "refs_data": pipeline.get("refs_data", "data/processed/refs.parquet"),
-            "whole_data": pipeline.get("whole_data", "data/processed/whole.parquet"),
-        },
+        "inputs": pipeline_inputs,
         "outputs": spec.get("outputs", {}) or {},
-        "nb": nb_params,  # arbitrary YAML types; leave alone
+        "nb": nb_params,
     }
     return _rehydrate_paths(root, raw)
 

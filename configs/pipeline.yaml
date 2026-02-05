@@ -1,7 +1,10 @@
-raw_data: data/raw/raw_data.json
-refs_data: data/processed/refs.parquet
-whole_data: data/processed/whole.parquet
 paper_tex: latex/cllt.tex
+
+inputs:
+  raw_data: data/raw/raw_data.json
+  refs_data: data/processed/refs.parquet
+  whole_data: data/processed/whole.parquet
+  dialogs_data: data/processed/dialogs.json
 
 analyses:
   counts:
