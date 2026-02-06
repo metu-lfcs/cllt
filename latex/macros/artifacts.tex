@@ -1,0 +1,28 @@
+% latex/macros/artifacts.tex
+% Assumes the main compile directory is latex/
+% Tables: latex/tables/*.tex  (tabular-only snippets)
+% Figures: latex/figures/*    (pdf/png/etc)
+
+\newcommand{\tblpath}[1]{tables/#1}
+\newcommand{\figpath}[1]{figures/#1}
+
+% \intab[Label]{name.tex}  -> inputs tables/name.tex if it exists
+\newcommand{\intab}[2][]{%
+  \InputIfFileExists{\tblpath{#2}}{}{%
+    \typeout{WARNING: missing table artifact: \tblpath{#2}}%
+    \if\relax\detokenize{#1}\relax\else
+      \par\noindent\fbox{Missing table: #1}\par
+    \fi
+  }%
+}
+
+% \infig[<includegraphics opts>]{name.pdf}{Label} -> includes figures/name.pdf if it exists
+\newcommand{\infig}[3][]{%
+  \IfFileExists{\figpath{#2}}{%
+    \includegraphics[#1]{\figpath{#2}}%
+  }{%
+    \typeout{WARNING: missing figure artifact: \figpath{#2}}%
+    \fbox{Missing figure: #3}%
+  }%
+}
+

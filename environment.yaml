@@ -17,6 +17,8 @@ dependencies:
   - snakemake-minimal
   - pyyaml
   - jupyterlab_vim
+  - jupyterlab-lsp
+  - python-lsp-server
   - openpyxl
   - networkx
   - fastparquet

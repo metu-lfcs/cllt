@@ -5,6 +5,15 @@ from pathlib import Path
 from workflow.cli.common import repo_root
 
 
+# JupyterLab LSP can create transient copies under this directory by default.
+# We ignore those for lookup/disambiguation.
+IGNORE_DIRS = {".ipynb_checkpoints", ".virtual_documents", "runs", ".snakemake"}  # [web:2019]
+
+
+def _is_ignored(p: Path) -> bool:
+    return bool(IGNORE_DIRS & set(p.parts))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -37,14 +46,29 @@ def main():
         if not nb_path.exists():
             raise SystemExit(f"Notebook not found: {nb_path}")
 
+        if _is_ignored(nb_path.relative_to(root)):
+            raise SystemExit(
+                f"Refusing to open ignored notebook path: {nb_path}\n"
+                f"(path contains one of: {sorted(IGNORE_DIRS)})"
+            )
+
     # Case B: stem lookup (recursive)
     else:
         name = q
         pattern = f"{name}.ipynb"
-        matches = sorted(p for p in nbdir.rglob(pattern) if p.is_file())
+        matches = [
+            p for p in nbdir.rglob(pattern)
+            if p.is_file() and not _is_ignored(p.relative_to(root))
+        ]
 
         if not matches:
-            raise SystemExit(f"No notebook named {pattern} under {nbdir}")
+            raise SystemExit(
+                f"No notebook named {pattern} under {nbdir} "
+                f"(after ignoring {sorted(IGNORE_DIRS)})"
+            )
+
+        # Prefer shortest path (usually notebooks/<name>.ipynb), then lexicographic
+        matches = sorted(matches, key=lambda p: (len(p.relative_to(root).parts), str(p)))
 
         if len(matches) > 1:
             listing = "\n".join(f"  - {p.relative_to(root)}" for p in matches[:20])
@@ -60,3 +84,4 @@ def main():
 
     cmd = ["jupyter", ("notebook" if args.notebook else "lab"), str(nb_path)]
     subprocess.run(cmd, cwd=str(root), check=True)
+

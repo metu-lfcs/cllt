@@ -6,7 +6,10 @@ workflow.egg-info/
 .DS_Store
 .swp
 .ipynb_checkpoints*
+.virtual_documents*
 tmp/*
+runs/*
+
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
@@ -30,7 +33,7 @@ tmp/*
 # these rules might exclude image files for figures etc.
 # *.ps
 # *.eps
-# *.pdf
+*.pdf
 
 
 ## Bibliography auxiliary files (bibtex/biblatex/biber):

@@ -10,11 +10,21 @@ from workflow.cli.common import repo_root
 
 PARAM_CELL = """\
 # parameters (cell tag: "parameters")
-cfg_b64 = ""
-
-from workflow.nbconfig import load_cfg
-cfg = load_cfg(analysis_key="{analysis_key}", cfg_b64=cfg_b64)
+cfg_path = ""
+analysis_key = "{analysis_key}"
 """
+
+
+BOOTSTRAP_CELL = """\
+from workflow.nbconfig import load_cfg
+
+# If run via papermill, cfg_path will be set; if run interactively, leave empty.
+if cfg_path:
+    cfg = load_cfg(analysis_key=analysis_key, cfg_path=cfg_path)
+else:
+    cfg = load_cfg(analysis_key=analysis_key)
+"""
+
 
 DEFAULT_IMPORTS = """\
 # Default imports
@@ -23,6 +33,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import json
+from pathlib import Path
 """
 
 CONVENIENCE = """\
@@ -41,6 +52,11 @@ DIALOGS = json.loads(DIALOGS_PATH.read_text(encoding="utf-8"))
 
 # For output paths defined for this notebook check cfg["outputs"]
 
+# Write LaTeX tables/figures by:
+#
+# from workflow.tex import write_tex
+# write_tex(typ="table", file_name="my_table.tex", content=latex_string)
+#
 
 # Use ROOT to form other paths as needed.
 # Example: some_path = ROOT / "some_dir" / "some_file.txt"
@@ -58,7 +74,7 @@ def pipeline_snippet(*, name: str, nbdir: str, paramsdir: str) -> str:
     # This is meant to be pasted under `analyses:` in configs/pipeline.yaml
     return (
         f"  {name}:\n"
-        f"    enabled: true\n"
+        f"    enabled: false\n"
         f"    notebook: {nbdir}/{name}.ipynb\n"
         f"    params: {paramsdir}/{name}.yaml\n"
     )
@@ -95,8 +111,9 @@ def main():
             new_markdown_cell(f"# {args.analysis_key}"),
             new_code_cell(
                 PARAM_CELL.format(analysis_key=args.analysis_key),
-                metadata={"tags": ["parameters"]},  # papermill uses this tag [web:1476]
+                metadata={"tags": ["parameters"]},  # papermill uses this tag
             ),
+            new_code_cell(BOOTSTRAP_CELL),
             new_code_cell(DEFAULT_IMPORTS),
             new_code_cell(CONVENIENCE),
         ]
@@ -113,4 +130,5 @@ def main():
     print(pipeline_snippet(name=args.analysis_key, nbdir=args.nbdir, paramsdir=args.paramsdir))
     print()
     print("Next step: once the entry is added, open via 'wf-open-nb <name>'.")
+    print("When you are done writing the notebook, enable it in pipeline.yaml.")
     print()

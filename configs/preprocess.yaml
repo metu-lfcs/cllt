@@ -12,4 +12,3 @@ categorical_cols:
   - speaker
 
 drop_cols:
-  - blah
