@@ -16,14 +16,11 @@ def load_pipeline(path: Path) -> dict:
         raise SystemExit(f"{path} did not parse to a mapping/dict.")
     return data
 
-
 def pad(s: str, w: int) -> str:
     return s + " " * max(0, w - len(s))
 
-
 def csv_list(s: str) -> list[str]:
     return [x.strip() for x in s.split(",") if x.strip()]
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -32,11 +29,12 @@ def main():
     ap.add_argument("--pipeline", default="configs/pipeline.yaml")
     ap.add_argument("--missing-only", action="store_true", help="Show only rows with any missing piece")
     ap.add_argument("--verbose", action="store_true", help="Also print notebook/params paths")
+
     ap.add_argument(
         "--ignore-dirs",
         type=csv_list,
-        default=[".ipynb_checkpoints", "runs", ".snakemake"],
-        help="Comma-separated dir names to ignore when scanning (default: .ipynb_checkpoints,runs,.snakemake)",
+        default=[".ipynb_checkpoints", "runs", ".snakemake", ".virtual_documents"],
+        help="Comma-separated dir names to ignore when scanning (default: .ipynb_checkpoints,runs,.snakemake,.virtual_documents)",
     )
     args = ap.parse_args()
 
