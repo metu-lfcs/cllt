@@ -15,7 +15,7 @@ def rm_tree(p: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--latex-dir", default="latex")
+    ap.add_argument("--latex-dir", default="latex/.build")
     args = ap.parse_args()
 
     root = repo_root()

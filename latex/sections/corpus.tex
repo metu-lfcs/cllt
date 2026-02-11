@@ -216,34 +216,35 @@ Each text in the corpus has been independently annotated by two annotators. They
 We built a custom tool in Python that (i) exports the annotated texts from our annotation tool, LabelBox, (ii) compared the annotations and calculated inter-coder agreement, (iii) extracted a graph representation of the coreference patterns of the dialogs, (iv) performed basic statistics, and (v) encoded the corpus in \texttt{JSON} format.
 
 \subsubsection{Descriptive statistics of the corpus}
-We annotated 60 situated dialogues of participants solving a puzzle. Our dialogues have an average of 306 tokens. The dialogue with minimum number of words has 127 words and the one with maximum number of words has 961 (See Table~\ref{tab:tokens} for average number of words in our dialogues).
 
+\intex{counts_par.tex}
 
 \begin{table}[h]
+    \label{tab:tokens}
     \centering
-    \caption{CCounts of the corpus}
+    \caption{Counts of the corpus}
     \intab{counts.tex}
 \end{table}
 
-\begin{table}[h]
-    \centering
-    \caption{Counts of the corpus}
-    \label{tab:tokens}
-    \begin{tabular}{cccc}
-    \hline
-         & \textbf{tokens} & \textbf{mentions}& \textbf{entities} \\
-    \hline
-    \textbf{mean} & 306 & 102 & 12 \\
-    \textbf{min}  & 127 & 43 & 7 \\
-    \textbf{max}  & 961 & 280 & 19 \\
-    \textbf{std } & 167 & 48 & 2.5 \\
-    \hline
-    \textbf{total}& 18360 & 6120 & 720 \\
-    \hline
-    \end{tabular}
-\end{table}
 
-Our analysis indicated that there is an average of 12.3 entities and 102.4 mentions per dialogue, which means that each entity is mentioned approximately 8.2 times on average throughout a dialog. 
+% \begin{table}[h]
+%     \centering
+%     \caption{Counts of the corpus}
+%     \label{tab:tokens}
+%     \begin{tabular}{cccc}
+%     \hline
+%          & \textbf{tokens} & \textbf{mentions}& \textbf{entities} \\
+%     \hline
+%     \textbf{mean} & 306 & 102 & 12 \\
+%     \textbf{min}  & 127 & 43 & 7 \\
+%     \textbf{max}  & 961 & 280 & 19 \\
+%     \textbf{std } & 167 & 48 & 2.5 \\
+%     \hline
+%     \textbf{total}& 18360 & 6120 & 720 \\
+%     \hline
+%     \end{tabular}
+% \end{table}
+
 
 %\begin{table}[h]
 %    \centering

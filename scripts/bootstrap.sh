@@ -127,7 +127,7 @@ esac
 
 echo ""
 echo "Activate:"
-echo "  conda activate \"$ENV_NAME\""
+echo "  conda activate $ENV_NAME"
 echo "========================================================================"
 echo ""
 

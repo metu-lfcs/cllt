@@ -18,4 +18,3 @@ def rehydrate_path_map(root: Path, d: Any) -> dict:
         if v is not None:
             out[k] = as_path(root, v)
     return out
-

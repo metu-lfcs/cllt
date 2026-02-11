@@ -10,24 +10,21 @@ from workflow.cli.common import repo_root
 
 PARAM_CELL = """\
 # parameters (cell tag: "parameters")
+# RUN and IGNORE
 cfg_path = ""
 analysis_key = "{analysis_key}"
 """
 
 
 BOOTSTRAP_CELL = """\
+# RUN and IGNORE
 from workflow.nbconfig import load_cfg
-
-# If run via papermill, cfg_path will be set; if run interactively, leave empty.
-if cfg_path:
-    cfg = load_cfg(analysis_key=analysis_key, cfg_path=cfg_path)
-else:
-    cfg = load_cfg(analysis_key=analysis_key)
+cfg = load_cfg(analysis_key=analysis_key, cfg_path=cfg_path)
 """
 
 
 DEFAULT_IMPORTS = """\
-# Default imports
+# Default imports, edit as needed.
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -36,34 +33,14 @@ import json
 from pathlib import Path
 """
 
-CONVENIENCE = """\
-# STARTER: cfg["root"] is the repo root (Path).
-# cfg["inputs"] / cfg["outputs"] contain Path objects.
-ROOT = cfg["root"]
 
-# Commonly used inputs (Paths)
-REFS_PATH = cfg["inputs"]["refs_data"]      # parquet file
-WHOLE_PATH = cfg["inputs"]["whole_data"]    # parquet file
-DIALOGS_PATH = cfg["inputs"]["dialogs_data"] # json file
+CONVENIENCE = lambda analysis_key: f"""\
+# RUN and INSPECT the output
+# All inputs and outputs must be defined in configs/pipeline.yaml
+# All parameters must be defined in configs/notebooks/{analysis_key}.yaml
 
-REFS = pd.read_parquet(REFS_PATH)
-WHOLE = pd.read_parquet(WHOLE_PATH)
-DIALOGS = json.loads(DIALOGS_PATH.read_text(encoding="utf-8"))
-
-# For output paths defined for this notebook check cfg["outputs"]
-
-# Write LaTeX tables/figures by:
-#
-# from workflow.tex import write_tex
-# write_tex(typ="table", file_name="my_table.tex", content=latex_string)
-#
-
-# Use ROOT to form other paths as needed.
-# Example: some_path = ROOT / "some_dir" / "some_file.txt"
-
-# Other notebook parameters live in cfg["nb"] (arbitrary YAML types)
-# Assuming you have a "seed" parameter in cfg["nb"], you can get it like this:
-# seed = cfg["nb"].get("seed", 0)
+from workflow.io import set_globals
+set_globals(cfg, globals())
 """
 
 DEFAULT_PARAMS_YAML = """\
@@ -75,8 +52,7 @@ def pipeline_snippet(*, name: str, nbdir: str, paramsdir: str) -> str:
     return (
         f"  {name}:\n"
         f"    enabled: false\n"
-        f"    notebook: {nbdir}/{name}.ipynb\n"
-        f"    params: {paramsdir}/{name}.yaml\n"
+        f"    outputs: # list your outputs as <type,name,suffix> triples."
     )
 
 
@@ -115,7 +91,7 @@ def main():
             ),
             new_code_cell(BOOTSTRAP_CELL),
             new_code_cell(DEFAULT_IMPORTS),
-            new_code_cell(CONVENIENCE),
+            new_code_cell(CONVENIENCE(args.analysis_key)),
         ]
     )
 
