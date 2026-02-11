@@ -1,4 +1,4 @@
-paper_tex: latex/cllt.tex 
+paper_tex: latex/cllt.tex
 
 inputs:
   raw_data: data/raw/raw_data.json
@@ -9,12 +9,109 @@ inputs:
 tex:
   table_out: latex/tables/
   figure_out: latex/figures/
+  tex_out: latex/tex/
 
 analyses:
   counts:
     enabled: true
-    notebook: notebooks/counts.ipynb
-    params: configs/notebooks/counts.yaml
     outputs:
-      count_table: latex/tables/counts.tex
+      - type: table
+        name: counts
+        suffix: tex
+      - type: tex
+        name: counts_par
+        suffix: tex
 
+preprocess:
+  allow_sentence_mates: true
+  include_participants: false
+  refs_cols:
+    - aid
+    - rid
+    - aform
+    - aformq
+    - rform
+    - arole
+    - aroleq
+    - rrole
+    - rfm
+    - awo
+    - rwo
+    - asent
+    - rsent
+    - atype
+    - rtype
+    - aentity
+    - rentity
+    - mcomp0
+    - ecomp0
+    - mcomp1
+    - ecomp1
+    - mcomp2
+    - ecomp2
+    - mcomp3
+    - ecomp3
+    - wdist
+    - sdist
+    - mrank
+    - mdensity_a
+    - mdensity_as
+    - mdensity_m
+    - mdensity_s
+    - tt_sentence
+    - tt_mention
+    - speaker
+
+type_schema:
+  pandas:
+    dialog: string
+    id: Int64
+    tag: category
+    text: string
+    start: Int64
+    end: Int64
+    wo: Float64
+    role: category
+    form: category
+    ant: Int64
+    pre: Int64
+    out_link: category
+    in_link: category
+    sentence_id: Int64
+    type: string
+    entity: Int64
+    aid: Int64
+    rid: Int64
+    aform: category
+    aformq: Int64
+    rform: category
+    arole: category
+    aroleq: Int64
+    rrole: category
+    rfm: Int64
+    awo: Float64
+    rwo: Float64
+    asent: Int64
+    rsent: Int64
+    atype: category
+    rtype: category
+    aentity: Int64
+    rentity: Int64
+    mcomp0: Int64
+    ecomp0: Int64
+    mcomp1: Int64
+    ecomp1: Int64
+    mcomp2: Int64
+    ecomp2: Int64
+    mcomp3: Int64
+    ecomp3: Int64
+    wdist: Int64
+    sdist: Int64
+    mrank: Int64
+    mdensity_a: Float64
+    mdensity_as: Float64
+    mdensity_m: Float64
+    mdensity_s: Float64
+    tt_sentence: Int64
+    tt_mention: Int64
+    speaker: category

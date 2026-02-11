@@ -6,8 +6,8 @@ paper "Title not fixed yet".
 
 #### Prerequisites:
 
+- `conda`
 - `brew`
-- `mamba`
 - `make`
 - `latex`
 

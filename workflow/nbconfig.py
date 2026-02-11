@@ -11,7 +11,7 @@ def _rehydrate_cfg(root: Path, cfg: dict) -> dict:
     cfg = dict(cfg)
 
     cfg["inputs"] = rehydrate_path_map(root, cfg.get("inputs"))
-    cfg["outputs"] = rehydrate_path_map(root, cfg.get("outputs"))
+#     cfg["outputs"] = rehydrate_path_map(root, cfg.get("outputs"))
 
     tex = cfg.get("tex", {}) or {}
     if not isinstance(tex, dict):
@@ -64,11 +64,7 @@ def load_cfg(
     analyses = pipeline.get("analyses", {}) or {}
     spec = analyses[analysis_key]
 
-    nb_params = {}
-    if spec.get("params"):
-        nb_params = load_yaml(root / spec["params"]) or {}
-        if not isinstance(nb_params, dict):
-            raise TypeError(f"{spec['params']} did not parse to a mapping/dict")
+    nb_params = load_yaml(root / "configs/notebooks" / f"{analysis_key}.yaml") or {}
 
     raw = {
         "analysis": analysis_key,

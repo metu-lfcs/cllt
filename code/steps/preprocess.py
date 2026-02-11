@@ -13,6 +13,9 @@ import argparse
 from pathlib import Path
 import yaml
 
+from icecream import ic
+ic.configureOutput(includeContext=True)
+ic.enable()
 
 pdebug = lambda x: print(x) or x
 cpdebug = lambda x, cond: (print(x) if cond(x) else None) or x
@@ -31,7 +34,7 @@ def flatten(seq):
     return reduce(lambda x,y: x+y, seq, [])
 
 def list_isolates(system: List[Dict]) -> None:
-    list_of_isolates = [[(g.nodes[i]['text'],g.nodes[i]['id'],g.nodes[i]['dialog_name']) for i in list(nx.isolates(g))]
+    list_of_isolates = [[(g.nodes[i]['text'],g.nodes[i]['id'],g.nodes[i]['dialog']) for i in list(nx.isolates(g))]
                         for g in system]
     list_of_isolates=reduce(lambda x,y:x+y,filter(None,list_of_isolates))
     for item in list_of_isolates:
@@ -80,7 +83,7 @@ def count(system:List[nx.DiGraph],
           compare=lambda x,y: x == y,
           list=False) -> int:
 
-    items= flatten([[(dialog.graph['dialog_name'],mention) for mention in dialog if
+    items= flatten([[(dialog.graph['dialog'],mention) for mention in dialog if
                                          compare(dialog.nodes[mention][field],value)]
              for dialog in system])
     return ((lambda x: x) if list else len)(items) 
@@ -208,31 +211,57 @@ def tt_sentence(ref: dict, ant: dict, g: nx.DiGraph) -> int:
 def tt_mention(ref: dict, ant: dict) -> int:
     return int(ref['speaker'] != ant['speaker'])
 
+
 ## Reporters
 
 def report_dialogs(system: List[nx.DiGraph]) -> json:
     return [g.graph for g in system]
 
 
-def report_edges(system: List[nx.DiGraph], include_sent_mates=True, include_participants=False) -> pd.DataFrame:
-    return pd.DataFrame(flatten([[g.edges[i,j] for i,j in g.edges
+def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
+    rows = flatten([[g.edges[i,j] for i,j in g.edges
                                   if (
-                                      (include_participants
+                                      (cfg.include_participants
                                        or
                                        g.nodes[g.nodes[i]['entity']]['type'] != 'participant')
                                       and
-                                      (include_sent_mates
+                                      (cfg.include_sent_mates
                                        or
                                        (g.nodes[i]['sentence_id'] != g.nodes[j]['sentence_id'])))]
-                                 for g in system]))
+                                 for g in system])
 
-def report_raw_data(system:List[nx.DiGraph]) -> pd.DataFrame:
-    return pd.DataFrame(reduce(lambda x,y: x+y, [[g.nodes[i] for i in g.nodes]
-                                                 for g in system]),
-                        columns=['dialog_name', 'id', 'tag', 'text', 'start',
-                                 'end','wo', 'role', 'form', 'ant', 'pre',
-                                 'out_link', 'in_link', 'sentence_id',
-                                 'speaker', 'type', 'entity'])
+    return\
+            pd.DataFrame({
+                col: pd.array(
+                    [r.get(col, pd.NA) for r in rows],
+                    dtype=dtype)
+                for col, dtype in cfg.type_schema.items()
+                if col in cfg.refs_cols
+            })
+
+
+def report_raw_data(system:List[nx.DiGraph], cfg) -> pd.DataFrame:
+    rows = reduce(lambda x,y: x+y,
+                  [[g.nodes[i] for i in g.nodes]
+                   for g in system])
+    cols = list(rows[0].keys())
+
+    return\
+            pd.DataFrame({
+                col: pd.array(
+                    [r.get(col, pd.NA) for r in rows],
+                    dtype=dtype)
+                for col, dtype in cfg.type_schema.items()
+                if col in cols
+            })
+
+# def report_raw_data(system:List[nx.DiGraph]) -> pd.DataFrame:
+#     return pd.DataFrame(reduce(lambda x,y: x+y, [[g.nodes[i] for i in g.nodes]
+#                                                  for g in system]),
+#                         columns=['dialog', 'id', 'tag', 'text', 'start',
+#                                  'end','wo', 'role', 'form', 'ant', 'pre',
+#                                  'out_link', 'in_link', 'sentence_id',
+#                                  'speaker', 'type', 'entity'])
 
 def report_chains(system: List[nx.DiGraph]) -> pd.DataFrame:
     return pd.DataFrame(
@@ -281,7 +310,6 @@ def report_salience_metrics(system: List[nx.DiGraph],
     def normalize_weights(weights:Dict):
         total = sum(weights.values())
         return {k:v/total for k,v in weights.items()}
-    
 
     return\
             pd.DataFrame(reduce(lambda x,y: x+y,
@@ -305,7 +333,7 @@ def report_salience_metrics(system: List[nx.DiGraph],
                                    'wo': g.nodes[node]['wo'],
                                    'id': g.nodes[node]['id'],
                                    'sid': g.nodes[node]['sentence_id'],
-                                   'dialog': g.nodes[node]['dialog_name'],
+                                   'dialog': g.nodes[node]['dialog'],
                                    'type': g.nodes[node]['type']}
                                   for node in g.nodes() if
                                   g.nodes[g.nodes[node]['entity']]['type'] !=
@@ -315,7 +343,7 @@ def report_salience_metrics(system: List[nx.DiGraph],
 def report_form_rankings(system: List[nx.DiGraph],salience_metrics: pd.DataFrame):
     return\
             pd.DataFrame(reduce(lambda x,y:x+y,
-                                [[{'dialog': g.graph['dialog_name'],
+                                [[{'dialog': g.graph['dialog'],
                                    'sentence': s['id'],
                                    'ranking': sentence_to_rank(s['id'],g,salience_metrics,dimension='form')}
                                   for s in g.graph['sentences']
@@ -329,8 +357,8 @@ def dump_rankings(system: List[nx.DiGraph],
 
     def print_ranks(ranks, output):
         if output == 'html':
-            print("<p>",g.graph['dialog_name'],s['id'],"</p>")
-            print(gss(g.graph['dialog_name'],s['id'],g),"<br/><br/>")
+            print("<p>",g.graph['dialog'],s['id'],"</p>")
+            print(gss(g.graph['dialog'],s['id'],g),"<br/><br/>")
             print("<table>",)
             for r in ranks:
                 print("<tr>")
@@ -338,8 +366,8 @@ def dump_rankings(system: List[nx.DiGraph],
                 print("</tr>")
             print("</table>")
         else:
-            print(">",g.graph['dialog_name'],s['id'])
-            print(gss(g.graph['dialog_name'],s['id'],g))
+            print(">",g.graph['dialog'],s['id'])
+            print(gss(g.graph['dialog'],s['id'],g))
             for r in ranks:
                 print(f"{r['mention']}\t{r['score']}\t{r['form']}\t{r['role']}\t{r['entity']}\t{r['type']}\t{r['start']}")
 
@@ -359,8 +387,8 @@ def dump_form_rankings(system: List[nx.DiGraph], salience_metrics: pd.DataFrame)
     for g in system:
         for s in g.graph['sentences']:
             if len(ranks:= sentence_to_rank(s['id'],g,salience_metrics, dimension='form')) >= 2:
-                print("> ",g.graph['dialog_name'],s['id'],evaluate_form_ranking(ranks),len(ranks))
-                print(gss(g.graph['dialog_name'],s['id'],g))
+                print("> ",g.graph['dialog'],s['id'],evaluate_form_ranking(ranks),len(ranks))
+                print(gss(g.graph['dialog'],s['id'],g))
                 for r in ranks:
                     print(r)
 
@@ -409,14 +437,14 @@ def load_data(file_path) ->  List[List[Callable]]:
     with open(file_path, 'r') as inf:
         data: List[Dict] = json.load(inf)
     return [{"dialog_text": dialog["text"],
-              "dialog_name": dialog["dialog"],
+              "dialog": dialog["dialog"],
               "sentences": dialog["sentences"],
               "mentions": [
                   word_order(
                       fix_role(
                           fix_form(
                               add_types(
-                                  mention|{"dialog_name":dialog["dialog"]}))))
+                                  mention|{"dialog":dialog["dialog"]}))))
                   for mention in corrections(dialog)['mentions']]}
             for dialog in data]
 
@@ -471,7 +499,7 @@ def fix_role(data:Dict) -> Dict:
             data['form'] in ['overt','fullnp']:
         data['role'] = 's_subj'
     elif data['type'] == 'shape' or data['type'] == 'participant':
-        data['role'] = 'na'
+        data['role'] = None
     return data
 
 def fix_role_late(g: nx.DiGraph):
@@ -585,7 +613,7 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'tt_sentence': tt_sentence(ref, ant, g),
                     'tt_mention': tt_mention(ref, ant),
                     'speaker': ref['speaker'],
-                    'dialog': g.graph['dialog_name']
+                    'dialog': g.graph['dialog']
                    } for i,j in g.edges}
     nx.set_edge_attributes(g,attrs)
     return g
@@ -596,7 +624,7 @@ def find_entity(node: int, g: nx.DiGraph) -> int:
     elif list(g.successors(node)) != []:
         return find_entity(list(g.successors(node))[0], g)
     else:
-        raise TypeError(f"Node {node} is neither mention nor entity in {g.nodes[node]['dialog_name']}")
+        raise TypeError(f"Node {node} is neither mention nor entity in {g.nodes[node]['dialog']}")
 
 def edge_pairs(data: List[Callable]) -> List[Tuple[Callable,Callable]]:
     acc = []
@@ -630,7 +658,7 @@ def corrections(data: Dict) -> Dict:
             return data
 
 def to_graph(data:List[Callable]) -> nx.Graph:
-    G = nx.DiGraph(dialog_name=data["dialog_name"],
+    G = nx.DiGraph(dialog=data["dialog"],
                    dialog_text=data["dialog_text"],
                    sentences=data["sentences"],
                    n_sentences=1 + max(map(lambda x: x['id'], data["sentences"])))
@@ -724,7 +752,7 @@ def sentence_to_rank(sentence_id: int,
                      dimension=None) -> List[Dict]:
 
     mentions = [{'mention': m,
-                 'score': float(salience_metrics.loc[(salience_metrics.dialog==g.graph['dialog_name'])
+                 'score': float(salience_metrics.loc[(salience_metrics.dialog==g.graph['dialog'])
                                        & (salience_metrics.id==m),
                                        f'{dimension}_score'].values[0]),
                  'form': g.nodes[m]['form'],
@@ -738,13 +766,8 @@ def sentence_to_rank(sentence_id: int,
 
 def to_disk(system, cfg):
 
-    refs = report_edges(system,
-                 include_sent_mates=cfg.include_sent_mates,
-                 include_participants=cfg.include_participants)
-    refs[cfg.categorical_cols] = refs[cfg.categorical_cols].astype('category')
-
-    whole = report_raw_data(system)
-
+    refs = report_edges(system, cfg)
+    whole = report_raw_data(system, cfg)
     dialogs = report_dialogs(system)
 
 
@@ -753,6 +776,10 @@ def to_disk(system, cfg):
     Path(cfg.dialogs_out).write_text(
         json.dumps(dialogs, ensure_ascii=False, indent=2),
         encoding='utf-8')
+
+    print(f"Refs written to {cfg.refs_out}")
+    print(f"Whole data written to {cfg.whole_out}")
+    print(f"Dialogs written to {cfg.dialogs_out}")
 
 def load_yaml(path: str | None) -> dict:
     if not path:
@@ -769,11 +796,11 @@ def make_parser():
     p.add_argument("--dialogs-out", dest="dialogs_out", required=True)
 
     # List-valued options: default comes from YAML as a Python list
-    p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
-    p.add_argument("--categorical-cols", dest="categorical_cols", nargs="*", default=[])
+#     p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
+    p.add_argument("--refs-cols", dest="refs_cols", nargs="*")
     p.add_argument("--include-sent-mates", dest="include_sent_mates", action="store_true")
     p.add_argument("--include-participants", dest="include_participants", action="store_true")
-    p.add_argument("--drop-na", dest="drop_na", action="store_true")
+#     p.add_argument("--drop-na", dest="drop_na", action="store_true")
 
     return p
 
@@ -785,8 +812,10 @@ def parse_args(argv=None):
     cfg = load_yaml(cfg_ns.cfg)
 
     p = make_parser()
-    p.set_defaults(**cfg)
+    p.set_defaults(**(cfg.get('preprocess',{})))
     args = p.parse_args(argv)
+
+    args.type_schema = (cfg.get('type_schema',{}) or {}).get('pandas',{}) or {}
 
     return args
 

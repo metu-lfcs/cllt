@@ -5,6 +5,7 @@
 
 \newcommand{\tblpath}[1]{tables/#1}
 \newcommand{\figpath}[1]{figures/#1}
+\newcommand{\texpath}[1]{tex/#1}
 
 % \intab[Label]{name.tex}  -> inputs tables/name.tex if it exists
 \newcommand{\intab}[2][]{%
@@ -15,6 +16,18 @@
     \fi
   }%
 }
+
+
+% \intex[Label]{name.tex}  -> inputs tex/name.tex if it exists
+\newcommand{\intex}[2][]{%
+  \InputIfFileExists{\texpath{#2}}{}{%
+    \typeout{WARNING: missing tex artifact: \tblpath{#2}}%
+    \if\relax\detokenize{#1}\relax\else
+      \par\noindent\fbox{Missing tex: #1}\par
+    \fi
+  }%
+}
+
 
 % \infig[<includegraphics opts>]{name.pdf}{Label} -> includes figures/name.pdf if it exists
 \newcommand{\infig}[3][]{%
