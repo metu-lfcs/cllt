@@ -24,3 +24,5 @@ dependencies:
   - fastparquet
   - icecream
   - pillow
+  - pip:
+    - json2latex

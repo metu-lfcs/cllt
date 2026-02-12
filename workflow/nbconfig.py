@@ -69,9 +69,11 @@ def load_cfg(
     raw = {
         "analysis": analysis_key,
         "inputs": inputs,
-        "outputs": spec.get("outputs", {}) or {},
+        "outputs": spec.get("outputs", []) or [],
         "tex": tex,
         "nb": nb_params,
+        "vars_path": str(root / "runs" / f"{analysis_key}.vars.json"),
+        "declared_vars": spec.get("vars", []) or [],
     }
     return _rehydrate_cfg(root, raw)
 

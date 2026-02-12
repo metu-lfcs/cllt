@@ -24,6 +24,11 @@ analyses:
       - type: tex
         name: counts_par
         suffix: tex
+    vars:
+      - mentions_avg
+      - entities_avg
+      - tokens_avg
+      - mention_per_entity
 
 preprocess:
   allow_sentence_mates: true

@@ -30,6 +30,16 @@ PAPER_FIGURES_DIR = str(Path(PAPER_DIR, "figures").resolve())
 PAPER_TABLES_DIR = str(Path(PAPER_DIR, "tables").resolve())
 PAPER_TEX_DIR = str(Path(PAPER_DIR, "tex").resolve())
 
+PAPER_MACROS_DIR = str(Path(PAPER_DIR, "macros").resolve())
+PAPER_MACROS_GEN_DIR = str(Path(PAPER_MACROS_DIR, "generated").resolve())
+
+GLOBAL_VARS_JSON = "runs/global.vars.json"
+VARS_TEX = str(Path(PAPER_MACROS_GEN_DIR, "vars.tex").resolve())
+
+
+
+
+
 TEX_SOURCES = (
     [PAPER_TEX]
     + glob.glob("latex/sections/**/*.tex", recursive=True)
@@ -78,7 +88,6 @@ def ensure_placeholder(out_dict: Dict):
         # Fallback: create an empty file to satisfy the pipeline contract.
         # (You can change this to raise if you prefer strictness.)
         p.write_bytes(b"")
-
 
 
 def analyses():
@@ -204,7 +213,6 @@ rule preprocess:
         "--refs-out {output.refs} --whole-out {output.whole} --dialogs-out {output.dialogs} "
         "--cfg {input.cfg}"
 
-
 rule run_notebook:
     input:
         nb=lambda wc: notebook_path(wc.analysis),
@@ -215,6 +223,7 @@ rule run_notebook:
         done="runs/{analysis}.done",
         cfg_json="runs/{analysis}.cfg.json",
         pm_yaml="runs/{analysis}.papermill.yaml",
+        vars_json="runs/{analysis}.vars.json",   # NEW
     run:
         cfg = {
             "root": REPO_ROOT,
@@ -227,6 +236,10 @@ rule run_notebook:
             },
             "outputs": output_paths(wildcards.analysis),
             "nb": notebook_params_dict(wildcards.analysis),
+
+            # NEW: vars contract
+            "vars_path": str(output.vars_json),
+            "declared_vars": analysis_spec(wildcards.analysis).get("vars", []) or [],
         }
         Path(output.cfg_json).write_text(json.dumps(cfg, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
@@ -238,6 +251,45 @@ rule run_notebook:
             "python -c \"from pathlib import Path; Path('{output.done}').touch()\""
         )
 
+rule merge_vars:
+    input:
+        expand("runs/{analysis}.vars.json", analysis=enabled_analyses())
+    output:
+        GLOBAL_VARS_JSON
+    run:
+        merged = {}
+        origin = {}
+        for p_str in input:
+            p = Path(p_str)
+            analysis = p.name.split(".")[0]  # counts.vars.json -> counts
+            d = json.loads(p.read_text(encoding="utf-8") or "{}")
+
+            for k, v in d.items():
+                if k in merged:
+                    # duplicate var name is a real ambiguity; keep this strict
+                    raise ValueError(f"Duplicate var '{k}' from {origin[k]} and {analysis}")
+                merged[k] = v
+                origin[k] = analysis
+
+        Path(output[0]).write_text(
+            json.dumps(merged, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+rule vars_tex:
+    input:
+        GLOBAL_VARS_JSON
+    output:
+        VARS_TEX
+    run:
+        import json2latex
+
+        data = json.loads(Path(input[0]).read_text(encoding="utf-8"))
+        outp = Path(output[0])
+        outp.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(outp, "w", encoding="utf-8") as f:
+            json2latex.dump("vars", data, f)
 
 rule artifacts_manifest:
     input:
@@ -258,6 +310,7 @@ rule paper:
     input:
         TEX_SOURCES
         + ["latex/.artifacts.manifest"]
+        + [VARS_TEX]
         + expand("runs/{analysis}.executed.ipynb", analysis=enabled_analyses())
     output:
         PAPER_PDF_MAIN
