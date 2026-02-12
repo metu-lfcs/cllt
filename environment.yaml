@@ -23,3 +23,6 @@ dependencies:
   - networkx
   - fastparquet
   - icecream
+  - pillow
+  - pip:
+    - json2latex

@@ -1,0 +1,34 @@
+\makeatletter%
+\newcommand\vars[1][all]{%
+  \ifnum\pdfstrcmp{#1}{all}=0%
+    \def\vars@out{%
+    \{%
+      "entities\_avg": 12, %
+      "mention\_per\_entity": 0, %
+      "mentions\_avg": 83, %
+      "tokens\_avg": 306%
+    \}}%
+  \else%
+    \ifnum\pdfstrcmp{#1}{entities_avg}=0%
+      \def\vars@out{%
+    12}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{mention_per_entity}=0%
+      \def\vars@out{%
+    0}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{mentions_avg}=0%
+      \def\vars@out{%
+    83}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{tokens_avg}=0%
+      \def\vars@out{%
+    306}%
+    \else%
+      \def\vars@out{%
+    ??}%
+    \fi\fi\fi\fi
+  \fi
+  \vars@out
+}%
+\makeatother%

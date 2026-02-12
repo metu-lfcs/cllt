@@ -54,7 +54,7 @@ def write_figure(name: str, content: bytes, analysis_key: str):
     with open(out_path, "wb") as f:
         f.write(content)
 
-def write_tex(content: str | bytes, name: str,  analysis_key: str):
+def write_tex(content: str | bytes, *, name: str,  analysis_key: str):
     outputs = pipeline_cfg.get('analyses', {}).get(analysis_key, {}).get('outputs', {})
 
     artifact = [output for output in outputs if output.get('name') == name][0]
@@ -66,6 +66,7 @@ def write_tex(content: str | bytes, name: str,  analysis_key: str):
     except KeyError as e:
         raise KeyError(f"Each output dict in analyses.{a}.outputs must have 'type', 'name', and 'suffix' keys. Missing key: {e}")
 
-    with open(out_path, "w" + ("b" if artifact["type"]=="figure" else "")) as f:
+    with open(out_path, "w") as f:
         f.write(content)
+
 

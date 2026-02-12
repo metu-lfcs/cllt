@@ -210,6 +210,7 @@ Turkish is a pro drop language, where zero pronouns are abundant in both spoken 
 %    \item Connect the markable with its closest antecedent.
 %\end{enumerate}
 
+
 \subsection{Corpus statistics}
 Each text in the corpus has been independently annotated by two annotators. They identified the mentions in the texts  and  established the identity relations between them.  This provided us with the unique entities and their realizations in the texts, in other words, their mentions. They labeled these mentions with the grammatical information with the categories subject, object, and other. 
 
@@ -217,15 +218,23 @@ We built a custom tool in Python that (i) exports the annotated texts from our a
 
 \subsubsection{Descriptive statistics of the corpus}
 
-\intex{counts_par.tex}
+
+We annotated 60 situated dialogues of participants solving a puzzle. Our
+dialogues have an average of \vars[tokens_avg] tokens. There is an average of
+\vars[entities_avg] entities and \vars[mentions_avg] mentions per dialogue,
+which means that each entity is mentioned approximately
+\vars[mention_per_entity] times on average throughout a dialog. (See
+Table~\ref{tab:tokens})
+
 
 \begin{table}[h]
-    \label{tab:tokens}
     \centering
     \caption{Counts of the corpus}
+    \label{tab:tokens}
     \intab{counts.tex}
 \end{table}
 
+\infig[scale=0.4]{counts_fig.pdf}
 
 % \begin{table}[h]
 %     \centering
