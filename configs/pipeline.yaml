@@ -18,6 +18,9 @@ analyses:
       - type: table
         name: counts
         suffix: tex
+      - type: figure
+        name: counts_fig
+        suffix: pdf
       - type: tex
         name: counts_par
         suffix: tex

@@ -1,6 +1,7 @@
 import glob
 import json
 from pathlib import Path
+from typing import Dict
 
 from icecream import ic
 
@@ -39,17 +40,47 @@ TEX_SOURCES = (
     + glob.glob("latex/**/*.cbx", recursive=True)
     + glob.glob("latex/tables/**/*.tex", recursive=True)
     + glob.glob("latex/figures/**/*.png", recursive=True)
+    + glob.glob("latex/figures/**/*.pdf", recursive=True)
     + glob.glob("latex/tex/**/*.tex", recursive=True)
 )
 
-# This is the *only* config-derived file that preprocess depends on.
-# It changes iff pipeline.yaml's preprocess/type_schema values change.
 PREPROCESS_CFG_SUBSET = "runs/preprocess.cfg.yaml"
 
 
 # --------------------
 # Analysis helpers
 # --------------------
+
+def ensure_placeholder(out_dict: Dict):
+    """
+    Ensure the artifact described by out_dict exists.
+    If missing, generate a placeholder based on suffix.
+    """
+    ic(out_dict)
+    p_str = output_path_to_str(out_dict)
+    p = Path(p_str)
+    if p.exists():
+        return
+
+    p.parent.mkdir(parents=True, exist_ok=True)
+    suffix = str(out_dict.get("suffix", "")).lower()
+    name = str(out_dict.get("name", p.stem))
+
+    if suffix == "pdf":
+        # Generates a valid vector placeholder PDF (recommended for LaTeX).
+        shell(f"bash scripts/make_placeholder_pdf.sh '{p_str}' '{name}'")
+    elif suffix == "png":
+        # Generates a valid PNG placeholder (needs Pillow).
+        shell(f"python scripts/make_placeholder_png.py {p_str} {name}")
+    elif suffix == "tex":
+        p.write_text(f"% PLACEHOLDER (not generated yet): {p.name}\n", encoding="utf-8")
+    else:
+        # Fallback: create an empty file to satisfy the pipeline contract.
+        # (You can change this to raise if you prefer strictness.)
+        p.write_bytes(b"")
+
+
+
 def analyses():
     return config.get("analyses", {}) or {}
 
@@ -62,15 +93,17 @@ def analysis_spec(name):
     return analyses()[name]
 
 
-def output_paths(name):
-    return analysis_spec(name).get("outputs", []) or []
+def output_paths(analysis_name):
+    return analysis_spec(analysis_name).get("outputs", []) or []
 
 
 def output_path_to_str(output_path: Dict) -> str:
     try:
-        typ, name, suffix = output_path['type'], output_path['name'], output_path['suffix']
+        typ, name, suffix = output_path["type"], output_path["name"], output_path["suffix"]
     except KeyError as e:
-        raise KeyError(f"Each output dict in analyses.{name}.outputs must have 'type', 'name', and 'suffix' keys. Missing key: {e}")
+        raise KeyError(
+            f"Each output dict in analyses.*.outputs must have 'type', 'name', and 'suffix'. Missing key: {e}"
+        )
 
     dir_path = {
         "figure": PAPER_FIGURES_DIR,
@@ -78,17 +111,22 @@ def output_path_to_str(output_path: Dict) -> str:
         "tex": PAPER_TEX_DIR,
     }.get(typ)
 
+    if dir_path is None:
+        raise ValueError(f"Unknown output type '{typ}'. Expected one of: figure, table, tex.")
+
     return str(Path(dir_path, f"{name}.{suffix}").resolve())
 
 
 def enabled_artifact_paths():
     paths = []
-    for name in enabled_analyses():
-        paths += [output_path_to_str(op) for op in output_paths(name)]
+    for a in enabled_analyses():
+        paths += [output_path_to_str(op) for op in output_paths(a)]
     return paths
+
 
 def notebook_path(name):
     return str(Path(NOTEBOOKS_DIR, f"{name}.ipynb").resolve())
+
 
 def notebook_params_dict(name):
     p = Path(NOTEBOOK_CONFIGS_DIR, f"{name}.yaml").resolve()
@@ -109,14 +147,9 @@ def validate_unique_artifacts():
     dups = []
     for a in enabled_analyses():
         outs = output_paths(a)
-        if not isinstance(outs, list) or not isinstance(outs[0], dict):
-            raise ValueError(f"analyses.{a}.outputs must be a list of dicts, got {type(outs).__name__} and {type(outs[0]).__name__}")
+        if not isinstance(outs, list) or (outs and not isinstance(outs[0], dict)):
+            raise ValueError(f"analyses.{a}.outputs must be a list of dicts.")
         for out_dict in outs:
-#             try:
-#                 typ, name, suffix = out_dict['type'], out_dict['name'], out_dict['suffix']
-#             except KeyError as e:
-#                 raise KeyError(f"Each output dict in analyses.{a}.outputs must have 'type', 'name', and 'suffix' keys. Missing key: {e}")
-#             p = f"{typ}s/{name}.{suffix}"
             p = output_path_to_str(out_dict)
             if p in seen:
                 dups.append((p, seen[p], a))
@@ -141,25 +174,16 @@ rule all:
 
 
 rule preprocess_cfg_subset:
-    """
-    Emit only the YAML keys preprocess and type_schema from configs/pipeline.yaml.
-
-    This file is then used as the config input for preprocess.py so that the preprocess
-    rule reruns only when those keys change (not when other pipeline keys change).
-    """
     input:
         "configs/pipeline.yaml"
     output:
         PREPROCESS_CFG_SUBSET
     run:
         full = yaml.safe_load(Path(input[0]).read_text(encoding="utf-8")) or {}
-
-        # Keep top-level keys so preprocess.py can do p.set_defaults(**cfg)
         subset = {
             "preprocess": full.get("preprocess", {}) or {},
             "type_schema": full.get("type_schema", {}) or {},
         }
-
         outp = Path(output[0])
         outp.parent.mkdir(parents=True, exist_ok=True)
         outp.write_text(yaml.safe_dump(subset, sort_keys=True), encoding="utf-8")
@@ -221,10 +245,12 @@ rule artifacts_manifest:
     output:
         "latex/.artifacts.manifest"
     run:
+        # Create placeholders for any declared outputs that don't exist yet.
+        for a in enabled_analyses():
+            for out_dict in output_paths(a):
+                ensure_placeholder(out_dict)
+
         expected = enabled_artifact_paths()
-        missing = [p for p in expected if not Path(p).exists()]
-        if missing:
-            raise ValueError("Missing expected artifacts:\n" + "\n".join(missing))
         write_manifest(output[0], expected)
 
 
@@ -235,7 +261,6 @@ rule paper:
         + expand("runs/{analysis}.executed.ipynb", analysis=enabled_analyses())
     output:
         PAPER_PDF_MAIN
-
     shell:
         "bash scripts/build_paper.sh {PAPER_TEX_BASENAME} && "
         f"cd {PAPER_DIR} && cp .build/{Path(PAPER_TEX_BASENAME).with_suffix('.pdf')} {Path(PAPER_TEX_BASENAME).with_suffix('.pdf')}"

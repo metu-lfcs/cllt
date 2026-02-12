@@ -2,6 +2,7 @@ from __future__ import annotations
 from pathlib import Path
 import pandas as pd
 import json
+import io
 
 from functools import partial
 
@@ -14,11 +15,13 @@ from workflow.paths import as_path
 from workflow.tex import write_tex
 
 from icecream import ic
-ic.disable()
 
 pipeline_cfg = get_pipeline_config()
 pandas_type_schema = pipeline_cfg.get('type_schema', {}).get('pandas', {}) or {}
 root = repo_root()
+tex_table_path = as_path(root, pipeline_cfg.get('tex', {}).get('table_out', "latex/tables"))
+tex_figure_path = as_path(root, pipeline_cfg.get('tex', {}).get('figure_out', "latex/figures"))
+
 
 def read_parquet(path: Path) -> pd.DataFrame:
 
@@ -40,39 +43,61 @@ def read_inputs() -> Dict:
             raise ValueError(f"Unsupported input file type: {v}")
     return paths
 
+def get_params(cfg: Dict) -> SimpleNamespace:
+    return cfg.get("nb", {})
+
+
+def fig_to_bytes(fig, *, fmt="png", **savefig_kwargs) -> bytes:
+    ic(fmt)
+    buf = io.BytesIO()
+    fig.savefig(buf, format=fmt, **savefig_kwargs)  # fname can be a binary file-like
+    return buf.getvalue()
+
 def make_writers(cfg: Dict):
     outputs = cfg.get("outputs", [])
     writers = {}
-    for output in outputs:
-        func = partial(write_tex,
-                       name=output['name'],
-                       analysis_key=cfg.get("analysis", ""))
-        public_name = f"write_{output['name']}"
-        writers[public_name] = func
-    return writers
 
-def get_params(cfg: Dict) -> SimpleNamespace:
-    return cfg.get("nb", {})
+    for output in outputs:
+        t = output.get("type")
+        name = output["name"]              # <-- fix
+        suffix = output.get("suffix")
+
+        if t not in ["tex", "table", "figure"]:
+            raise ValueError(f"Unsupported output type: {t}")
+        elif suffix not in ["tex", "pdf", "png", "jpg", "jpeg"]:
+            raise ValueError(f"Unsupported output suffix: {suffix} for output type: {t}")
+
+        if t in ("tex", "table"):
+            analysis_key = cfg.get("analysis", "")
+            def func(content, _name=name, _analysis_key=analysis_key):
+                return write_tex(content, name=_name, analysis_key=_analysis_key)
+            writers[f"write_{name}"] = func
+
+        elif t == "figure":
+            outpath = Path(tex_figure_path, f"{name}.{suffix}")
+            def func(fig, _suffix=suffix, _outpath=outpath, **savefig_kwargs):
+                ic(_outpath, _suffix, savefig_kwargs)
+                return _outpath.write_bytes(fig_to_bytes(fig, fmt=_suffix, **savefig_kwargs))
+            writers[f"write_{name}"] = func
+        else:
+            raise ValueError(f"Unsupported output type: {t}")
+
+    return writers
 
 def set_globals(cfg: Dict, ns) -> None:
     inputs = read_inputs()
     writers = make_writers(cfg)
     params = get_params(cfg)
 
-    for k, v, in inputs.items():
+    for k, v in inputs.items():
         ns[k] = v
 
     for public_name, writer in writers.items():
+        writer.__name__ = public_name
+        writer.__qualname__ = public_name
+        ns[public_name] = writer
 
-        ic(public_name, writer)
-        def f(*args, _p=writer, **kwargs):
-            return _p(*args, **kwargs)
-
-        f.__name__ = public_name
-        f.__qualname__ = public_name
-        ns[public_name] = f
-
-    for k,v in params.items():
+    for k, v in params.items():
         ns[k] = v
 
     inputs_help = "\n\t\t".join(f"{k} :: {type(v).__name__}" for k, v in inputs.items())
