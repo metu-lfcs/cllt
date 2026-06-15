@@ -1,3 +1,11 @@
+## Local ignores
+
+latex/cllt.pdf
+latex/.build/cllt.pdf
+tmp/*
+runs/*
+
+
 workflow.egg-info/
 *.bk
 .snakemake/
@@ -7,8 +15,7 @@ workflow.egg-info/
 .swp
 .ipynb_checkpoints*
 .virtual_documents*
-tmp/*
-runs/*
+
 
 
 ## Core latex/pdflatex auxiliary files:
@@ -33,8 +40,8 @@ runs/*
 # these rules might exclude image files for figures etc.
 # *.ps
 # *.eps
-*.pdf
-
+#*.pdf
+.pdf
 
 ## Bibliography auxiliary files (bibtex/biblatex/biber):
 *.bbl
