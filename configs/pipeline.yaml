@@ -30,6 +30,267 @@ analyses:
       - tokens_avg
       - mention_per_entity
 
+  speaker:
+    enabled: true
+    outputs:
+      - type: table
+        name: speaker
+        suffix: tex
+      - type: figure
+        name: speaker_fig
+        suffix: pdf
+      - type: tex
+        name: speaker_par
+        suffix: tex
+    vars:
+      - speaker_cramers_v
+      - presenter_fullnp_pct
+      - operator_zero_pct
+      - n_obs
+
+  turntaking:
+    enabled: true
+    outputs:
+      - type: table
+        name: turntaking_summary
+        suffix: tex
+      - type: table
+        name: turntaking_sentence
+        suffix: tex
+      - type: table
+        name: turntaking_mention
+        suffix: tex
+      - type: figure
+        name: turntaking_fig
+        suffix: pdf
+      - type: tex
+        name: turntaking_par
+        suffix: tex
+    vars:
+      - tt_sentence_cramers_v
+      - tt_mention_cramers_v
+
+  grammrole:
+    enabled: true
+    outputs:
+      - type: table
+        name: rrole_dist
+        suffix: tex
+      - type: table
+        name: grammrole_summary
+        suffix: tex
+      - type: table
+        name: rform_arole
+        suffix: tex
+      - type: table
+        name: rform_rrole
+        suffix: tex
+      - type: table
+        name: rform_aform
+        suffix: tex
+      - type: figure
+        name: grammrole_fig
+        suffix: pdf
+      - type: tex
+        name: grammrole_par
+        suffix: tex
+    vars:
+      - arole_cramers_v
+      - rrole_cramers_v
+      - aform_cramers_v
+
+  competition:
+    enabled: true
+    outputs:
+      - type: table
+        name: competition_kw
+        suffix: tex
+      - type: table
+        name: competition_desc0
+        suffix: tex
+      - type: table
+        name: competition_desc1
+        suffix: tex
+      - type: table
+        name: competition_desc2
+        suffix: tex
+      - type: table
+        name: competition_desc3
+        suffix: tex
+      - type: table
+        name: competition_corr
+        suffix: tex
+      - type: figure
+        name: competition_dist_fig
+        suffix: pdf
+      - type: tex
+        name: competition_par
+        suffix: tex
+    vars:
+      - mcomp0_eps2
+      - mcomp1_eps2
+      - mcomp2_eps2
+      - mcomp3_eps2
+
+  distance:
+    enabled: true
+    outputs:
+      - type: table
+        name: distance_kw
+        suffix: tex
+      - type: table
+        name: distance_desc_sdist
+        suffix: tex
+      - type: table
+        name: distance_desc_wdist
+        suffix: tex
+      - type: figure
+        name: distance_dist_fig
+        suffix: pdf
+      - type: tex
+        name: distance_par
+        suffix: tex
+    vars:
+      - sdist_eps2
+      - wdist_eps2
+
+  density:
+    enabled: true
+    outputs:
+      - type: table
+        name: density_kw
+        suffix: tex
+      - type: table
+        name: density_desc_a
+        suffix: tex
+      - type: table
+        name: density_desc_as
+        suffix: tex
+      - type: table
+        name: density_desc_m
+        suffix: tex
+      - type: table
+        name: density_desc_s
+        suffix: tex
+      - type: figure
+        name: density_dist_fig
+        suffix: pdf
+      - type: tex
+        name: density_par
+        suffix: tex
+    vars:
+      - mdensity_a_eps2
+      - mdensity_as_eps2
+      - mdensity_m_eps2
+      - mdensity_s_eps2
+      - density_local_eps2
+      - density_global_eps2
+
+  wordorder:
+    enabled: true
+    outputs:
+      - type: table
+        name: wordorder_kw
+        suffix: tex
+      - type: table
+        name: wordorder_desc_awo
+        suffix: tex
+      - type: table
+        name: wordorder_desc_rwo
+        suffix: tex
+      - type: figure
+        name: wordorder_dist_fig
+        suffix: pdf
+      - type: tex
+        name: wordorder_par
+        suffix: tex
+    vars:
+      - awo_eps2
+      - rwo_eps2
+
+  distribution:
+    enabled: false
+    outputs:
+      - type: table
+        name: distribution
+        suffix: tex
+      - type: figure
+        name: distribution_fig
+        suffix: pdf
+      - type: tex
+        name: distribution_par
+        suffix: tex
+    vars:
+      - dist_fullnp_pct
+      - dist_zero_pct
+      - dist_overt_pct
+
+  chisquare:
+    enabled: false
+    outputs:
+      - type: table
+        name: chisquare
+        suffix: tex
+      - type: figure
+        name: chisquare_resid_fig
+        suffix: pdf
+      - type: tex
+        name: chisquare_par
+        suffix: tex
+    vars:
+      - aform_cramers_v
+      - tt_mention_cramers_v
+      - n_obs
+
+  correlations:
+    enabled: false
+    outputs:
+      - type: table
+        name: correlations
+        suffix: tex
+      - type: figure
+        name: correlations_fig
+        suffix: pdf
+      - type: tex
+        name: correlations_par
+        suffix: tex
+    vars:
+      - wdist_sdist_rho
+      - wdist_mcomp3_rho
+
+  kruskalwallis:
+    enabled: false
+    outputs:
+      - type: table
+        name: kruskalwallis
+        suffix: tex
+      - type: figure
+        name: kruskalwallis_fig
+        suffix: pdf
+      - type: tex
+        name: kruskalwallis_par
+        suffix: tex
+    vars:
+      - mcomp3_eps2
+      - mdensity_m_eps2
+      - wdist_eps2
+
+  xgboost:
+    enabled: false
+    outputs:
+      - type: table
+        name: xgboost
+        suffix: tex
+      - type: figure
+        name: xgboost_importance_fig
+        suffix: pdf
+      - type: tex
+        name: xgboost_par
+        suffix: tex
+    vars:
+      - xgb_accuracy
+      - xgb_kappa
+
 preprocess:
   allow_sentence_mates: true
   include_participants: false
