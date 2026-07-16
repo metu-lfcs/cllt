@@ -10,7 +10,7 @@ run_latexmk () {
   ( cd "$LATEX_DIR" &&
     mkdir -p "$OUTDIR" &&
     latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$OUTDIR" "$MAIN_TEX"
-  )# >"$LOG" 2>&1
+  ) >"$LOG" 2>&1
 }
 
 if run_latexmk; then
