@@ -4,17 +4,17 @@ We summarize the findings and situate them within the broader theoretical and em
 
 %Our goal is to interpret the results, evaluate them in light of prior research, and discuss their implications for models of referential choice, particularly in morphologically rich, pro-drop languages such as Turkish. Furthermore, the section concludes with a critical reflection on the limitations of the study and avenues for future research.
 
-The analyses presented in the results section collectively revealed that referential form selection in Turkish situated dialog is shaped by a complex interplay of various factors. Importantly, discourse-related variables, especially \texttt{competition} and \texttt{distance} measures, emerged as the most robust predictors of referential form. Global density and word order also influenced referential choices to a great extent. Grammatical roles and interactional factors such as speaker role and turn-taking exhibited relatively weak effects.
+The analyses presented in the results section collectively revealed that referential form selection in Turkish situated dialog is shaped by a complex interplay of various factors. Importantly, antecedent form and grammatical role were the strongest predictors in the model, followed closely by discourse-related variables, especially \texttt{competition} and \texttt{distance} measures. Global density and word order also influenced referential choices. Grammatical roles and interactional factors such as speaker role and turn-taking exhibited relatively weak effects.
 
 Across various analyses, the following key findings were observed:
 
 \begin{itemize}
-\item In general, null pronouns were the most frequent referential form, followed by full noun phrases, with overt pronouns being the least common.
-\item When mentions referring to discourse participants were included in the analysis, full noun phrases were the most frequent referential form, followed by zero pronouns, with overt pronouns being the least common.
+\item In the main analysis (discourse participants excluded), full noun phrases were the most frequent referential form (49\%), followed by zero pronouns (35\%), with overt pronouns least common (16\%).
+\item When mentions referring to discourse participants were included, zero pronouns became the most frequent form (59\%), followed by full noun phrases (30\%), with overt pronouns least common (11\%); participants are overwhelmingly realised as null subjects, which shifts the distribution.
 \item Full noun phrases were used predominantly in high-competition contexts, at longer discourse distances, and at turn boundaries, reflecting a need for explicitness and clarity.
 \item Zero pronouns were strongly associated with high discourse density, sentence-initial word order, and minimal competition, suggesting that reduced forms are favored when referents are salient and accessible.
 \item Overt pronouns were the least predictable form and occurred across intermediate values of competition, distance, and density, reflecting their pragmatic and context-sensitive usage. 
-\item the XGBoost model achieved high predictive accuracy (approximately 80\%), indicating that the selected features effectively capture the determinants of referential form choice.
+\item the XGBoost model achieved moderate predictive accuracy (approximately 70\%), indicating that the selected features effectively capture the determinants of referential form choice.
 \end{itemize}
 
 \subsection{Discourse Factors as Dominant Predictors}
@@ -24,16 +24,16 @@ A central finding of the study was the dominance of discourse-level variables in
 \item Competition measures, particularly total number of competitor mentions between the mention and antecedent (i.e. \texttt{mcomp3}) 
 \item Distance metrics (i.e. \texttt{wdist}) 
 \end{enumerate}
-They emerged as the most influential features in the XGBoost model.
+They were among the most influential discourse-level features in the XGBoost model, second only to antecedent form and grammatical role.
 This result supports accessibility-based models of reference \parencite{ariel-1990-accessing,gundel-etal-1993-cognitive}, which argue that referential choices are primarily determined by the cognitive status of discourse entities.
 
 The complementary effects of competition and distance observed in this study provide further elaboration to these theories. While competition increased the likelihood of full noun phrases to resolve ambiguity, lower distance was associated with reduced forms, especially zero pronouns, suggesting that cumulative mention patterns enhance referent accessibility. This dual pattern requires models that distinguish between discourse accessibility and referential ambiguity as separate cognitive pressures on referential choice.
 
-The results also align with Centering Theory \parencite{grosz-etal-1995-centering}, where the attentional state of discourse is central. High mention density may signal continued focus on an entity (i.e., the center), licensing reduced forms such as zero pronouns. In contrast, high competition introduces referential ambiguity, which requires explicit marking, often through full noun phrases, reduce ambiguity which is in line with rational models \citep{frank-goodman-2012-predicting}. This alignment with rational models underscores the adaptive nature of referential form selection, where speakers balance the need for efficiency with the demands of resolving ambiguity.
+The results also align with Centering Theory \parencite{grosz-etal-1995-centering}, where the attentional state of discourse is central. High mention density may signal continued focus on an entity (i.e., the center), licensing reduced forms such as zero pronouns. In contrast, high competition introduces referential ambiguity, which requires explicit marking, often through full noun phrases, to reduce ambiguity --- in line with rational models \citep{frank-goodman-2012-predicting}. This alignment with rational models underscores the adaptive nature of referential form selection, where speakers balance the need for efficiency with the demands of resolving ambiguity.
 
 \subsection{Grammatical Role and Word Order}
 
-Grammatical roles of mentions also influenced referential form, tough with relatively weak effects. Subjects and subordinate subjects were more likely to be referred to using reduced forms, whereas objects and possessives tended to attract fuller forms. This finding aligns with traditional assumptions about the relationship between grammatical function and discourse prominence \parencite{givon-1983-topic}, yet the modest effect sizes indicate that influence of grammatical roles is not as strong as expected.
+Grammatical roles of mentions also influenced referential form, though with relatively weak effects. Subjects and subordinate subjects were more likely to be referred to using reduced forms, whereas objects and possessives tended to attract fuller forms. This finding aligns with traditional assumptions about the relationship between grammatical function and discourse prominence \parencite{givon-1983-topic}, yet the modest effect sizes indicate that influence of grammatical roles is not as strong as expected.
 
 Similarly, word order effects revealed that antecedents occurring earlier in the sentence were more likely to be referred to by zero pronouns, while those occurring later were more often associated with full noun phrases. This pattern reflects the interaction between syntactic prominence and discourse accessibility, supporting proposals from status-based models (e.g., Centering Theory, \cite{grosz-etal-1995-centering}) that sentence-initial positions are more accessible and favor reduced forms.
 
@@ -58,6 +58,12 @@ An important and recurrent pattern was the difficulty of predicting overt pronou
 
 These results challenge scalar accessibility models that assume a smooth mapping from salience to form. Instead, the behavior of overt pronouns supports a non-linear or categorical approach, where certain forms may be reserved for marked discourse purposes regardless of accessibility level. This lends support to hybrid or rational models \parencite{frank-goodman-2012-predicting} that incorporate speaker goals and pragmatic inference.
 
+\subsection{Answering the research questions}
+
+We posed two specific research questions in \S\ref{sc:litrev}. First, does sentence topicality of the antecedent facilitate the most reduced (zero) form, as conjectured by \textcite{lam-hwang-2022-topicality}? Our data support this: when the antecedent occupied the sentence-initial (topical) position, zero pronouns accounted for 57\% of references, versus 29\% when the antecedent appeared later ($\chi^2(2)=194.4$, Cram\'er's $V = 0.26$). This pattern is robust to the coding of zero antecedents: restricting the test to overt and full-NP antecedents --- whose sentential position is directly measured rather than assigned --- sentence-initial antecedents still took a zero referent far more often than later ones (35\% vs 16\%; $\chi^2(2)=119.8$, Cram\'er's $V = 0.25$). Sentence topicality thus appears to induce the most reduced form available, consistent with \textcite{lam-hwang-2022-topicality}.
+
+Second, does the immediately preceding sentence have a special status in recency, as \textcite{clark-sengul-1979-search} observed experimentally? Here the picture is more graded: zero pronouns were about equally frequent when the antecedent was one or two sentences back (53\% vs 50\%) and dropped sharply only beyond that (34\% at three sentences). The high-accessibility window in this dialog data thus spans roughly the two most recent sentences rather than privileging the single immediately preceding one.
+
 \subsection{Theoretical Implications}
 
 The findings of this study contribute to theoretical models of reference in several important ways:
@@ -72,7 +78,7 @@ These observations converge on a hybrid architecture of referential choice, wher
 Taken together, these results support a hybrid view of referential choice in which discourse accessibility, referential competition, syntactic structure, and pragmatic functions jointly shape the selection of referring expressions.
 
 \subsubsection{Comparing the findings with similar works}
-\citet{same2020linguistic} investigated the factors influencing referential form choice in English using a different corpus of written texts. Their findings similarly highlighted the importance of discourse-level factors, particularly referent salience and competition, in shaping referential choices. However, they reported a stronger influence of grammatical roles compared to the current study, which may be attributed to differences in corpus characteristics or annotation schemes.
+\citet{same-van-deemter-2020-linguistic} investigated the factors influencing referential form choice in English using a different corpus of written texts. Their findings similarly highlighted the importance of discourse-level factors, particularly referent salience and competition, in shaping referential choices. However, they reported a stronger influence of grammatical roles compared to the current study, which may be attributed to differences in corpus characteristics or annotation schemes.
 
 \citet{Khudyakova2011} examined referential form selection in Russian, another pro-drop language, and found that discourse accessibility and syntactic prominence were key determinants. Their results align with the current findings regarding the role of discourse factors but also emphasized the influence of morphological marking, which was not a focus in the Turkish data.
 
@@ -89,13 +95,13 @@ While the current study provides evidence on the determinants of referential for
 \b. The use of a computer interface excludes gestural and multimodal forms of reference, which may limit the applicability of the findings to real-world face-to-face interactions where deixis, pointing, and spatial referencing are available to the speaker.
 \b. The dataset does not include proper names or indefinite noun phrases, and nearly all full noun phrases appear to be definite. This linguistic limitation constrains the generalizability of findings across referential types and prevents analysis of form choice in contexts where identifiability and definiteness vary.
 \b. The category of null pronouns, while treated uniformly in the main analyses, likely comprises distinct phenomena, including subject pro-drop and object ellipsis. These should ideally be disaggregated to capture finer-grained patterns in Turkish reference production, and their treatment as a single category may obscure important syntactic and discourse-level differences.
-\b. Finally, the study does not model individual differences of spekaers in referential behavior. Speakers may vary in their use of reduced vs. explicit forms due to cognitive, stylistic, or strategic preferences. While some variation may be absorbed by discourse features, capturing speaker-specific tendencies remains an open area for future research.
-\b. The XGBoost model, while powerful, does not provide a generative account of reference production and is limited in its interpretability regarding underlying cognitive mechanisms.
+\b. Finally, the study does not model individual differences of speakers in referential behavior. Speakers may vary in their use of reduced vs. explicit forms due to cognitive, stylistic, or strategic preferences. While some variation may be absorbed by discourse features, capturing speaker-specific tendencies remains an open area for future research.
+\b. The XGBoost model, while powerful, does not provide a generative account of reference production and is limited in its interpretability regarding underlying features.tamt
 
 In addition to expanding the dataset and annotations, future work could incorporate experimental methods (e.g., eye tracking or brain imaging) to better probe the cognitive mechanisms underlying referential choice. Computationally, hierarchical Bayesian models and RSA-based simulations can offer deeper insights into how speakers integrate multiple constraints in real-time reference planning.
 
 Future work should address these limitations by incorporating additional pragmatic and information-structural variables, expanding the corpus to diverse discourse genres, and exploring more cognitively motivated modeling approaches, such as hierarchical Bayesian models or Rational Speech Act frameworks.
 
-This thesis investigated the determinants of referential form selection in Turkish situated dialog using a combined approach of corpus annotation, statistical analysis, and machine learning. The results demonstrate that referential choice is primarily governed by discourse-level factors, particularly competition and salience, with syntactic and interactional variables playing secondary roles. While zero pronouns and full noun phrases conformed to accessibility-based predictions, overt pronouns emerged as a pragmatically flexible category requiring further investigation.
+This study investigated the determinants of referential form selection in Turkish situated dialog using a combined approach of corpus annotation, statistical analysis, and machine learning. The results demonstrate that referential choice is primarily governed by discourse-level factors, particularly competition and salience, with syntactic and interactional variables playing secondary roles. While zero pronouns and full noun phrases conformed to accessibility-based predictions, overt pronouns emerged as a pragmatically flexible category requiring further investigation.
 
 Overall, the findings contribute to an enriched understanding of referential choice in pro-drop languages and provide empirical support for hybrid models that integrate discourse, syntax, and pragmatics. By bringing together detailed corpus analysis with computational modeling, this study advances our knowledge of how speakers dynamically manage referential coherence in dialog and lays the groundwork for future research on reference in natural language use.

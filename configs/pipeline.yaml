@@ -29,6 +29,58 @@ analyses:
       - entities_avg
       - tokens_avg
       - mention_per_entity
+      - n_mentions_total
+      - n_participant_refs
+      - n_after_participants
+      - n_sentmate_refs
+      - n_fullnp
+      - n_overt
+      - n_zero
+      - pct_fullnp
+      - pct_overt
+      - pct_zero
+
+  refselect:            # hierarchical multinomial (keep disabled)
+    enabled: false
+    outputs:
+      - type: table
+        name: refselect_or
+        suffix: tex
+      - type: table
+        name: refselect_vc
+        suffix: tex
+      - type: table
+        name: refselect_loo
+        suffix: tex
+      - type: figure
+        name: refselect_pp_fig
+        suffix: pdf
+      - type: tex
+        name: refselect_par
+        suffix: tex
+      - type: table          # two-stage decision models
+        name: refselect_s1_or
+        suffix: tex
+      - type: table
+        name: refselect_s2_or
+        suffix: tex
+      - type: tex
+        name: refselect_stages_par
+        suffix: tex
+      - type: table          # theory-driven interactions
+        name: refselect_inter_or
+        suffix: tex
+      - type: table
+        name: refselect_inter_loo
+        suffix: tex
+      - type: tex
+        name: refselect_inter_par
+        suffix: tex
+    vars:
+      - refsel_loo_diff
+      - refsel_loo_dse
+      - refsel_prod_maxrhat
+      - refsel_entity_zero_sigma
 
   speaker:
     enabled: true
@@ -276,10 +328,13 @@ analyses:
       - wdist_eps2
 
   xgboost:
-    enabled: false
+    enabled: true
     outputs:
       - type: table
         name: xgboost
+        suffix: tex
+      - type: table          #  model-comparison metrics + baselines
+        name: xgboost_metrics
         suffix: tex
       - type: figure
         name: xgboost_importance_fig
@@ -290,9 +345,10 @@ analyses:
     vars:
       - xgb_accuracy
       - xgb_kappa
+      - xgb_macro_f1
 
 preprocess:
-  allow_sentence_mates: true
+  include_sent_mates: false  # same-sentence antecedents excluded (discourse-level sample, N=2796); set true to include (N=3229)
   include_participants: false
   refs_cols:
     - aid
@@ -330,6 +386,7 @@ preprocess:
     - tt_sentence
     - tt_mention
     - speaker
+    - dialog
 
 type_schema:
   pandas:

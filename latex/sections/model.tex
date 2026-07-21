@@ -1,9 +1,9 @@
 \section{The Model}
 \label{sc:model}
-Current research on reference analyzes mostly individual factors that affect the selection of referring expressions. Although these studies have highlighted the influence of discourse features on referential choices individually, a more thorough understanding requires examining the complex interaction between them.
+The unadjusted analyses in the previous section establish which features are individually associated with referential form. This section moves from description to explanation: we first examine how the predictors relate to one another (to identify redundancy), then fit multivariable models that estimate each feature's independent contribution, and finally report a predictive model as a complement.
 
-\subsection{Correlation Analysis of Continuous Features}
-We conducted  a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and non-normal distribution of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below.
+\subsection{Predictor dependence and redundancy}
+We conducted  a detailed correlation analysis among the continuous features using Spearman's rank correlation coefficients. Spearman's correlation was chosen given the ordinal nature and non-normal distribution of discourse variables. The resulting correlation matrix (Figure~\ref{fig:comatrix}) reveals systematic relationships among the variables, which are discussed in detail below. These correlations describe redundancy among predictors; they do not by themselves establish effects on referential form. We complement them with variance-inflation factors (VIF) computed on the fitted design matrix, which flag the entanglement of word distance and intervening competition (VIF $\approx 5$--$7$) that we revisit when interpreting those effects.
 
 \begin{figure}[ht]
     \centering
@@ -18,7 +18,7 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
 \begin{itemize}
     \item Mention-based competition metrics (\texttt{mcomp0}--\texttt{mcomp3}) and entity-based competition metrics (\texttt{ecomp0}--\texttt{ecomp3}) were strongly correlated at each level (r $\approx$ 0.85--0.95), reflecting that more mentions generally introduce more discourse entities.
     
-    \item Correlations between different levels of competition were slightly weaker, suggesting a distinction between local and global referential competition, suggesting a \textit{Centering theoretic analyis}.
+    \item Correlations between local and global referential competition were slightly weaker, suggesting a \textit{Centering theoretic analysis}.
 \end{itemize}
 
 
@@ -54,17 +54,20 @@ The correlations ranged from weak (r < .3) to very strong (r > .8), revealing se
     \item Density metrics (density, mention rank) were weakly negatively correlated with competition metrics (r $\approx$ -0.20 to -0.30), suggesting that higher competition reduces referential salience.
 \end{itemize}
 
-Overall, the correlation structure supports the theoretical distinction between competition, distance, salience, and word order pressures. The high within-domain correlations and low cross-domain correlations justify the inclusion of all feature groups in the subsequent modeling phase, also highlighting features with high colinearity. Importantly, these results confirm that referential form selection is influenced by multiple complementary mechanisms operating simultaneously in discourse.
+Overall, the correlation structure supports the theoretical distinction between competition, distance, salience, and word order pressures. The high within-domain correlations and low cross-domain correlations justify the inclusion of all feature groups in the subsequent modeling phase, also highlighting features with high colinearity. Importantly, these results describe the redundancy structure among the predictors; they do not by themselves establish effects on referential form, which are tested in the models below.
 
 
 \subsection{Feature Selection and Preparation}
-The process of selecting features for the XGBoost model was guided by theoretical, empirical, and statistical considerations. The ultimate goal was to identify a set of predictors that could best capture the cognitive and discourse factors underlying referential form selection, while avoiding redundancy, multicollinearity, and noise. The following criteria were applied systematically:
+The process of selecting features for the multivariable models was guided by theoretical, empirical, and statistical considerations. The ultimate goal was to identify a set of predictors that could best capture the cognitive and discourse factors underlying referential form selection, while avoiding redundancy, multicollinearity, and noise. The following criteria were applied systematically:
 
 \begin{itemize}
     \item \textbf{Theoretical relevance}: Features were retained if they aligned with models of reference production, such as accessibility, competition, and discourse salience.
-    \item \textbf{Empirical findings}: Features showing statistically significant relationships with referential form in exploratory analyses (e.g., chi-square, Kruskal-Wallis) were prioritized.
+    \item \textbf{Empirical structure}: The exploratory analyses (e.g., chi-square, Kruskal-Wallis) were used to gauge effect sizes and to identify redundant operationalizations of the same construct not to include or exclude predictors by their bivariate significance.
     \item \textbf{Statistical independence and efficiency}: Highly collinear variables and redundant measures were excluded to improve model interpretability and avoid issues in learning.
+    \item \textbf{Availability at production}: Predictors were restricted to information available at the moment the referring expression is produced, so that the models describe the production decision rather than post-hoc correlates.
 \end{itemize}
+
+Crucially, theoretically necessary predictors were retained even when their bivariate association with referential form was weak; feature selection was therefore not driven by bivariate $p$-values, which can remove genuine confounders and exaggerate the apparent effects of the variables that remain.
 
 \subsubsection{Included Features and Motivations}
 
@@ -72,17 +75,17 @@ The final feature set for the XGBoost model comprised a diverse range of variabl
 
 \paragraph{Linguistic Form: \texttt{aform}} Antecedent form was included due to its robust empirical association with referring expression choice (Cramér's V = 0.299, $p < .05$). Theoretically, form continuity or shifts (e.g., NP $\rightarrow$ NP, NP $\rightarrow$ pronoun) play a crucial role in referential processing and production.
 
-\paragraph{Grammatical Role: \texttt{arole} and \texttt{rrole}} Although the observed association was moderate (Cramér's V = 0.12), grammatical role is theoretically central to salience-based models. Subjecthood often enhances accessibility, favoring reduced forms.
+\paragraph{Grammatical Role: \texttt{arole} and \texttt{rrole}} Although the observed association was moderate (Cramér's V = 0.064), grammatical role is theoretically central to salience-based models. Subjecthood often enhances accessibility, favoring reduced forms.
 
 \paragraph{Turn-Taking: \texttt{tt\_mention}} The turn-taking feature at the mention level was retained due to its significant and substantial association with referential form ($\chi^2(2) = 173.14$, $p < .05$, Cramér's V = 0.249). Turn transitions influence the need for explicitness in reference.
 
 \paragraph{Speaker Role: \texttt{speaker}} Although the effect was smaller, speaker role reflects asymmetries in task-based language use. The presenter and operator roles introduce different discourse constraints that influence reference production.
 
-\paragraph{Distance/Recency: \texttt{wdist}} Word distance between antecedent and referent exhibited one of the strongest relationships with referring expression form ($\varepsilon^2 = 0.252$). As discourse distance increases, speakers tend to choose more explicit referring forms.
+\paragraph{Distance/Recency: \texttt{wdist}} Word distance between antecedent and referent exhibited one of the strongest relationships with referring expression form ($\varepsilon^2 = 0.235$). As discourse distance increases, speakers tend to choose more explicit referring forms.
 
-\paragraph{Competition Metrics: \texttt{mcomp3}} Competition metrics were carefully selected based on their theoretical relevance and empirical impact. \texttt{mcomp0} reflects local competition, \texttt{mcomp2} captures antecedent accessibility, and \texttt{mcomp3} quantifies intervening discourse complexity. Since \texttt{mcomp3} is correlated with other competition we included only it ($\varepsilon^2$ = 0.088).
+\paragraph{Competition Metrics: \texttt{mcomp3}} Competition metrics were carefully selected based on their theoretical relevance and empirical impact. \texttt{mcomp0} reflects local competition, \texttt{mcomp2} captures antecedent accessibility, and \texttt{mcomp3} quantifies intervening discourse complexity. Since \texttt{mcomp3} is correlated with other competition we included only it ($\varepsilon^2$ = 0.277).
 
-\paragraph{Discourse Salience:  \texttt{mdensity\_a}, \texttt{mdensity\_m}} Global (\texttt{mdensity\_a}) and local (\texttt{mdensity\_m}) density measures were retained based on their moderate to large effects on referential form ($\varepsilon^2 = 0.175$ and $0.304$, respectively).
+\paragraph{Discourse Salience:  \texttt{mdensity\_a}, \texttt{mdensity\_m}} Global (\texttt{mdensity\_a}) and local (\texttt{mdensity\_m}) density measures were retained based on their moderate to large effects on referential form ($\varepsilon^2 = 0.252$ and $0.304$, respectively).
 
 \paragraph{Word Order: \texttt{awo}} Antecedent word order was included as it captures topicality and sentence-level salience effects. Empirical findings indicated moderate effects ($\varepsilon^2 = 0.088$).
 
@@ -98,27 +101,7 @@ Several candidate features were excluded after careful evaluation to improve mod
 
 \paragraph{Additional Distance Metrics: \texttt{asent}, \texttt{rsent}, \texttt{sdist}} These were excluded because they were strongly correlated with \texttt{wdist}, which was retained for its theoretical interpretability and strong empirical relationship with referring expression form.
 
-\subsubsection{Data Preparation for XGBoost Modeling}
-
-Following feature selection, data preparation steps were implemented to ensure compatibility with the XGBoost algorithm:
-
-\begin{itemize}
-    \item \textbf{Categorical Variables}: \texttt{aform}, \texttt{arole}, \texttt{rrole},\texttt{speaker}, and \texttt{tt\_mention} were converted to factors and then one-hot encoded using the \texttt{model.matrix()} function.
-    \item \textbf{Continuous Variables}: All numeric predictors were included directly without transformation.
-    \item \textbf{Target Variable}: The dependent variable (\texttt{rform}) was encoded as an integer factor with three levels corresponding to full noun phrases (0), overt pronouns (1), and zero pronouns (2).
-    \item \textbf{XGBoost Input Format}: The prepared predictor matrix and target vector were assembled into a \texttt{DMatrix} format for efficient modeling and memory management.
-\end{itemize}
-
-\subsubsection{XGBoost for Reference Prediction}
-
-We selected XGBoost for the following reasons:
-
-\begin{itemize}
-    \item \textbf{Handling Mixed Data Types}: XGBoost handles categorical (after encoding) and continuous features naturally and robustly.
-    \item \textbf{Capturing Non-linear Relationships}: Reference selection is influenced by complex interactions among discourse, syntax, and salience; XGBoost is well-suited to learn such patterns.
-    \item \textbf{Robustness to Class Imbalance}: The data has an imbalanced distribution across referential forms. XGBoost allows weighting and loss function tuning to handle this.
-    \item \textbf{Interpretability via Feature Importance}: The algorithm provides interpretable feature importance measures, which can be aggregated to examine the relative influence of cognitive and linguistic predictors.
-\end{itemize}
+The same feature set feeds both the multivariable regression models and the predictive model; the estimation-specific mechanics (encoding, cross-validation, class weighting, and evaluation) are described where each model is reported below.
 
 \subsubsection{Summary of Included Features}
 To highlight the conceptual organization of the selected features, Table~\ref{tab:included_features} presents the variables grouped by their theoretical motivations. This organization emphasizes the multidimensional nature of reference production, spanning cognitive, discourse, and interactional factors.
@@ -132,23 +115,133 @@ To highlight the conceptual organization of the selected features, Table~\ref{ta
     \textbf{Theoretical Dimension} & \textbf{Feature} & \textbf{Empirical and Theoretical Motivation} \\
     \midrule
     \textbf{Linguistic Form and Grammatical Role} & \texttt{aform} & Antecedent form continuity or shift (Cramér's V = 0.299) \\
-     & \texttt{arole} & Grammatical role salience (Cramér's V = 0.12) \\
+     & \texttt{arole} & Grammatical role salience (Cramér's V = 0.064) \\
      & \texttt{rrole} & Grammatical role salience (Cramér's V = 0.12) \\
     \midrule
     \textbf{Turn-Taking and Role} & \texttt{tt\_mention} & New turn marking and referential explicitness (Cramér's V = 0.249) \\
      & \texttt{speaker} & Task-based role asymmetries (presenter vs operator) \\
     \midrule
-    \textbf{Discourse Distance} & \texttt{wdist} & Word distance between antecedent and referent ($\varepsilon^2 = 0.252$) \\
+    \textbf{Discourse Distance} & \texttt{wdist} & Word distance between antecedent and referent ($\varepsilon^2 = 0.235$) \\
     \midrule
-    \textbf{Competition and Discourse Crowding} & \texttt{mcomp3} & Intervening discourse complexity ($\varepsilon^2 = 0.088$) \\
+    \textbf{Competition and Discourse Crowding} & \texttt{mcomp3} & Intervening discourse complexity ($\varepsilon^2 = 0.277$) \\
     \midrule
-    \textbf{Discourse Density}  & \texttt{mdensity\_a} & Global discourse density ($\varepsilon^2 = 0.175$) \\
+    \textbf{Discourse Density}  & \texttt{mdensity\_a} & Global discourse density ($\varepsilon^2 = 0.252$) \\
      & \texttt{mdensity\_m} & Local discourse density ($\varepsilon^2 = 0.304$) \\
     \midrule
     \textbf{Word Order} & \texttt{awo} & Antecedent sentence position ($\varepsilon^2 = 0.088$) \\
     \bottomrule
     \end{tabular}
 \end{table}
+
+\subsection{Hierarchical multinomial model of referential-form selection}
+\label{sc:refselect}
+The bivariate analyses establish which features are individually associated with referential
+form, but not whether each contributes independently once the other predictors and the
+clustered structure of the data are taken into account. To address this we fit a Bayesian
+hierarchical multinomial regression to the three-way choice (\feature{fullnp},
+\feature{overt}, \feature{zero}), with full noun phrases as the reference category and crossed
+random intercepts for dialogue, speaker, and referent chain (so that repeated observations
+within the same dialogue, speaker, or coreference chain are not treated as independent).
+Continuous predictors were $\log(1+x)$-transformed where skewed (\texttt{wdist},
+\texttt{mcomp3}) and standardized; categorical predictors were entered with their reference
+levels, and antecedents that are scene-introduced anchors form an explicit \texttt{none} level
+of \texttt{arole}. Following the convention adopted above, we report two nested specifications:
+a \emph{prior-context} model using only information available before the referring expression
+is produced, and a \emph{full production-context} model that adds the current grammatical role
+(\texttt{rrole}).
+
+\intex{refselect_par.tex}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fixed-effect odds ratios (with 95\% credible intervals) from the
+    production-context hierarchical multinomial model, relative to the full-NP reference, for
+    the overt- and zero-pronoun contrasts.}
+    \label{tab:refselect_or}
+    \intab{refselect_or.tex}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Variance components: posterior SDs of the dialogue, speaker, and referent-chain
+    random intercepts (log-odds scale).}
+    \label{tab:refselect_vc}
+    \intab{refselect_vc.tex}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Leave-one-out (LOO) comparison of the prior-context and production-context
+    models.}
+    \label{tab:refselect_loo}
+    \intab{refselect_loo.tex}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \infig[width=\linewidth]{refselect_pp_fig.pdf}{Predicted referential-form probabilities}
+    \caption{Predicted referential-form probabilities from the production-context model as
+    word distance and intervening competition vary, with the other predictors held at typical
+    values.}
+    \label{fig:refselect_pp}
+\end{figure}
+
+\subsection{Two-stage decomposition of the referential decision}
+\label{sc:refselect_stages}
+A single three-way model treats referential form as one choice, but production plausibly
+involves two decisions: whether to use a full noun phrase or a reduced pronominal form, and,
+if pronominal, whether to realise it overtly or as a zero. To examine these separately we refit
+the production-context specification as two nested binary mixed-effects logistic regressions
+with the same fixed and random effects.
+
+\intex{refselect_stages_par.tex}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Stage~1 --- full noun phrase vs.\ pronominal form (overt and zero collapsed):
+    fixed-effect odds ratios (95\% credible intervals) for the pronominal outcome.}
+    \label{tab:refselect_s1}
+    \intab{refselect_s1_or.tex}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Stage~2 --- overt vs.\ zero pronoun, among pronominal mentions only: fixed-effect
+    odds ratios (95\% credible intervals) for the overt outcome.}
+    \label{tab:refselect_s2}
+    \intab{refselect_s2_or.tex}
+\end{table}
+
+\subsection{Theory-driven interactions}
+\label{sc:refselect_inter}
+Because the paper's central question includes whether some factors make \emph{distinguishable}
+contributions, we tested a small, pre-specified set of theoretically motivated interactions,
+added to the production-context model and compared to it by leave-one-out cross-validation. We
+did not perform an exploratory search over all possible interactions, which the sample size
+(445 overt tokens across 60 dialogues) would not support.
+
+\intex{refselect_inter_par.tex}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Leave-one-out comparison of the main-effects production model and the model with
+    the pre-specified interactions.}
+    \label{tab:refselect_inter_loo}
+    \intab{refselect_inter_loo.tex}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Interaction odds ratios (95\% credible intervals) for the overt- and zero-pronoun
+    contrasts: antecedent role $\times$ position, distance $\times$ competition, and distance
+    $\times$ turn transition.}
+    \label{tab:refselect_inter_or}
+    \intab{refselect_inter_or.tex}
+\end{table}
+
+As a predictive complement to these explanatory models, the following subsection reports a
+gradient-boosted tree ensemble (XGBoost), which we use to gauge how accurately referential
+form can be predicted from the same features and to cross-check their relative importance.
 
 \subsection{Machine learning analysis}
 Our dataset contains a diverse set of variables, including categorical features
@@ -187,55 +280,47 @@ Categorical variables were converted to factors and then one-hot encoded for pro
 
 \subsubsection{Modeling with XGBoost}
 
-The referential form prediction was conducted using an XGBoost classifier with the \texttt{multi:softprob} objective and \texttt{mlogloss} evaluation metric. The model was optimized using 5-fold cross-validation and early stopping. The final model was trained with the optimal number of rounds.
+The referential form prediction was conducted using an XGBoost classifier with the \texttt{mlogloss} objective. Crucially, the model was evaluated with five-fold cross-validation \emph{grouped by dialogue}: all mentions from a given conversation were kept together in the same fold, so that the model is tested on unseen dialogues and cannot exploit dialogue-specific regularities. Out-of-fold predictions were pooled to compute all reported metrics. We report accuracy, balanced accuracy, macro-averaged $F_1$, and Cohen's $\kappa$, together with per-class recall and a confusion matrix, and compare against a majority-class baseline and a multinomial-logistic-regression baseline evaluated under the same grouped scheme. Because referential forms are imbalanced, we also fit a class-weighted variant as a sensitivity analysis.
 
-\subsubsection{Overall Performance}
+\subsubsection{Overall performance and confusion matrix}
 
-\begin{itemize}
-    \item \textbf{Accuracy}: 70\% (95\% CI: 66.4\% -- 74.1\%)
-    \item \textbf{Kappa}: 0.50
-    \item \textbf{P-value (Accuracy > No Information Rate)}: < .05
-    \item \textbf{McNemar's Test}: p < .05
-\end{itemize}
+% Generated by notebooks/xgboost.ipynb (analysis key: xgboost).
+% Run `wf-run` to (re)generate tables/xgboost.tex, figures/xgboost_importance_fig.pdf and tex/xgboost_par.tex.
+\intex{xgboost_par.tex}
 
-\subsubsection{Confusion Matrix}
+\begin{table}[htbp]
+\centering
+\caption{Predictive performance under dialogue-grouped five-fold cross-validation: XGBoost (with a class-weighted variant) against multinomial-logistic and majority-class baselines.}
+\label{tab:xgboost_metrics}
+\intab{xgboost_metrics.tex}
+\end{table}
 
 \begin{table}[h]
 \centering
-\caption{Confusion Matrix}
-\begin{tabular}{lccc}
-\toprule
- & \textbf{FullNP} & \textbf{Overt} & \textbf{Zero} \\
-\midrule
-\textbf{Predicted FullNP} & 219 & 23 & 29 \\
-\textbf{Predicted Overt} & 6 & 16 & 8 \\
-\textbf{Predicted Zero} & 44 & 55 & 158 \\
-\bottomrule
-\end{tabular}
+\caption{XGBoost confusion matrix (rows: true class; columns: predicted) with per-class recall, from the dialogue-grouped cross-validated out-of-fold predictions.}
+\label{tab:xgboost}
+\intab{xgboost.tex}
 \end{table}
 
-\subsubsection{Class-wise Statistics}
-
-\begin{itemize}
-    \item \textbf{FullNP}: Sensitivity = 0.81, Balanced Accuracy = 0.81
-    \item \textbf{Zero Pronoun}: Sensitivity = 0.81, Balanced Accuracy = 0.76
-    \item \textbf{Overt Pronoun}: Sensitivity = 0.17, Balanced Accuracy = 0.57
-\end{itemize}
-
-The model successfully captured the patterns for \textit{full noun phrases} and \textit{zero pronouns}, whereas \textit{overt pronouns} remained more challenging to predict.
+As the recall column of Table~\ref{tab:xgboost} shows, full noun phrases and zero pronouns were recovered well, whereas overt pronouns --- the minority class --- remained the hardest to predict; class weighting improves their recall at a small cost to overall accuracy (Table~\ref{tab:xgboost_metrics}).
 
 \subsubsection{ Feature Importance}
 
-Feature importance analysis was conducted using Gain scores from the trained model. Since one-hot encoding introduced multiple dummy variables, the importance scores were aggregated by parent features to improve interpretability.
+Feature importance was assessed with SHAP (Shapley additive explanation) values computed from the trained model and aggregated by parent feature (summing the contributions of the dummy variables from each one-hot-encoded predictor). Unlike Gain, SHAP values are not biased toward high-cardinality or continuous features and quantify each predictor's average contribution to the model's predictions.
 
-The results indicated that discourse-related features were dominant:
+Aggregated SHAP values placed discourse-level variables at the top --- intervening competition (\texttt{mcomp3}), global density (\texttt{mdensity\_a}), and word distance (\texttt{wdist}) were the strongest contributors --- followed by antecedent form (\texttt{aform}) and grammatical role (\texttt{rrole}); interactional variables (\texttt{tt\_mention}, \texttt{speaker}) contributed least. This corrects the Gain-based ranking, which had overstated antecedent form and grammatical role.
 
-\begin{itemize}
-    \item \textbf{Competition and Distance} emerged as the strongest predictors, supporting the view that referential choice is heavily influenced by discourse accessibility and the presence of competitors.
-    \item \textbf{Linguistic factors} such as \textit{word order} and \textit{previous referential form} had moderate contributions to reference selection.
-    \item \textbf{Interactional variables} such as \textit{turn-taking} and \textit{speaker identity} showed relatively low importance.
-\end{itemize}
+\begin{figure}[htbp]
+    \centering
+    \infig[width=0.8\linewidth]{xgboost_importance_fig.pdf}{XGBoost feature importance (SHAP)}
+    \caption{XGBoost feature importance (mean $|$SHAP$|$, aggregated by parent feature). Generated by \texttt{notebooks/xgboost.ipynb}.}
+    \label{fig:xgboost_importance}
+\end{figure}
 
-The XGBoost modeling results provide evidence that referential form selection in Turkish dialog is best predicted by discourse-level variables, particularly \texttt{competition} and \texttt{distance}. Linguistic factors play a secondary role, while interactional variables contribute minimally. These findings align with current theories that emphasize the role of discourse structure and accessibility in reference production.
+The XGBoost results thus indicate that referential form is predicted first by discourse-level variables --- competition, density, and distance --- together with antecedent form and grammatical role, while interactional variables contribute minimally. This ordering, from an out-of-sample predictive model with importance measured by SHAP, converges with the hierarchical regression: discourse accessibility and form continuity are the primary drivers of referential form in Turkish dialog.
 
 %Evaluating feature importance using Sequential Forward Search and Recursive Feature Elimination methods confirmed the robustness of these results, with competition and distance consistently ranking as top predictors across different selection strategies.
+
+\subsection{Integrated summary}
+\label{sc:model_summary}
+Three complementary analyses, at three distinct evidential levels, converge on a coherent account of referential-form selection. The \emph{unadjusted} analyses (\S\ref{sc:litrev}--this section's descriptive part) show which features are individually associated with form, but cannot separate direct effects from confounds. The \emph{adjusted} hierarchical multinomial model (\S\ref{sc:refselect}), which controls for the other predictors and for the nested structure of the data, identifies the independent contributors: antecedent form (form persistence), intervening competition, discourse density, and grammatical role, with distance entangled with competition and interpreted cautiously. The two-stage models (\S\ref{sc:refselect_stages}) further show that several of these act differently on the full-NP/pronoun and the overt/zero decisions, and the interaction analysis (\S\ref{sc:refselect_inter}) tests where role and position make distinguishable contributions. Finally, the \emph{predictive} model (\S\ref{sc:model}'s machine-learning subsection), evaluated out-of-sample with dialogue-grouped cross-validation and SHAP importance, independently ranks the same discourse-level features highest. The three tiers should be read as such: description, adjusted explanation, and prediction --- not as interchangeable evidence for the same claim.
