@@ -1,235 +1,35 @@
 \section{Introduction and Motivation}
 \label{sc:intro}
 
-\todo{we need to look at the independence of the accessiblity and sentence
-  position relation from grammatical role.
-\cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
-
-Natural languages provide speakers with certain tools to refer to the objects,
-events, and states around them. Speakers use a variety of linguistic forms, such
-as definite and indefinite descriptions, demonstratives, overt or null pronouns,
-to linguistically encode these referring acts (or simply references). The
-question of how speakers select specific linguistic forms from this repertoire
-has been central to linguistic, cognitive, and computational research. While
-substantial progress has been made, the principles and mechanisms underlying
-referential choice remain an open and complex question
-\parencite{arnold-zerkle-2019-why}.
+Speakers can refer to a discourse entity using linguistic forms that differ considerably in their explicitness. An entity may be realized through a lexical noun phrase, an overt pronoun, or, in languages that permit argument omission, a null pronoun. Explaining how speakers select among these alternatives is a central problem in research on discourse, language production, and computational models of reference. Although different theoretical traditions assign different roles to accessibility, salience, expectation, and communicative inference, they generally agree that referential form choice depends on the discourse status of the intended referent and on the linguistic and interactional context in which the expression is produced \parencite{gundel-etal-1993-cognitive,ariel-1990-accessing,grosz-etal-1995-centering,kehler-rohde-2013-probabilistic, arnold-zerkle-2019-why}.
 
 The act of referring involves a speaker, an entity,\footnote{Although model
 examples of reference involves concrete objects in the utterance context, the
-notion of entity can be fairly abstract. See,
-\cite{vogels-etal-2019-accessibility}, for discussion.} (referent), and a
-referential expression (reference or mention) that is linked to the entity in
-some way. This process is widely conceived to be a complex interplay of
-linguistic, cognitive, and contextual factors. Among many interesting questions
-that arise in the study of referring, the present paper focuses on the factors
-that determine the type of the form (pronoun, full NP, etc.) and the position in
-the constituent order of the referential expression. We further restrict our
-inquiry to the cases of coreference, which is a reference made to an entity that
-has already been mentioned in the preceding context at least for once.
+notion of entity can be fairly abstract. See, \cite{vogels-etal-2019-accessibility}, for discussion.} (referent), and a referential expression (reference or mention) that is linked to the entity in some way. Referential choice is unlikely to be governed by a single measure. The grammatical prominence of an antecedent, its recency, its frequency of mention, its position in the preceding sentence, and the presence of competing entities may all affect the probability that a speaker will use a certain form. In dialogue, these factors may additionally interact with speaker roles and turn transitions. For example, a referent that has recently been mentioned by the current speaker may not have the same discourse status as one introduced by the interlocutor, even when the two mentions are equally recent. The influence of these variables may also depend on the communicative task, the speaker's goals, and the information available to the addressee.
 
-We explore the relative importance of the following major factors:
+Empirical evidence concerning these factors remains distributed across languages, experimental paradigms, and individual predictor variables. Studies based on sentence-completion or tightly controlled production tasks have provided important evidence about grammatical role, recency, and topicality, but their restricted discourse contexts make it difficult to examine longer-distance dependencies, repeated reference, evolving competition among entities, and turn-taking. Conversely, corpus studies provide extended discourse histories but do not always annotate the morphological, syntactic, and interactional information required to compare competing explanations of referential choice. A multifactorial analysis of extended dialogue is therefore needed to determine whether these sources of information make independent or interacting contributions to form selection.
 
-\begin{itemize}
-  \item Grammatical role of the antecedent;
-  \item Distance;
-  \item Topicality;
-  \item Competition;
-  \item Turn taking;
-\end{itemize}
+Situated dialogue offers a particularly informative context for such an analysis. In a collaborative task, participants repeatedly refer to entities in a shared physical or visual environment while coordinating task related goals and roles. The resulting discourse contains recurring entities, variable mention distances, changes of speaker, and fluctuations in the number and salience of potential competitors. Unlike scripted experimental items, task-oriented dialogues allow these patterns to emerge in unplanned production, while the controlled task environment makes the relevant entities and participant roles comparatively well defined. The data examined here consist of Turkish dialogues elicited while pairs of participants collaboratively solved tangram puzzles in presenter and operator roles.
 
-This study delves into the phenomenon of reference selection in natural
-language, with the overarching goal of identifying the mechanisms that determine
-the form, grammatical role, and syntactic positioning of referents. By
-integrating explicit linguistic and cognitive theories with computational,
-data-driven methodologies, this work seeks to offer a deeper and more detailed
-understanding of the principles governing referential choice. Turkish serves as
-the subject language of this study, not only for its linguistic richness but
-also for its typological distinctiveness. Unlike well-studied languages such as
-English, Turkish features extensive use of null elements (pro-drop) and a
-flexible word order, both of which has the potential to contribute to
-understanding of referential behavior.
+Altough languages share similar inventories for th form of referring expressions, Turkish provides an informative linguistic setting for this research. It permits frequent omission of recoverable arguments, particularly subjectsand ojects, and uses verbal and possessive morphology to encode information associated with unexpressed arguments. Referential mentions can therefore be realized as full noun phrases, overt pronouns, or null pronouns. In addition, Turkish has relatively flexible constituent order, allowing grammatical role to be distinguished more readily from linear sentence position than in languages in which subjects strongly coincide with sentence-initial position. These properties make it possible to examine not only the general contrast between explicit and reduced expressions, but also the distinction between overt and zero pronominal realization and the potentially independent contributions of antecedent grammatical role and antecedent position.
 
-We use dialogic data characterized by natural and spontaneous speech, grounded
-in real-world interactions. To analyze this data, we introduce a novel
-annotation scheme specifically designed to capture the complexities of
-coreference in Turkish. This scheme enables the creation of a coreference
-dataset that is both linguistically rigorous and computationally useful. By
-focusing on situated dialogues, the study captures the dynamic interplay between
-linguistic forms and discourse contexts, setting it apart from previous research
-that often relies on contrived or artificially structured data.
+The present study investigates referential-form selection in Turkish situated dialogue. The primary outcome is the form of an anaphoric mention, operationalized as a full noun phrase, an overt pronoun, or a null pronoun. The analyses consider five broad groups of predictors: grammatical configuration, distance or recency, topicality and discourse density, referential competition, and interactional structure, including speaker role and turn-taking. A manually annotated coreference representation is used to identify discourse entities, their successive mentions, and the linguistic and contextual properties of each mention. Coreference annotation is therefore a methodological foundation for reconstructing the discourse history available at each point of reference, rather than the principal prediction task of the study.
 
-The work aims to adopt an interdisciplinary methodological approach in a novel
-way. By bridging theoretical insights with empirical data analysis, it addresses
-key limitations of prior research, such as the predominant focus on well-studied
-languages, an overemphasis on intra-sentential analyses, and insufficient
-exploration of natural communication. Through the systematic examination of
-features extracted from a manually annotated dataset and the application of
-statistical and machine learning techniques, the paper not only advances the
-theoretical understanding of referential choice but also utilizes models that
-quantize these insights. In doing so, it contributes to a richer understanding
-of how speakers encode reference in natural language and offers practical
-frameworks for modeling referential behavior in diverse linguistic settings. By
-uniting theory, empirical data, and computational analysis, this study sets the
-stage for a deeper understanding of reference selection, offering valuable
-implications for both linguistic theory and applied computational modeling.
+The study addresses the following research questions:
+\begin{enumerate}
+  \item How are grammatical, discourse, and interactional factors associated with speakers' choice among full noun phrases, overt pronouns, and zero expressions?
+  \item Do  grammatical role and antecedent sentence position make contributions to referential-form choice, particularly to the use of null expressions?
+  \item Do antecedent grammatical role and antecedent sentence position make distinguishable contributions to referential-form choice, particularly to the use of zero expressions?
+\end{enumerate}
 
-\subsection{Motivation}
-\label{sc:motivation}
-
-\todo{vogels bu section'a}
-
-\cite[357]{vogels-etal-2019-accessibility} on why accesibility-scale based
-accounts are not adequate.
-A substantial body of research has shown that referential choice is strongly influenced by the linguistic salience of a referent, as indexed by variables such as grammatical function and topicality. At the same time, accumulating evidence suggests that extra-linguistic factors may also play a role, although their effects have proven less robust and more difficult to characterize.
-
-\cite[361]{vogels-etal-2019-accessibility}: how various factors affect reference
-production is influenced by \textquote{the type of task}, \textquote{the
-speaker's goals}, and \textquote{the role of the addresee}.
-
-
-\cite{vogels-etal-2019-accessibility} compare written versus oral production,
-claiming that the former is more planned and deliberate.
-
-\cite[362]{vogels-etal-2019-accessibility} observe that how closely the settings of data
-collection resembles naturalistic communication might also be a factor.
-
-\cite[361]{vogels-etal-2019-accessibility} argue that accessibility based accounts are on their own inadequate to explain reference production. how the various factors affect referential choice is modulated by the type of task, the speaker's goals, and the role of the addressee. They further observe that written production is more planned and deliberate than oral production, and that the degree to which a data-collection setting resembles naturalistic communication may itself shape the patterns observed. These observations directly motivate our design choices: we study spontaneous spoken dialog in a collaborative task with a real, co-present addressee, a setting in which task structure, speaker goals (presenter vs. operator roles), and addressee orientation are explicit and controllable rather than absent or artificial.
-
+The study makes three principal contributions. Empirically, it provides a multifactorial analysis of referential choice in extended, task-oriented Turkish dialogue. Linguistically, it examines a three-way contrast among full noun phrases, overt pronouns, and zero expressions in a language where grammatical role and linear position can be partially dissociated. Methodologically, it combines detailed manual coreference annotation, feature-based statistical analysis, and supervised predictive modeling to compare the contributions of multiple sources of discourse information. Section 2 develops the theoretical motivation and operationalization of the predictor domains; Section 3 describes the corpus and annotation procedure; Sections 4 and 5 present the statistical and predictive analyses; and the final section discusses the implications and limitations of the findings.
 
 For Turkish zeroes motivation see \cite{comrie-1988-coreference}
-
-
-
-Empirical research has validated many theoretical claims about referential choice,
-particularly the influence of syntactic roles, thematic continuity, and recency. However,
-several limitations persist:
-
-\begin{enumerate}
-  \item Intra-sentential focus: Much research has analyzed referring expressions within
-    single sentences, overlooking inter-sentential dependencies crucial for
-    discourse-level coherence.
-  \item Limited cross-linguistic generalizations: While studies in languages like English
-    and German support key theories, broader generalizations require incorporating diverse
-    syntactic and morphological systems, to which research on Turkish can contribute.
-  \item Under-explored contexts: Few studies have examined the influence of pragmatic and
-    lexical semantics on referential choice, limiting the explanatory scope of current
-    models.
-\end{enumerate}
-
-Theories and models of referential selection have significantly advanced our understanding
-of how linguistic, cognitive, and contextual factors influence referential choice.
-Gundel's Givenness Hierarchy, in particular, has provided a systematic framework for
-linking referring expressions to cognitive statuses, shaping both theoretical and
-computational approaches to reference resolution.
-
-The paper therefore focuses on:
-
-\ex.
-  \a. Expanding empirical datasets to include diverse languages and genres.
-  \b. Incorporating discourse-level analyses to capture long-distance dependencies and
-  thematic continuity.
-  \b.	Developing computational models that integrate insights from cognitive and pragmatic
-  theories.
-
-By addressing these gaps, we aim to integrate cognitive and linguistic theories with
-empirical corpus analysis, offering a more comprehensive understanding of referential
-selection and its role in communication and cognition.
-Motivation:
-
-
-The preceding discussion of ideas on referential selection highlights the substantial
-progress made in understanding the linguistic and cognitive factors that guide speakers in
-choosing specific referring expressions. Models such as Gundel's Givenness Hierarchy,
-Ariel's Accessibility Scale, and Centering Theory have provided structured frameworks to
-explain how discourse accessibility, cognitive status, and attentional focus shape these
-choices. However, as theoretical advancements have evolved, empirical research has
-struggled to keep pace, revealing critical limitations that hinder the comprehensive
-validation and application of these models.
-
-One significant limitation is the intra-sentential focus of much empirical research. Early
-studies primarily examined referential expressions within single sentences, offering
-insights into syntactic constraints and immediate contextual dependencies. While this
-narrow focus simplifies analysis, it overlooks the broader discourse-level phenomena that
-influence referential continuity and coherence across multiple sentences. Real-world
-discourse is inherently multi-sentential, and ignoring inter-sentential relationships
-risks omitting key factors such as thematic continuity, topic persistence, and
-long-distance dependencies in reference resolution.
-
-A second limitation lies in the limited cross-linguistic generalizations of existing
-models. While foundational theories like Givón's Hierarchy and Gundel's Givenness
-Hierarchy have been validated in typologically diverse languages, much of the empirical
-work has been concentrated on English and a handful of other well-studied languages. These
-languages often share specific syntactic and morphological characteristics, such as fixed
-word order and explicit subject pronouns, which may not generalize to languages with
-different typologies, such as pro-drop languages. Turkish, for example, presents unique
-challenges for reference resolution due to its rich morphological structure, free word
-order, and frequent use of null pronouns. These characteristics demand a deeper
-investigation into how referential selection operates in languages that diverge from the
-canonical properties of English.
-
-A third and equally critical limitation is the underexploration of contextual
-and pragmatic factors in reference selection. Many studies have focused narrowly
-on syntactic or lexical features, often ignoring how broader discourse context,
-speaker intent, and pragmatic reasoning influence referential choices. This
-oversight leaves gaps in our understanding of how speakers integrate semantic
-and pragmatic information to establish coherence, particularly in extended
-narratives or dialogic exchanges.
-
-Addressing these limitations necessitates the creation of datasets that enable
-the study of coreference at the discourse level, particularly in underresourced
-languages like Turkish. A Turkish coreference dataset, designed to capture
-inter-sentential dependencies, morphological richness, and contextual
-variability, would provide the foundation for testing and refining existing
-theories. It would also facilitate cross-linguistic comparisons, enabling
-researchers to identify universal patterns and language-specific nuances in
-referential behavior.
-
-The development of such datasets should prioritize capturing real-world discourse phenomena, including:
-
-\begin{enumerate}
-  \item Inter-sentential coreference chains that span multiple sentences or paragraphs,
-    reflecting natural patterns of reference resolution.
-  \item Morphological and syntactic diversity, including the use of overt and null
-    pronouns, case markers, and flexible word order.
-  \item Pragmatic and contextual cues such as physical availability, speaker role and
-    intent, thematic shifts, and discourse coherence strategies.
-\end{enumerate}
-
-
-
-By bridging the gap between theoretical insights and empirical validation, a Turkish
-coreference dataset can address long-standing gaps in the literature. It offers the
-potential to not only extend the applicability of existing models but also to inspire new
-frameworks that better account for the complexities of natural language use in diverse
-linguistic and cultural settings. This transition from theoretical exploration to
-empirical validation marks a crucial step toward a more comprehensive understanding of
-referential selection and coreference resolution.
-
-Coreference annotation is essential for understanding referring expressions and
-their relationships in natural language, supporting tasks like question
-answering, summarization, and information retrieval. While significant progress
-has been achieved for widely studied languages like English and German,
-low-resourced languages, such as Turkish, still lack sufficient theoretical work
-and annotated datasets. Existing annotation schemes often fail to capture the
-unique characteristics of Turkish, a Turkic language which relies on rich
-inflectional morphology and phonologically null elements for referential
-information. This study addresses these challenges by proposing a novel
-coreference annotation scheme tailored for Turkish. The scheme accommodates
-overt noun phrases, morphological agreement markers, and null forms, ensuring
-robust annotation for Turkish and similar low-resourced languages
-
-
-
-
+\cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.
 
 \subsection{Terminology}
+We use reference to denote the act by which a speaker directs attention to an entity. A discourse entity is an participant, object, or other representational unit which emerges in the discourse, and the entity associated with a particular mention is its referent. A referring expression is an overt linguistic form used to refer to such an entity, including a lexical noun phrase or an overt pronoun. The broader term mention refers to an annotated occurrence associated with a discourse entity. In the present work, mentions include not only overt referring expressions but also referential information realized through agreement morphology and licensed zero arguments. We therefore use mention as the annotation-level category encompassing the different overt and non-overt forms examined in the study. Referential form denotes the realization of a mention as a full noun phrase, an overt pronoun, or a null expression.
 
-Throughout the paper, we will use the term \enquote*{reference} in two senses:
-(i) the act of using a referential (or referring) expression to refer to an
-entity, and (ii) the referential expression itself. The term \enquote*{referent}
-will be used to refer to the entity that is referred to by a reference. The term
-\enquote*{antecedent} will be used to refer to the distance-wise closest
-expression that is used to refer to an entity in the preceding context, in cases
-of coreference. We will use the term \enquote*{mention} interchangeably with
-\enquote*{reference}, in both senses of the latter.
+Two mentions are coreferential when they refer to the same discourse entity. The ordered set of mentions associated with one entity constitutes a coreference chain. A mention is anaphoric when its referent has already been introduced in the preceding discourse. For each anaphoric mention, we identify the most recent preceding mention in the same coreference chain. We refer to this operationally selected mention as the previous coreferential mention or, where needed for consistency with the feature names, the antecedent.
+
+Each observation in the referential-choice analyses corresponds to one anaphoric mention, its previous coreferential mention, and the grammatical, discourse, and interactional properties associated with the current mention, the previous mention, and their intervening context. Initial mentions, which have no preceding coreferential mention, are excluded from analyses requiring antecedent-based predictors.

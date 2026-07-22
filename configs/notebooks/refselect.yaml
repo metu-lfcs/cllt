@@ -1,0 +1,10 @@
+# Sampling / model settings for the hierarchical multinomial
+# draws/tune raised to 2000 and target_accept to 0.95 for the converged final run
+# (the 1000/0.9 run came up marginal: R-hat 1.01-1.02, ESS ~355-369).
+seed: 0
+draws: 2000
+tune: 2000
+chains: 4
+cores: 1          # sequential chains: no multiprocessing worker, so no EOFError crash
+                  # (the 6-model run OOM/worker-crashed at cores=4 even with memory frees)
+target_accept: 0.95

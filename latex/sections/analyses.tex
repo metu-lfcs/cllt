@@ -1,11 +1,11 @@
 \section{Analyses}
 
 In this section we provide the analyses of the features we discussed in \S\ref{sc:litrev}.
-By performing analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and sentential positioning, this section reveals how each dimension individually shapes referential form choice in situated dialogs. 
+By performing analyses of speaker roles, turn-taking, grammatical functions, competition, recency, discourse density, and sentential positioning, this section describes how each dimension is individually associated with referential form choice in situated dialogs. These analyses are unadjusted and bivariate: each predictor is examined against referential form on its own, so they characterise marginal associations rather than independent effects. The independent contribution of each predictor, controlling for the others and for the clustered structure of the data, is established in the modeling section (\S\ref{sc:model}).
 
 Here, each \textit{observation} corresponds to a single instance of referential expression production within dialogs. Specifically, an observation is defined as a collection of a referring expression (i.e., full noun phrase, overt pronoun, or zero pronoun), its associated linguistic, syntactic, and discourse-level features (e.g., grammatical role, distance, topicality, and competition), and its antecedent and referent properties, including discourse context and speaker information.
 
-\subsection{Analyses of Referential Form Choice}
+\subsection{Analytic sample and unit of analysis}
 
 %Therefore, each observation captures a complete referential act within a dialog, reflecting a speaker's choice of referential form under specific cognitive, grammatical, and interactional conditions. As such, the unit of analysis is not the referent or entity, but the referential form decision made at a particular point in the dialog and the collection.
 
@@ -13,24 +13,13 @@ Here, each \textit{observation} corresponds to a single instance of referential 
 
 %The dataset for analysis was refined to include only mentions referring to target shapes, geometric shapes, and their parts, which constitute the core elements of the referential task. The dataset initially consisted of 2796 observations and 27 features.
 
-In the dataset, we analyzed the overall distribution of referring expressions
-(REs) across three linguistic forms: full noun phrases (\feature{fullnp}), overt
-pronouns (\feature{overt}), and zero pronouns (\feature{zero}).
-The initial dataset comprised a total of 5732??? observations. When we exclude
-the mentions referring to discourse participants, there remained XXXX. The
-distribution of remaining mentions are as follows:\todo{sayilar kac, ve niye
-exclude ettik.}
 
-\begin{itemize}
-    \item Full noun phrases (fullnp): 1375 occurrences (49\%)
-\item Overt pronouns (overt): 443 occurrences (16\%)
-\item Zero pronouns (zero): 978 occurrences (35\%)
-\end{itemize}
+The unit of analysis is a single referential mention paired with its most recent coreferential antecedent. Our annotation yielded \vars[n_mentions_total] such referential mentions across the 60 dialogues. From these, \vars[n_participant_refs] mentions referring to discourse participants were excluded, because discourse participants play an asymmetrical role in dialog creation, contributing primarily to discourse planning and management rather than to the referential structure under investigation; a substantial proportion of these mentions also appeared in null form, further limiting their utility for analyzing explicit coreference patterns. This left \vars[n_after_participants] observations. A further \vars[n_sentmate_refs] references whose antecedent occurred within the same sentence were excluded, yielding a final sample of \vars[n_obs] observations. The final sample comprised \vars[n_fullnp] full noun phrases (fullnp; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\vars[pct_overt]\%), and \vars[n_zero] null pronouns (zero; \vars[pct_zero]\%). These observations are not independent: mentions are nested within coreference chains, dialogues, and speakers --- a structure the multivariable models in \S\ref{sc:model} address with crossed random effects.
 
-When mentions of participants are removed, the results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Zero pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
+When mentions of participants are removed, the results indicate that full noun phrases constitute the largest proportion of referring expressions, accounting for the most explicit form of reference. Null pronouns are also frequently used, reflecting the reliance on implicit referential strategies in contexts where referents are pragmatically inferable or clearly established in the discourse. Overt pronouns appear less frequently, suggesting a more limited need for explicitly stated pronouns in the given task.
 
 \subsection{The task role of the discourse participants}
-The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \parencite{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: 
+The dialogs originate from an experimental setting where participants collaborate to solve tangram puzzles \parencite{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: 
 
 The presenter has access to the target shape, provides instructions to operator.
 The operator controls the mouse to manipulate the shapes but cannot see the target shape. 
@@ -61,7 +50,7 @@ show distinct patterns:
 This asymmetry highlights the influence of role-specific tasks on the linguistic forms chosen in communication. The presenter's focus on planning and managing the task necessitates explicit references, while the operator, responding within an established context, relies more on implicit forms like zero pronouns. This difference underscores the interplay between task demands and language production in dialog-based interaction.
 
 \subsection{Turn-Taking and Referential Form}
-Turn-taking has been shown to shape linguistic choices in real-time conversational interaction ???. As speakers alternate turns, they must manage referential continuity to ensure successful communication. Prior research suggests that turn boundaries introduce discourse discontinuities which may affect the accessibility of referents and, consequently, the form of referring expressions. Specifically, speakers tend to use reduced forms such as overt and zero pronouns when maintaining reference within the same turn, where discourse coherence and topicality are preserved. In contrast, referential expressions produced across turn boundaries, particularly when the interlocutor intervenes or when discourse continuity is disrupted, are more likely to take the form of full noun phrases to re-establish referent identity for the listener. The current analysis aims to investigate how referring expression forms (full noun phrases, overt pronouns, and zero pronouns) are distributed across different turn-taking contexts, with particular attention to the distinction between turns based on sentential and mention boundaries. We defined two features to capture turn-taking patterns in relation to referring expressions, namely sentence and mention level features.
+Turn-taking has been shown to shape linguistic choices in real-time conversational interaction \parencite{sacks-etal-1974-simplest}. As speakers alternate turns, they must manage referential continuity to ensure successful communication. Prior research suggests that turn boundaries introduce discourse discontinuities which may affect the accessibility of referents and, consequently, the form of referring expressions. Specifically, speakers tend to use reduced forms such as overt and zero pronouns when maintaining reference within the same turn, where discourse coherence and topicality are preserved. In contrast, referential expressions produced across turn boundaries, particularly when the interlocutor intervenes or when discourse continuity is disrupted, are more likely to take the form of full noun phrases to re-establish referent identity for the listener. The current analysis aims to investigate how referring expression forms (full noun phrases, overt pronouns, and zero pronouns) are distributed across different turn-taking contexts, with particular attention to the distinction between turns based on sentential and mention boundaries. We defined two features to capture turn-taking patterns in relation to referring expressions, namely sentence and mention level features.
 
 % Tables and figure below are generated by notebooks/turntaking.ipynb (analysis key: turntaking).
 \begin{table}[htbp]
@@ -179,11 +168,17 @@ The results indicate that the grammatical role of the referent (\texttt{rrole})
 shows a stronger association with referring expression form (\feature{rform})
 than the grammatical role of the antecedent (\texttt{arole}). While both
 associations were statistically significant, the effect size for \texttt{rrole}
-(Cramér's V = 0.12) was notably larger than that for \texttt{arole} (Cramér's V
-= 0.054), suggesting that the grammatical role at the point of reference — when
+(Cramér's $V = \vars[rrole_cramers_v]$) was notably larger than that for \texttt{arole}
+(Cramér's $V = \vars[arole_cramers_v]$), suggesting that the grammatical role at the point of reference — when
 the speaker produces the referring expression — exerts greater influence on form
 choice than the grammatical role of the previously mentioned
-antecedent.\todo{bunu include edecek miyiz?}
+antecedent.
+
+Because \texttt{rrole} is a property of the current mention as produced, not of the prior
+discourse context, its unique contribution is assessed in the modeling section
+(\S\ref{sc:model}), where we report nested models with and without \texttt{rrole}: a
+\emph{prior-context} model using only information available before the referring expression is
+produced, and a \emph{full production-context} model that adds the current grammatical role.
 
 \subsubsection{Antecedent form}
 Finally, we examined the association between the linguistic form of the antecedent
@@ -260,9 +255,7 @@ were separated from their antecedents by many more words than overt or zero pron
 
 
 \todo{wdist eklenecek}
-
 \todo{grafige count'lar eklenecek}
-
 \todo{clark sengul isi dusunulecek}
 
 \subsection{Topicality}
@@ -415,7 +408,7 @@ Table~\ref{tab:rform_mcomp0} presents descriptive statistics for mention competi
     
 As Figure~\ref{fig:competition_dist} shows (top-left panel), zero pronouns were the most frequent form when no competitors were present, but as the number of competing mentions increased the use of full noun phrases rose sharply. These results suggest that in contexts with higher referential competition, speakers favored more explicit referring forms, likely to maintain clarity and reduce ambiguity.
 
-A Kruskal-Wallis test revealed a significant effect of referring expression form on local mention competition (\texttt{mcomp0}); see Table~\ref{tab:competition_kw}, with a small effect size ($\varepsilon^2 = \vars[mcomp0_eps2]$). Bonferroni-adjusted Dunn post-hoc comparisons indicated that full noun phrases were associated with significantly higher local competition than both overt and zero pronouns, which did not differ from each other.
+A Kruskal-Wallis test revealed that local mention competition (\texttt{mcomp0}) differed significantly across referential forms; see Table~\ref{tab:competition_kw}, with a small effect size ($\varepsilon^2 = \vars[mcomp0_eps2]$). Bonferroni-adjusted Dunn post-hoc comparisons indicated that full noun phrases were associated with significantly higher local competition than both overt and zero pronouns, which did not differ from each other.
 
 \subsubsection{\texttt{rform} \texttt{mcomp1} (Centering-aligned window)}
 The window spanning the referent's sentence and the immediately preceding one
@@ -480,7 +473,7 @@ to be used in contexts where referential continuity is disrupted by intervening 
 \intex{competition_par.tex}
 
 \subsection{Sentential position}
-Another related factor influencing the referential form is the syntactic position of the  referring expressions within the sentence. In languages with flexible word order, earlier sentence positions often correlate with greater syntactic prominence and discourse accessibility due to information structure, which may in turn influence how referents are later encoded. To investigate this, we examined the relationship between the word order of antecedent and anaphor (encoded as a normalized positional score in which lower values indicate earlier, sentence-initial positions and higher values later positions) and the form of the referring expression (full noun phrases, overt pronouns, and zero pronouns). This analysis aims to find out whether referential form varies according to syntactic position in line with status-based theories of reference production.
+Another related factor influencing the referential form is the syntactic position of the  referring expressions within the sentence. In languages with flexible word order, earlier sentence positions often correlate with greater syntactic prominence and discourse accessibility due to information structure, which may in turn influence how referents are later encoded. To investigate this, we examined the relationship between the word order of antecedent and anaphor (encoded as a normalized positional score in which lower values indicate earlier, sentence-initial positions and higher values later positions) and the form of the referring expression (full noun phrases, overt pronouns, and zero pronouns). This analysis aims to find out whether referential form varies according to syntactic position in line with status-based theories of reference production. Antecedent position (\texttt{awo}) serves as the predictor of interest here, since it is a property of a prior expression; the position of the referring expression itself (\texttt{rwo}) is reported descriptively only (see below).
 
 \begin{table}[htbp]
     \centering
@@ -522,7 +515,7 @@ in turn occurred later than zero pronouns --- all three forms differed significa
 Taken together, these findings indicate that word order systematically affects referential form choice, with fuller forms (i.e., full noun phrases) tending to occur in later positions, while more reduced forms (i.e., zero pronouns) are favored at sentence beginnings. This pattern aligns with the idea that reduced forms are more likely to be used when they can rely on sentence-initial salience or topic continuity.
 
 \subsubsection{The word order of the referring expression and referential form}
-To further explore how referring expression form \texttt{rform} interacts with word order, we analyzed the distribution of forms of referring expressions along the sentence structure using the word order of expression \texttt{rwo} itself. This measure captures the linear position of a mention within the sentence, enabling us to assess whether different forms (i.e. \texttt{fullnp}, \texttt{overt}, and \texttt{zero}) exhibit systematic tendencies towards earlier or later positions.
+To further explore how referring expression form \texttt{rform} interacts with word order, we analyzed the distribution of forms of referring expressions along the sentence structure using the word order of expression \texttt{rwo} itself. This measure captures the linear position of a mention within the sentence, enabling us to assess whether different forms (i.e. \texttt{fullnp}, \texttt{overt}, and \texttt{zero}) exhibit systematic tendencies towards earlier or later positions. Unlike antecedent position, however, the position of the referring expression is not independent of its form: null subjects are conventionally assigned the sentence-initial position (\texttt{wo}~$=0$) during annotation, so \texttt{rwo} is partly determined by \texttt{rform} by construction. We therefore report \texttt{rwo} as a descriptive property of the forms, not as a predictor of form selection, and exclude it from the multivariate models (\S\ref{sc:model}).
 
 \begin{table}[htbp]
     \centering
@@ -536,12 +529,12 @@ regarding their word-order positions (right panel of Figure~\ref{fig:wordorder_d
 pronouns occur overwhelmingly at the very beginning of the sentence, whereas full noun phrases
 and overt pronouns tend to appear later, with wider spread.
 
-A Kruskal-Wallis test confirmed that the effect of \texttt{rform} on \texttt{rwo} was
-statistically significant (Table~\ref{tab:wordorder_kw}), with a large effect size
-($\varepsilon^2 = \vars[rwo_eps2]$). Bonferroni-adjusted Dunn comparisons indicated that zero
-pronouns differed significantly from both overt pronouns and full noun phrases, whereas full
-noun phrases and overt pronouns did not differ significantly from each other after correction.
+The three forms occupy markedly different positions (Table~\ref{tab:wordorder_kw}), but this
+separation is largely a by-product of the coding scheme noted above rather than an independent
+effect: because null subjects are fixed at \texttt{rwo}~$=0$, the apparent
+\texttt{rwo}--\texttt{rform} association ($\varepsilon^2 = \vars[rwo_eps2]$) is inflated by
+construction and should not be read as evidence that sentence position drives form choice.
 
-In summary, the relationship between referring expression form (\texttt{rform}) and relative word order position (\texttt{rwo}) reveals a systematic pattern that reflects the syntactic distribution of referential forms. As illustrated in the figure, \textit{zero pronouns} predominantly occur at the beginning of the sentence (i.e., low \texttt{rwo} values), whereas \textbf{full noun phrases (fullNPs)} tend to appear in relatively later positions. \textit{Overt pronouns} show an intermediate distribution, occupying positions between zeros and full noun phrases.
+In summary, the relationship between referring expression form (\texttt{rform}) and relative word order position (\texttt{rwo}) is descriptive of how the forms are positioned and, given the coding of null subjects, does not by itself indicate a positional mechanism. As illustrated in the figure, \textit{zero pronouns} predominantly occur at the beginning of the sentence (i.e., low \texttt{rwo} values), whereas \textbf{full noun phrases (fullNPs)} tend to appear in relatively later positions. \textit{Overt pronouns} show an intermediate distribution, occupying positions between zeros and full noun phrases.
 
 \intex{wordorder_par.tex}

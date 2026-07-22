@@ -19,8 +19,18 @@
       "mdensity\_s\_eps2": 0.299, %
       "mention\_per\_entity": 0, %
       "mentions\_avg": 83, %
+      "n\_after\_participants": 3229, %
+      "n\_fullnp": 1374, %
+      "n\_mentions\_total": 4997, %
       "n\_obs": 2796, %
+      "n\_overt": 445, %
+      "n\_participant\_refs": 1768, %
+      "n\_sentmate\_refs": 433, %
+      "n\_zero": 977, %
       "operator\_zero\_pct": 50.57915057915058, %
+      "pct\_fullnp": 49.1, %
+      "pct\_overt": 15.9, %
+      "pct\_zero": 34.9, %
       "presenter\_fullnp\_pct": 50.88687426093812, %
       "rrole\_cramers\_v": 0.121, %
       "rwo\_eps2": 0.22, %
@@ -29,7 +39,10 @@
       "tokens\_avg": 306, %
       "tt\_mention\_cramers\_v": 0.249, %
       "tt\_sentence\_cramers\_v": 0.096, %
-      "wdist\_eps2": 0.235%
+      "wdist\_eps2": 0.235, %
+      "xgb\_accuracy": 0.691, %
+      "xgb\_kappa": 0.482, %
+      "xgb\_macro\_f1": 0.588%
     \}}%
   \else%
     \ifnum\pdfstrcmp{#1}{aform_cramers_v}=0%
@@ -96,13 +109,53 @@
       \def\vars@out{%
     83}%
     \else%
+      \ifnum\pdfstrcmp{#1}{n_after_participants}=0%
+      \def\vars@out{%
+    3229}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{n_fullnp}=0%
+      \def\vars@out{%
+    1374}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{n_mentions_total}=0%
+      \def\vars@out{%
+    4997}%
+    \else%
       \ifnum\pdfstrcmp{#1}{n_obs}=0%
       \def\vars@out{%
     2796}%
     \else%
+      \ifnum\pdfstrcmp{#1}{n_overt}=0%
+      \def\vars@out{%
+    445}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{n_participant_refs}=0%
+      \def\vars@out{%
+    1768}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{n_sentmate_refs}=0%
+      \def\vars@out{%
+    433}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{n_zero}=0%
+      \def\vars@out{%
+    977}%
+    \else%
       \ifnum\pdfstrcmp{#1}{operator_zero_pct}=0%
       \def\vars@out{%
     50.57915057915058}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{pct_fullnp}=0%
+      \def\vars@out{%
+    49.1}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{pct_overt}=0%
+      \def\vars@out{%
+    15.9}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{pct_zero}=0%
+      \def\vars@out{%
+    34.9}%
     \else%
       \ifnum\pdfstrcmp{#1}{presenter_fullnp_pct}=0%
       \def\vars@out{%
@@ -140,9 +193,21 @@
       \def\vars@out{%
     0.235}%
     \else%
+      \ifnum\pdfstrcmp{#1}{xgb_accuracy}=0%
+      \def\vars@out{%
+    0.691}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{xgb_kappa}=0%
+      \def\vars@out{%
+    0.482}%
+    \else%
+      \ifnum\pdfstrcmp{#1}{xgb_macro_f1}=0%
+      \def\vars@out{%
+    0.588}%
+    \else%
       \def\vars@out{%
     ??}%
-    \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+    \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
   \fi
   \vars@out
 }%

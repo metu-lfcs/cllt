@@ -26,3 +26,12 @@ dependencies:
   - pillow
   - pip:
     - json2latex
+    # Bayesian modelling: pinned and installed via pip as a matched set.
+    # Do NOT also list these under conda deps -- mixing conda+pip pytensor/pymc breaks the
+    # import with "cannot import name 'batched_dot' from 'pytensor.tensor.blas'".
+    - pymc==5.25.1
+    - bambi==0.15.0
+    - arviz==0.23.4
+    # Predictive model: grouped CV + SHAP via XGBoost-native pred_contribs
+    - xgboost==3.2.0
+    - scikit-learn==1.7.2
