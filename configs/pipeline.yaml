@@ -339,6 +339,9 @@ analyses:
       - type: figure
         name: xgboost_importance_fig
         suffix: pdf
+      - type: figure          # DT/RF/XGBoost comparison under identical grouped CV
+        name: model_comparison_fig
+        suffix: pdf
       - type: tex
         name: xgboost_par
         suffix: tex
@@ -346,6 +349,12 @@ analyses:
       - xgb_accuracy
       - xgb_kappa
       - xgb_macro_f1
+      - dt_accuracy
+      - dt_kappa
+      - dt_macro_f1
+      - rf_accuracy
+      - rf_kappa
+      - rf_macro_f1
 
 preprocess:
   include_sent_mates: false  # same-sentence antecedents excluded (discourse-level sample, N=2796); set true to include (N=3229)

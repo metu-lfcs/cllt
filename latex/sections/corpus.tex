@@ -1,34 +1,33 @@
 \section{Corpus}
 \label{sc:corpus}
+
 The corpus and its original coreference annotation scheme were introduced in
-\textcite{buyuktekin-ozge-2024-coreference}. The present section summarizes
-this resource ehich used as the dataset for the current study and documents
-how the annotated corpus was prepared as a dataset for the analysis of referential-form
-selection, a new multifactorial study of the choice among full noun phrases, overt pronouns, and zero pronouns.
-\todo{State how the corpus, annotation scheme, segmentation, or
-post-processing pipeline has changed since the paper. Distinguish
-new annotations from corrections and analytical exclusions.}
+\textcite{buyuktekin-ozge-2024-coreference}. This section summarizes the experimental context,
+annotation categories, corpus processing, and analytical restrictions needed
+for the present multifactorial study of referential-form selection among full
+noun phrases, overt pronouns, and zero pronouns.
+\todo{State precisely how the current corpus, annotation scheme, sentence
+segmentation, adjudication, or post-processing differs from the version
+reported in \textcite{buyuktekin-ozge-2024-coreference}. Distinguish corrections
+and revised processing from new annotations and analysis-specific exclusions.}
 
-The corpus consists of task-oriented Turkish dialogues produced in a controlled collaborative setting. The genre provides extended discourse
-histories, repeated reference to a stable set of entities, and speaker alternation. At the same time, the task constrains the relevant physical entities and participant roles, which makes it possible to track the context in which each referring
-expression was produced. These properties make the corpus suitable for the
-present investigation of how grammatical, discourse-level, and interactional
-features are associated with referential-form selection.
+\subsection{Corpus provenance and experimental task}
 
-\subsection{Experimental setup}
-The dialogs were drawn from an experimental study in which pairs of
-participants collaborated to solve tangram puzzles
-\parencite{mance-calisir-2018-genis}. The original experiment recruited 47
-participants: 23 adults diagnosed with Autism Spectrum Disorder according to
-the DSM-V criteria and 24 typically developing non-clinical controls. Only the
-sessions involving the non-clinical control group were included in the corpus
-used in the present study.
-\todo{Do we need ASD info?}
+The data consist of task-oriented Turkish dialogues elicited in a controlled
+collaborative experiment \parencite{mance-calisir-2018-genis}. The original
+study recruited 47 participants, including 23 adults diagnosed with Autism
+Spectrum Disorder and 24 typically developing non-clinical controls; the corpus
+used here includes only sessions involving the non-clinical control group. This
+sampling restriction is reported solely to identify the provenance of the
+analysed dialogues.
 
-The task required the participants to construct a target figure from seven
-geometric pieces, or \emph{tans}, using a computer-based tangram simulator
-similar to those used by Spanger et al. (2009) and Tokunaga et al. (2010)\todo{cite them}. The interface displayed the target figure and a separate working area in which the pieces could be moved, rotated, and flipped. Figure~\ref{fig:goals} shows the
-eight target figures used in the experiment.
+Participants collaborated to construct a target figure from seven geometric
+pieces, or \emph{tans}, using a computer-based simulator comparable to those
+used by Spanger et al. (2009) and Tokunaga et al. (2010)\todo{Replace these
+author--year strings with the corresponding BibTeX citations.}. The interface
+contained a target display and a working area in which the pieces could be
+moved, rotated, and flipped. Figure~\ref{fig:goals} presents the eight target
+figures used in the experiment.
 
 \begin{figure}[h]
   \centering
@@ -38,32 +37,37 @@ eight target figures used in the experiment.
 \end{figure}
 
 Participants were assigned the roles of \emph{presenter} and \emph{operator}.
-The presenter could see the target figure and instructed the operator, whereas
-the operator controlled the mouse and manipulated the pieces without access to
-the target shape. The participants were seated face to face but were separated by a
-screen that prevented direct visual contact. The pieces differed in colour and
-shape, providing a stable inventory of visually available referents. Before the
-recorded trials, participants completed a training session to become familiar
-with the task, their assigned roles, and the interface.
+The presenter saw the target figure and instructed the operator, whereas the
+operator manipulated the pieces without access to the target. The participants
+were seated face to face but separated by a screen, and the pieces differed in
+colour and shape, providing a stable inventory of visually available referents.
+A training trial familiarized participants with the task, interface, and role
+structure before recording began.
 
-Participants who attended with a relative or friend completed the first four
-tangrams with that partner and the final four with the experimenter. Participants
-without a partner completed the final four tangrams with the experimenter.
-Speech and eye movements were recorded during the task; only the transcribed
-speech and task-context information are used in the present article.
-\todo{Say one tangram trial corresponds to one dialogue and explain
-how the reported total of 60 dialogues was obtained from the original
-experimental sessions?}
-\todo{State whether all target shapes and partner types are represented equally
-in the selected corpus and whether experimenter participant dialogues are
-included?}
+Participants attending with a relative or friend completed the first four
+trials with that partner and the final four with the experimenter; those
+attending alone completed the final four trials with the experimenter. Speech
+and eye movements were recorded, but only the transcribed speech and task
+context are used in this article.
+\todo{State that one tangram trial corresponds to one dialogue and explain how
+the 60 dialogues were selected from the original sessions. Report the number
+of unique participants, partners, experimenters, participant pairs, and
+sessions represented; whether experimenter--participant dialogues are included;
+and whether target figures and partner types are balanced in the selected
+corpus.}
 
 \subsection{Corpus preparation}
-The corpus contains 60 tangram-solving dialogues selected from sessions
-involving typically developing non-clinical controls. The recorded speech was
-transcribed as dyadic dialogue, with each utterance attributed to the presenter
-or operator. The transcripts were then manually segmented into sentences and
-punctuated for annotation and analysis. An anchor was inserted at the beginning of each dialogue for each participant and each tangram piece. Table~\ref{tab:anchors} lists these entities and their corpus identifiers. The prepared dialogs were later encoded in \texttt{JSON} format.
+
+The processed corpus contains 60 tangram-solving dialogues from the
+non-clinical control sessions. Speech was transcribed as dyadic dialogue, with
+each utterance attributed to the presenter or operator, and the transcripts
+were manually punctuated and segmented into sentences. At the beginning of
+each dialogue, anchors were added for the two discourse participants and the
+seven tangram pieces so that entities available in the shared task context
+could enter the coreference representation before their first linguistic
+mention. Table~\ref{tab:anchors} lists these entities and identifiers. The
+prepared and adjudicated dialogues were subsequently encoded in \texttt{JSON}
+format for analysis.
 
 \begin{table}
 \centering
@@ -86,198 +90,79 @@ Grey parallelgram & greyp            \\
 \end{tabular}
 \end{table}
 
+\todo{Explain whether sentence segmentation or other preprocessing was revised
+after the SIGTURK publication. Reconcile the previously reported sentence,
+mention, and entity totals with the current workflow and attribute each change
+to annotation correction, adjudication, changed segmentation, revised inclusion
+criteria, or post-processing, as applicable.}
 
-\todo{Explain whether sentence segmentation was revised after the SIGTURK
-publication. The published paper reports 3,900 sentences, whereas the current
-workflow appears to produce a different total ?}
-
-\subsection{Annotation scope and analytical categories}
-The annotation scheme is described in
-\textcite{buyuktekin-ozge-2024-coreference}. The scheme targets strict identity
-coreference, following the definition of \textcite{van-deemter-kibble-2000-coreferring}:
-``$\alpha_1$ and $\alpha_2$ corefer if and only if Referent($\alpha_1$) =
-Referent($\alpha_2$).'' Relations such as bridging anaphora and discourse deixis
-were outside the scope of the annotation because they do not establish strict
-identity between nominal discourse referents
-\parencite{webber-1988-discourse,clark-1975-bridging,hawkins-1978-definiteness}.
-
-An markable, annotated \emph{mention}, is an overt or non-overt realization associated
-with a discourse entity. Mentions referring to the same entity form a
-coreference chain. Initial mentions introduce entities into a chain; subsequent
-mentions are anaphoric. For each anaphoric mention used in the present analyses,
-the most recent preceding mention in the same chain was selected as its antecedent.
-
-Case marking provided a useful diagnostic for identifying referential nominal
-expressions \parencite{ozturk-2005-case}, but it was not treated as an exceptionless
-condition on markability. Turkish permits referential information to be realized
-through agreement morphology, possessive suffixes, bare nominals, and
-phonologically null arguments. The scheme therefore includes overt noun phrases
-and pronouns as well as morphologically licensed and contextually recoverable
-null mentions. Overt nominal spans were annotated at the maximal projection,
-and each mention was assigned a grammatical role and a clause-embedding level.
-
-\subsubsection{Included markables}
+\subsection{Annotation and analytical categories}
 \label{sc:included-markables}
-
-The following examples illustrate the principal overt and null categories
-covered by the scheme.
-
-\noindent\textit{Overt nominals:}
-
-\exg. \textbf{Bir} \textbf {kitap} okuyorum.\\
-\textbf{a} \textbf{book} read.1sg \\
-`I am reading \textbf{a book}.' (Indefinite NP)
-
-\exg. \textbf{Kitap} okuyorum.\\
-\textbf{book} read.1sg \\
-`I am reading.' (Bare noun)
-
-\exg. \textbf{Kitabı} okuyorum.\\
-\textbf{book.Acc} read.1sg \\
-`I am reading \textbf{the book}.' (Definite NP)
-
-\exg. Adamın okuduğu kitap\\
-man.Gen  read.Rel.Agr book \\
-`The book that the man read' (modified NPs)
-
-\ex. Proper names, pronouns and demonstratives and demonstrative NPs.
-
-\noindent\textit{Null nominals:}
-
-\exg. Kitap geldi. \textbf{\o} Eskiydi.\\
- book.Nom came \textbf{it} old.Past.3sg \\
-`The book came. \textbf{It }was old.' (Subject drop)
-
-\exg. Elma vardı. Ali \textbf{\o} yedi.\\
- apple.Nom existed Ali \textbf{it} eat.Past.3sg \\
-`There was an apple. Ali ate \textbf{it}.' (Object drop)
-
-\exg. {\o} ev-\textbf{i} güzel.\\
-  his/her house-Poss beautiful.Cop\\
-'\textbf{His/her} house is beautiful.' (Possessor drop)
-
-\exg. Ben {\o} \textbf{okurken} uyudum.\hspace{25pt} (Converbs)\\
-I I/she read.Conv slept\\
-'I fell asleep, while I/she was reading.'
-
-\subsubsection{Excluded categories}
 \label{sc:excluded-markables}
 
-The annotation excludes singleton mentions, predicative nominals, abstract
-discourse entities, and non-nominal demonstrative expressions. Singletons were
-excluded because the scheme was designed to represent coreference chains and
-referential-form transitions rather than isolated nominal occurrences. Although
-singleton annotation may benefit automatic coreference systems
-\parencite{zhu-etal-2023-incorporating}, such mentions do not provide a preceding
-coreferential antecedent for the analyses conducted here.
+The full annotation guidelines are provided in
+\textcite{buyuktekin-ozge-2024-coreference}. The scheme represents strict
+identity coreference, defined as holding when two expressions have the same
+referent \parencite{van-deemter-kibble-2000-coreferring}. Bridging anaphora and
+discourse deixis were excluded because they do not establish strict identity
+between nominal discourse referents
+\parencite{webber-1988-discourse,clark-1975-bridging,hawkins-1978-definiteness}.
+An annotated \emph{mention} is an overt or non-overt realization associated
+with a discourse entity; mentions referring to the same entity form a
+coreference chain. Initial mentions introduce entities into a chain, whereas
+subsequent mentions are anaphoric. For each anaphoric observation, the most
+recent preceding mention in the same chain was selected as the operational
+antecedent.
 
-Predicative nominals were not treated as discourse entities, even though some
-corpora annotate them as markables \parencite{zeldes-2017-gum}.
+Case marking was used as a diagnostic for identifying referential nominals
+\parencite{ozturk-2005-case}, but not as an exceptionless markability criterion.
+The scheme includes full noun phrases and overt pronouns as well as
+morphologically licensed or contextually recoverable null subjects, objects,
+and possessors. Overt spans were annotated at the maximal projection, and each
+mention was assigned grammatical and clause-embedding information. Null
+arguments recoverable from verbal agreement or possessive morphology were
+linked to the corresponding morpheme; because null objects lack an overt
+agreement correlate, the position immediately preceding the head predicate was
+used as a conventional annotation site. Related insertion conventions are used
+in other coreference resources \parencite{pradhan-etal-2012-conll}. During
+post-processing, these annotation-specific representations were converted into
+a common mention format for the statistical analyses.
 
-\exg. Ali \textbf{öğretmen} oldu. \\
-Ali \textbf{teacher}  become.Past.\\
-`Ali became \textbf{teacher}.'
-
-References to propositions, states of affairs, and other abstract objects were
-also excluded because their annotation requires a different ontology from the
-concrete task entities examined here \parencite{asher-1993-reference}. For an
-approach to abstract-object annotation in Turkish, see
-\textcite{zeyrek-etal-2010-annotation} and
-\textcite{zeyrek-etal-2013-turkish}. Finally, only nominal demonstratives were
-included; local adverbial and verbal demonstratives
-\parencite{dixon-2003-demonstratives} were excluded because they either refer to
-non-nominal abstract material or do not introduce nominal discourse entities.
-
-\exg. \textbf{Buraya} gel.\\
-\textbf{here} come \\
-'Come \textbf{here}.'
-
-\exg. \textbf{Böyle} yap.\\
-\textbf{like this} do \\
-'Do \textbf{like this}.'
-
-
-\subsubsection{Special annotation cases and null representationn}
-
-The annotation scheme also specifies the treatment of embedded mentions,
-compounds, appositives, genitive-possessive constructions, grammatically
-controlled dependencies, split anaphora, and null elements. Only the aspects
-needed to interpret the current analytical dataset are summarized here; the
-full discussion is provided in \textcite{buyuktekin-ozge-2024-coreference}.
-
-Embedded mentions were annotated when both the containing noun phrase and an
-internal nominal independently participated in coreference chains. In
-Example~\ref{ex:embed}, the embedded mention referring to the book and the
-larger mention referring to the man were therefore recorded separately.
-
-\exig.\label{ex:embed}[[Kitabı]$_{M2}$ getiren adam]$_{M1}$ gitti.\\
-book-Acc bring.Rel man.Nom left\\
-`{\bf The man} who brought {\bf the book} left.'
-
-Coordinated noun phrases were treated similarly when the coordination and its
-individual components were subsequently referred to. In noun-noun compounds,
-the dependent noun may lack overt case marking but can still denote a discourse
-entity. Such dependents were annotated when they participated in a later
-coreference relation.
-
-\exg. {Mevlana} türbesi \\
-{Rumi} tomb \\
-`The tomb of Rumi.'
-
-Appositive material was included within the span of the nominal expression to
-which it was attached, following the span-oriented treatment adopted in other
-coreference schemes \parencite{weischedel-etal-2011-ontonotes,hirschman-etal-1997-automating}.
-In genitive-possessive constructions, possessive suffixes were annotated as
-realizations of their overt or null possessors. This treatment covers
-possessive noun phrases, object relative clauses, and subordinate clauses in
-which the genitive-marked argument may be omitted.
-
-Dependencies determined primarily by syntax, including control structures,
-\emph{want}-type constructions, and reflexive binding, were not annotated as
-discourse coreference. Split anaphora, in which a plural mention refers jointly
-to more than one previously introduced entity, was included
-\parencite{yu-etal-2021-stay}.
-
-\ex. \underline{Ali} \underline{Ayşe}’yi bekliyor. \textbf{Onlar} birlikte gelecek.\\
-`\underline{Ali} is waiting for \underline{Ayşe}. \textbf{They} will come together.'
-
-Turkish null mentions were represented according to their morphosyntactic
-realization. When a null argument was recoverable through verbal agreement or a
-possessive suffix, the corresponding morpheme was annotated as its surface
-realization. Null objects lack such an agreement correlate; for these cases, the
-space immediately preceding the head predicate was marked as a conventional
-annotation position. A similar insertion convention has been used for null
-material in other coreference resources \parencite{pradhan-etal-2012-conll}.
-The annotation-specific representation was converted during post-processing
-into a common mention representation used in the statistical analyses.
-
+The annotation excluded singleton mentions, predicative nominals, abstract
+discourse entities, and non-nominal demonstratives. These decisions follow the
+chain-oriented scope of the resource and the concrete task ontology, while
+acknowledging that alternative corpora may include singletons, predicative
+nominals, abstract objects, or broader demonstrative categories
+\parencite{zhu-etal-2023-incorporating,zeldes-2017-gum,asher-1993-reference,
+zeyrek-etal-2010-annotation,zeyrek-etal-2013-turkish,dixon-2003-demonstratives}.
+The published scheme additionally documents embedded mentions, compounds,
+appositives, genitive--possessive constructions, syntactically controlled
+dependencies, and split anaphora
+\parencite{weischedel-etal-2011-ontonotes,hirschman-etal-1997-automating,
+yu-etal-2021-stay}; these edge cases are not repeated here because the present
+study uses their adjudicated, post-processed representations rather than
+re-evaluating the annotation scheme itself.
 
 \subsection{Annotation procedure and reliability}
 \label{sc:annotation-procedure}
 
-The dialogs were annotated in \textcite{labelbox-2024}, which permits character- and
-morpheme-level span selection and is therefore suitable for representing
-agreement morphology and null elements. Three graduate annotators, all native
-speakers of Turkish with linguistic training, participated in scheme
-development and annotation. Training was conducted on materials not included in
-the corpus, and difficult cases were reviewed to establish shared annotation
-decisions. Each dialogue was independently annotated by two annotators for
-mention boundaries, grammatical information, and coreference relations.
+The dialogues were annotated in \textcite{labelbox-2024}, which supports
+character- and morpheme-level span selection. Three graduate annotators, all
+native speakers of Turkish with linguistic training, participated in scheme
+development and annotation. After training on materials outside the corpus,
+each dialogue was independently annotated by two annotators for mention
+boundaries, grammatical information, and coreference relations. Difficult
+cases were reviewed and the resulting annotations adjudicated.
 
-A custom Python pipeline exported the annotations, compared the independent
-versions, computed agreement, constructed graph representations of the
-coreference chains, derived corpus statistics, and encoded the adjudicated
-corpus in \texttt{JSON} format. Agreement was evaluated separately for mention
-detection and coreference relations using strict exact matching. Because the
-set of possible mention spans and links is not fixed in advance, chance-corrected
-coefficients designed for a fixed set of coding units are not straightforwardly
-applicable to this task
-\parencite{artstein-poesio-2008-intercoder,deleger-etal-2012-building}. Following
-practice in corpus annotation and information extraction
-\parencite{brants-2000-interannotator,hripcsak-rothschild-2005-agreement} and the
-metrics described by \textcite{sang-de-meulder-2003-introduction}, precision,
-recall, and F1 were computed by treating one annotation as the comparison output
-and the other as the reference annotation. Mean mention-level F1 was 0.96, and mean
+A custom Python pipeline exported and compared the independent annotations,
+computed agreement, constructed coreference graphs, derived corpus statistics,
+and encoded the adjudicated data in \texttt{JSON}. Because candidate mention
+spans and links were not fixed in advance, agreement was evaluated using strict
+exact-match precision, recall, and F1 rather than a coefficient requiring a
+fixed set of coding units
+\parencite{artstein-poesio-2008-intercoder,deleger-etal-2012-building,
+brants-2000-interannotator,hripcsak-rothschild-2005-agreement,
+sang-de-meulder-2003-introduction}. Mean mention-level F1 was 0.96 and mean
 relation-level F1 was 0.90 (Table~\ref{tab:fscore}).
 
 \begin{table}[h]
@@ -294,7 +179,9 @@ relation-level F1 was 0.90 (Table~\ref{tab:fscore}).
     \end{tabular}
 \end{table}
 
-\todo{Verify the precision and recall values}
+\todo{Verify the precision and recall values and state whether the scores were
+computed in both annotation directions and averaged, whether averaging was
+micro or macro, and how a correctly matched coreference relation was defined.}
 
 \subsection{Corpus composition and analytical dataset}
 \label{sc:corpus-statistics}
@@ -302,7 +189,7 @@ relation-level F1 was 0.90 (Table~\ref{tab:fscore}).
 The current processed corpus contains 60 situated dialogues and
 \vars[n_mentions_total] referential mentions. Dialogues contain an average of
 \vars[tokens_avg] tokens, \vars[entities_avg] discourse entities, and
-\vars[mentions_avg] mentions. This corresponds to approximately
+\vars[mentions_avg] mentions, corresponding to approximately
 \vars[mention_per_entity] mentions per entity within a dialogue. The complete
 corpus-level counts are presented in Table~\ref{tab:tokens}.
 
@@ -315,15 +202,14 @@ corpus-level counts are presented in Table~\ref{tab:tokens}.
 
 \infig[scale=0.4]{counts_fig.pdf}
 
-\todo{verify current totals for tokens, sentences, mentions,
-entities/coreference chains, speakers, participant pairs, and dialogues. explain
-the discrepancy with the SIGTURK paper counts as annotation correction,
-adjudication, changed segmentation, changed inclusion criteria, or revised
-post-processing, as applicable.}
+\todo{Verify the current totals for tokens, sentences, mentions,
+entities/coreference chains, speakers, participant pairs, and dialogues, and
+reconcile them with the published corpus counts.}
 
-The corpus-level statistics include initial mentions and the mention types
-covered by the annotation scheme. The referential-choice analyses use a more
-restricted set of anaphoric observations for which the required antecedent-based
-predictors can be constructed. The sequence of analytical exclusions and the
-resulting distribution of full noun phrases, overt pronouns, and zero pronouns
-are reported in Section~\ref{sc:analyses}.
+These corpus-level statistics include initial mentions and all mention types
+covered by the annotation scheme. The referential-choice analyses use the more
+restricted set of anaphoric observations for which a preceding coreferential
+mention and the required antecedent-based predictors can be constructed. The
+sequence of analysis-specific exclusions and the resulting distribution of
+full noun phrases, overt pronouns, and zero pronouns are reported in
+Section~\ref{sc:analyses}.
