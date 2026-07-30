@@ -66,7 +66,6 @@ def ensure_placeholder(out_dict: Dict):
     Ensure the artifact described by out_dict exists.
     If missing, generate a placeholder based on suffix.
     """
-    ic(out_dict)
     p_str = output_path_to_str(out_dict)
     p = Path(p_str)
     if p.exists():
