@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros/cllt}[2026-08 Macros for a paper by Buyuktekin and Ozge]
+
+
+%% collaboration
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor={red!50!black},
+    citecolor={blue!50!black},
+    urlcolor={blue!80!black}
+}
+\usepackage[colorinlistoftodos,
+prependcaption,
+textsize=tiny,
+backgroundcolor=green,
+textwidth=120pt]{todonotes}
+\usepackage{verbatim}
+
+
+
+\newcommand{\posscite}[1]{\citeauthor{#1}'s~(\citeyear{#1})}
+\newcommand{\citep}{\parencite}
+\newcommand{\citet}{\textcite}
+\newcommand{\feature}[1]{\textsf{#1}}
+\newcommand{\term}[1]{\texbf{#1}}
