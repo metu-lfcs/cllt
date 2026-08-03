@@ -2,6 +2,7 @@
 
 latex/cllt.pdf
 latex/.build/cllt.pdf
+latex/.artifacts.manifest
 tmp/*
 runs/*
 
@@ -31,7 +32,8 @@ workflow.egg-info/
 *.cb
 *.cb2
 .*.lb
-.latex.artifacts
+*.bak*
+
 
 ## Intermediate documents:
 *.dvi

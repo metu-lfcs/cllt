@@ -397,6 +397,7 @@ preprocess:
     - speaker
     - dialog
 
+
 type_schema:
   pandas:
     dialog: string

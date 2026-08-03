@@ -7,9 +7,9 @@ annotation categories, corpus processing, and analytical restrictions needed
 for the present multifactorial study of referential-form selection among full
 noun phrases, overt pronouns, and zero pronouns.
 \todo{State precisely how the current corpus, annotation scheme, sentence
-segmentation, adjudication, or post-processing differs from the version
-reported in \textcite{buyuktekin-ozge-2024-coreference}. Distinguish corrections
-and revised processing from new annotations and analysis-specific exclusions.}
+	segmentation, adjudication, or post-processing differs from the version
+	reported in \textcite{buyuktekin-ozge-2024-coreference}. Distinguish corrections
+	and revised processing from new annotations and analysis-specific exclusions.}
 
 \subsection{Corpus provenance and experimental task}
 
@@ -24,16 +24,16 @@ analysed dialogues.
 Participants collaborated to construct a target figure from seven geometric
 pieces, or \emph{tans}, using a computer-based simulator comparable to those
 used by Spanger et al. (2009) and Tokunaga et al. (2010)\todo{Replace these
-author--year strings with the corresponding BibTeX citations.}. The interface
+	author--year strings with the corresponding BibTeX citations.}. The interface
 contained a target display and a working area in which the pieces could be
 moved, rotated, and flipped. Figure~\ref{fig:goals} presents the eight target
 figures used in the experiment.
 
 \begin{figure}[h]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/goals.jpg}
-  \caption{Target shapes used in the tangram task.}
-  \label{fig:goals}
+	\centering
+	\includegraphics[width=\columnwidth]{figures/goals.jpg}
+	\caption{Target shapes used in the tangram task.}
+	\label{fig:goals}
 \end{figure}
 
 Participants were assigned the roles of \emph{presenter} and \emph{operator}.
@@ -50,11 +50,11 @@ attending alone completed the final four trials with the experimenter. Speech
 and eye movements were recorded, but only the transcribed speech and task
 context are used in this article.
 \todo{State that one tangram trial corresponds to one dialogue and explain how
-the 60 dialogues were selected from the original sessions. Report the number
-of unique participants, partners, experimenters, participant pairs, and
-sessions represented; whether experimenter--participant dialogues are included;
-and whether target figures and partner types are balanced in the selected
-corpus.}
+	the 60 dialogues were selected from the original sessions. Report the number
+	of unique participants, partners, experimenters, participant pairs, and
+	sessions represented; whether experimenter--participant dialogues are included;
+	and whether target figures and partner types are balanced in the selected
+	corpus.}
 
 \subsection{Corpus preparation}
 
@@ -70,31 +70,31 @@ prepared and adjudicated dialogues were subsequently encoded in \texttt{JSON}
 format for analysis.
 
 \begin{table}
-\centering
-\caption{Anchors for the entities available in the task context.}
-\label{tab:anchors}
-\begin{tabular}{lc}
-\hline
-\textbf{Entities} & \textbf{Anchors} \\
-\hline
-Presenter         & presenter        \\
-Operator          & operator         \\
-Pink triangle     & pinktr           \\
-Green triangle    & greentr          \\
-Yellow triangle   & yellowtr         \\
-Red triangle      & redtr            \\
-Blue triangle     & bluetr           \\
-Black square      & blacksq          \\
-Grey parallelgram & greyp            \\
-\hline
-\end{tabular}
+	\centering
+	\caption{Anchors for the entities available in the task context.}
+	\label{tab:anchors}
+	\begin{tabular}{lc}
+		\hline
+		\textbf{Entities} & \textbf{Anchors} \\
+		\hline
+		Presenter         & presenter        \\
+		Operator          & operator         \\
+		Pink triangle     & pinktr           \\
+		Green triangle    & greentr          \\
+		Yellow triangle   & yellowtr         \\
+		Red triangle      & redtr            \\
+		Blue triangle     & bluetr           \\
+		Black square      & blacksq          \\
+		Grey parallelgram & greyp            \\
+		\hline
+	\end{tabular}
 \end{table}
 
 \todo{Explain whether sentence segmentation or other preprocessing was revised
-after the SIGTURK publication. Reconcile the previously reported sentence,
-mention, and entity totals with the current workflow and attribute each change
-to annotation correction, adjudication, changed segmentation, revised inclusion
-criteria, or post-processing, as applicable.}
+	after the SIGTURK publication. Reconcile the previously reported sentence,
+	mention, and entity totals with the current workflow and attribute each change
+	to annotation correction, adjudication, changed segmentation, revised inclusion
+	criteria, or post-processing, as applicable.}
 
 \subsection{Annotation and analytical categories}
 \label{sc:included-markables}
@@ -134,12 +134,12 @@ chain-oriented scope of the resource and the concrete task ontology, while
 acknowledging that alternative corpora may include singletons, predicative
 nominals, abstract objects, or broader demonstrative categories
 \parencite{zhu-etal-2023-incorporating,zeldes-2017-gum,asher-1993-reference,
-zeyrek-etal-2010-annotation,zeyrek-etal-2013-turkish,dixon-2003-demonstratives}.
+	zeyrek-etal-2010-annotation,zeyrek-etal-2013-turkish,dixon-2003-demonstratives}.
 The published scheme additionally documents embedded mentions, compounds,
 appositives, genitive--possessive constructions, syntactically controlled
 dependencies, and split anaphora
 \parencite{weischedel-etal-2011-ontonotes,hirschman-etal-1997-automating,
-yu-etal-2021-stay}; these edge cases are not repeated here because the present
+	yu-etal-2021-stay}; these edge cases are not repeated here because the present
 study uses their adjudicated, post-processed representations rather than
 re-evaluating the annotation scheme itself.
 
@@ -161,27 +161,27 @@ spans and links were not fixed in advance, agreement was evaluated using strict
 exact-match precision, recall, and F1 rather than a coefficient requiring a
 fixed set of coding units
 \parencite{artstein-poesio-2008-intercoder,deleger-etal-2012-building,
-brants-2000-interannotator,hripcsak-rothschild-2005-agreement,
-sang-de-meulder-2003-introduction}. Mean mention-level F1 was 0.96 and mean
+	brants-2000-interannotator,hripcsak-rothschild-2005-agreement,
+	sang-de-meulder-2003-introduction}. Mean mention-level F1 was 0.96 and mean
 relation-level F1 was 0.90 (Table~\ref{tab:fscore}).
 
-\begin{table}[h]
-    \centering
-    \caption{Inter-annotator agreement under strict exact matching.}
-    \label{tab:fscore}
-    \begin{tabular}{lccc}
-        \hline
-        & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
-        \hline
-        Mentions  & 0.96 & 0.96 & 0.96 \\
-        Relations & 0.90 & 0.90 & 0.90 \\
-        \hline
-    \end{tabular}
+\begin{table}[ht]
+	\centering
+	\caption{Inter-annotator agreement under strict exact matching.}
+	\label{tab:fscore}
+	\begin{tabular}{lccc}
+		\hline
+		          & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+		\hline
+		Mentions  & 0.96               & 0.96            & 0.96        \\
+		Relations & 0.90               & 0.90            & 0.90        \\
+		\hline
+	\end{tabular}
 \end{table}
 
 \todo{Verify the precision and recall values and state whether the scores were
-computed in both annotation directions and averaged, whether averaging was
-micro or macro, and how a correctly matched coreference relation was defined.}
+	computed in both annotation directions and averaged, whether averaging was
+	micro or macro, and how a correctly matched coreference relation was defined.}
 
 \subsection{Corpus composition and analytical dataset}
 \label{sc:corpus-statistics}
@@ -193,18 +193,16 @@ The current processed corpus contains 60 situated dialogues and
 \vars[mention_per_entity] mentions per entity within a dialogue. The complete
 corpus-level counts are presented in Table~\ref{tab:tokens}.
 
-\begin{table}[h]
-    \centering
-    \caption{Counts of the current processed corpus.}
-    \label{tab:tokens}
-    \intab{counts.tex}
+\begin{table}[ht]
+	\centering
+	\caption{Counts of the current processed corpus.}
+	\label{tab:tokens}
+	\intab{counts.tex}
 \end{table}
 
-\infig[scale=0.4]{counts_fig.pdf}
-
 \todo{Verify the current totals for tokens, sentences, mentions,
-entities/coreference chains, speakers, participant pairs, and dialogues, and
-reconcile them with the published corpus counts.}
+	entities/coreference chains, speakers, participant pairs, and dialogues, and
+	reconcile them with the published corpus counts.}
 
 These corpus-level statistics include initial mentions and all mention types
 covered by the annotation scheme. The referential-choice analyses use the more
