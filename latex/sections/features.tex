@@ -1,108 +1,70 @@
+%! TeX root = ../cllt.tex
 \section{Features explored}
 \label{sc:features}
 
-The accounts of referential choice can be broadly categorized into
-\textit{mapping} and \textit{inferential}
-approaches.\footnote{\cite{arnold-zerkle-2019-why}, make a similar distinction
-	between what they call \enquote{pragmatic selection models} and
-	\enquote{rational models}. The reason we diverge from their terminology is that
-	no account of referential choice is indifferent to \emph{pragmatics} and all
-	accounts thrive to explain the \emph{selection} of referential form.}
+\paragraph{Mapping v. inferential}
+The accounts of referential choice can be broadly categorized into \textit{mapping} and \textit{inferential} approaches.%
+\footnote{\cite{arnold-zerkle-2019-why}, make a similar distinction between what they call \enquote{pragmatic selection models} and \enquote{rational models}. The reason we diverge from their terminology is that no account of referential choice is indifferent to \emph{pragmatics} and all accounts thrive to explain the \emph{selection} of referential form.}
 %
-Mapping approaches posit a correspondence between some sort of status of the
-referent and the form of the referring expression used by the speaker.
-Although there is some discrepancy between various mapping accounts about the
-particular notion of status of a referent,\footnote{For instance,
-	\cite{gundel-etal-1993-cognitive}, defines the relevant notion of status as
-	\enquote{information about the location in memory and attentional state},
-	while \cite{ariel-2001-accessibility}, takes the notion of accessibility to be
-	a \enquote{complex psychological concept}.} we will adopt \enquote{level of
-	activation} as a general term in this paper.
-Within
-mapping approaches, cognitive approaches, most notably
-\textcite{prince-1981-taxonomy, givon-1983-introduction,
-	gundel-etal-1993-cognitive, chafe-1994-discourse, ariel-1990-accessing}, take
-the level of activation of a referent to be a non-linguistic mental representation
-associated with the referent entity, where the representations are usually
-ordered along a scale of activation or accessibility,  e.g.\ the Familiarity
-Scale of \textcite{prince-1981-taxonomy}, the Givenness Scale of
-\textcite{gundel-etal-1993-cognitive}, which is an elaboration of the former,
-and Accessibility Scale of \textcite{ariel-1990-accessing}. In a more discourse
-structure oriented computational vein,  Centering Theory
-\parencite{grosz-etal-1995-centering} can also be seen as a mapping account, as
-it thrives on the ordering of the candidate entities along a dimension of
-salience, where the highest ordered candidate is referred to with a pronoun.
-Centering differs from the above in its determining factors being more
-structural and formal than psychological.
+Mapping approaches posit a correspondence between some sort of status of the referent and the referential form picked by the speaker.
+%
+Although mapping accounts may differ on the exact definition of the \term{status} of a referent,%
+\footnote{For instance, \cite{gundel-etal-1993-cognitive}, defines the relevant notion of status as \enquote{information about the location in memory and attentional state}, while \cite{ariel-2001-accessibility}, takes the notion of accessibility to be a \enquote{complex psychological concept}.}
+%
+we will adopt \term{level of activation} as a general term in this paper.
 
-The two key ideas in mapping approaches is that (i) the form of the reference
-gets attenuated as the level of activation of the referent increases, and (ii)
-the particular choice of referential form serves as a signal to the hearer for
-resolving the reference. In this setting, as \textcite[85]{almor-nair-2007-form}
-put it, referential form is seen as \enquote{providing an additional channel of
-	communication between speakers and hearers} in addition to the standard semantic
-content of the nominal expression. This type of approach unifies the
-comprehension and interpretation aspects of reference in what
-\textcite{kehler-rohde-2013-probabilistic} calls a \enquote{mirror model}.
+\paragraph{Mapping}
+Within mapping approaches, cognitive approaches, most notably \textcite{prince-1981-taxonomy, givon-1983-introduction, gundel-etal-1993-cognitive, chafe-1994-discourse, ariel-1990-accessing}, take the level of activation of a referent to be a non-linguistic mental representation associated with the referent, where the representations are usually ordered along a scale of activation or accessibility, e.g.\ the Familiarity Scale of \textcite{prince-1981-taxonomy}, the Givenness Scale of \textcite{gundel-etal-1993-cognitive}, which is an elaboration of the former, and Accessibility Scale of \textcite{ariel-1990-accessing}.
+%
+In a more discourse structure oriented computational vein, Centering Theory \parencite{grosz-etal-1995-centering} can also be seen as a mapping account, as it thrives on the ordering of the candidate entities along a dimension of salience, where the highest ranked candidate is most likely to be targeted by a pronoun.
+%
+Centering models differ from the above by thriving mainly on formal rather than psychological predictors.
 
-The alternative to the mapping approach is the inferential approach, which does
-not attribute to referential expressions any inherent function of guiding the
-hearer in reference resolution. This approach, as nicely put by
-\textcite[337]{bach-1998-review}, holds \enquote{that the different degrees of
-	accessibility associated with different types of referring expressions are not
-	encoded at all and that the correlation is instead a by-product of the
-	interaction between semantic information that \emph{is} encoded by these
-	expressions and general facts about rational communication.} The paradigm is
-based on the Quantity Maxim of \textcite{grice-1975-logic}. The Rational Speech
-Act models of reference production \parencite{frank-goodman-2012-predicting} are
-typical examples of the inferential paradigm.
+\paragraph{Key ideas of mapping}
+The two key ideas in mapping approaches are that (i) the referential form gets attenuated with increasing level of activation of the referent, and (ii) a particular referential choice cues the hearer in resolving the reference.
+%
+\todo{cue boyle kullanilir mi?}
+In this setting, as \textcite[85]{almor-nair-2007-form} observe, referential form is seen as \enquote{providing an additional channel of communication between speakers and hearers} in addition to the standard semantic content of the expression.
+%
+This type of approach unifies the comprehension and production aspects of reference in what \textcite{kehler-rohde-2013-probabilistic} calls a \enquote{mirror model}.
 
-There are also hybrid Bayesian approaches
-\parencite{kehler-etal-2008-coherence,rohde-kehler-2014-grammatical} which
-resort to inference on the interpretation side and mapping on the production
-side. As we are interested in the production of referential expressions, we
-consider such approaches as mapping approaches.
+\paragraph{Inferential}
+The alternative to the mapping approach is the inferential approach, which does not attribute to referential expressions any inherent function of guiding the hearer in reference resolution.
+This approach, as \textcite[337]{bach-1998-review} puts it, holds \enquote{that the different degrees of accessibility associated with different types of referring expressions are not encoded at all and that the correlation is instead a by-product of the interaction between semantic information that \emph{is} encoded by these expressions and general facts about rational communication.}
+%
+The Rational Speech Act models of reference production \parencite{frank-goodman-2012-predicting}, which bring together Bayesian probabilistic modeling, conventional semantics, and principles of rational communication \parencite{grice-1975-logic}, are typical examples of the inferential paradigm.
 
-We do not take here a stance on which model is better (see
-\cite{arnold-zerkle-2019-why, orita-etal-2021-informativity} for comparative
-reviews). Instead, we focus on determining the relative weights of certain
-features that are common to all approaches, in the hope that our findings
-contribute to building better models of reference production.\footnote{In the
-	literature it is common to talk about empirical studies like the present one
-	as if they provide an explanatory account on their own. However, as
-	\cite[76]{kehler-rohde-2019-prominence}, rightfully observe,
-	\enquote{[w]hereas empirical findings of the relevance of different factors on
-		reference are useful, they are not themselves theories; they are instead the
-		data that we build theories to try to explain.}} In the rest of this section
-we discuss these features in turn.
+\paragraph{Hybrid}
+There are also hybrid Bayesian approaches \parencite{kehler-etal-2008-coherence,rohde-kehler-2014-grammatical} which resort to inference on the interpretation side and mapping on the production side.
+
+\paragraph{Our scope}
+Our aim is not to directly contribute to the development or comparative evaluation of models of referntial choice (see \cite{arnold-zerkle-2019-why, orita-etal-2021-informativity} for comparative reviews).
+Instead, we focus on determining the relative weights, and gauging interactions, of certain features that are common to all approaches, in the hope that our findings contribute to building better models of referential choice.%
+%
+\footnote{In the literature it is common to talk about empirical studies like the present one as if they provide an explanatory account on their own. However, as \cite[76]{kehler-rohde-2019-prominence}, rightfully observe, \enquote{[w]hereas empirical findings of the relevance of different factors on reference are useful, they are not themselves theories; they are instead the data that we build theories to try to explain. }}
+%
+The rest of this section discusses the features we explore.
 
 \subsection{Distance/Recency}
 
-The general consensus is that as the antecedent gets nearer to the point of
-reference, the referential form tends to be attenuated
-(\cite{givon-1983-introduction,ferreira-yoshita-2003-given,
-	van-gompel-fukumura-2013-clausal,ariel-1990-accessing, arnold-1998-reference},
-see also earlier references in \cite[267]{toole-1996-effect}). Also,
-\textcite{orita-etal-2021-informativity} take the distance of previous mention
-(\enquote*{recency} in their terms) to be a proxy for referential
-predicability, which also facilitates the use of attenuated forms.
+It is widely taken for granted that the referential form gets attenuated as the mention-to-antecedent distance decreases (\cite{givon-1983-introduction,ferreira-yoshita-2003-given, van-gompel-fukumura-2013-clausal,ariel-1990-accessing, arnold-1998-reference}, see also earlier references in \cite[267]{toole-1996-effect}).
+%
+Accounts may differ on the exact nature of the association. For instance, \textcite{orita-etal-2021-informativity} take the distance of previous mention (\enquote*{recency} in their terms) to be a proxy for referential predictability, which itself is what facilitates the use of attenuated forms.
 
-There are multiple ways to define the distance between a reference and its
-antecedent \parencite[33]{ariel-2001-accessibility}, like words, sentences,
-propositions, paragraphs, or other types of semantically defined segments. In
-this study we look at two separate measures of distance: word distance and
-sentence distance.
+\paragraph{Different notions of distance}
+There are multiple ways to define the distance between a mention and its antecedent \parencite[33]{ariel-2001-accessibility}, like words, sentences, propositions, paragraphs, or other types of semantically defined segments.
+%
+In this study we look at two separate measures of distance: \term{word distance} and \term{sentence distance}.
 
-\textcite{clark-sengul-1979-search} experimentally observe that when it comes to
-pronominalization, the critical measure of recency is one clause back, and there
-is not much difference between two and three clauses back. Accordingly, we will pay special
-attention to the case where the antecedent is in the immediately preceding
-sentence.
+\paragraph{Speciality of one-clause back}
+\textcite{clark-sengul-1979-search} experimentally observe that when it comes to pronominalization, the critical measure of recency is one clause back, and there is not much difference between two and three clauses back.
+%
+Accordingly, we will pay special attention to the case where the antecedent is in the immediately preceding sentence.\todo{Are we really paying that attention?}
 
-The majority of the literature on the topic consists of sentence completion
-studies where the effects of recency beyond the immediately preceding sentence cannot be
-explored. The present study is suitable to test such interactions thanks to
-being a corpus study over relatively long dialogs.
+\paragraph{Why corpus work is critical}
+The majority of the literature on the topic consists of sentence completion studies where the effects of recency beyond the immediately preceding sentence cannot be explored.
+%
+The present study is suitable to test such interactions thanks to being a corpus study over relatively long dialogs.
 
 \subsection{Grammatical role}
 
@@ -110,7 +72,7 @@ being a corpus study over relatively long dialogs.
 	is more than kehler's Bayesian predictions.}
 
 Grammatical role of the antecedent is one of the major factors that is widely
-thought to influence the choice of referential form. In Centering Theory
+thought to influence referential choice. In Centering Theory
 \parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the
 referents in their competition to receive a pronominal reference, in the
 descending order of subject, object(s), and others (but also see
@@ -157,24 +119,21 @@ explore these interactions, as will be discussed below.
 \subsection{Topicality}
 \label{sc:topicality}
 
-Topicality is another major factor that is thought to be influential in the
-choice of referential form. Generally, the more topical a referent is, the more
-attenuated the form of reference tends to be
-\parencite{givon-1983-introduction,rohde-kehler-2014-grammatical}. In comparison
-to grammatical role, however, topicality is a more complex notion. The crudest
-divide is between discourse and sentence (or \enquote{aboutness}) topics
-\parencite{steedman-kruijff-korbayova-2003-discourse}, which appears to be an
-important distinction in referential choice. For instance,
-\textcite{vogels-etal-2013-who} observe that discourse topicality of an entity
-entails that the reference to it is the first mention in its host sentence,
-while sentence topicality entails pronominalization.
-\textcite[\S~1.2]{ariel-2001-accessibility} also discusses the difference
-between the two notions in the context of accessibility. Given that
-accessibility generally positively correlates with frequency of previous
-mention, she observes that when an entity is a discourse topic, a high frequency
-of mention is not needed to keep the entity accessible. On the other hand,
-sentence topicality has a more local effect, and high frequency of mention is
-needed to keep the entity accessible.
+Topicality is another major factor that is thought to be influential in the choice of referential form.
+%
+Generally, the more topical a referent is, the more attenuated the form of reference tends to be \parencite{givon-1983-introduction,rohde-kehler-2014-grammatical}.
+%
+In comparison to grammatical role, however, topicality is a more complex notion.
+%
+The crudest divide is between discourse and sentence (or \enquote{aboutness}) topics \parencite{steedman-kruijff-korbayova-2003-discourse}, which appears to be an important distinction in referential choice.
+%
+For instance, \textcite{vogels-etal-2013-who} observe that discourse topicality of an entity entails that the reference to it is the first mention in its host sentence, while sentence topicality entails pronominalization.
+%
+\textcite[\S1.2]{ariel-2001-accessibility} also discusses the difference between these two different notions of topicality in the context of accessibility.
+%
+Given that accessibility generally positively correlates with frequency of previous mention, she observes that when an entity is a discourse topic, a high frequency of mention is not needed to keep the entity accessible.
+%
+On the other hand, sentence topicality has a more local effect, and high frequency of mention is needed to keep the entity accessible.
 
 In this regard we care to distinguish between discourse and sentence topics
 in the present study.
@@ -182,54 +141,25 @@ in the present study.
 \subsubsection{Sentence Topicality}
 
 The simpler of the two notions of topicality is the sentence topicality.
-Abstracting away from prosodic devices employed especially by rigid word-order
-languages \parencite{buring-1997-meaning}, the general consensus is that
-appearance as the initial constituent of the sentence is a good enough proxy for
-sentence topicality
-\parencite{reinhart-1981-pragmatics,lambrecht-1994-information}. In the present
-study we will adhere to this simplification.
+Abstracting away from prosodic devices employed especially by rigid word-order languages \parencite{buring-1997-meaning}, the general consensus is that appearance as the initial constituent of the sentence is a good enough proxy for sentence topicality \parencite{reinhart-1981-pragmatics,lambrecht-1994-information}.
+In the present study we will adhere to this simplification.
 
-In many languages, especially the relatively rigid word order ones like English,
-subjecthood coincides with initial linear position, and thereby sentence
-topicality. An active research question is how to dissociate the effects of subjecthood
-and topicality of the antecedent in determining referential form.
+In many languages, especially the relatively rigid word order ones like English, subjecthood coincides with initial linear position, and thereby sentence topicality.
+An active research question is how to dissociate the effects of subjecthood and topicality of the antecedent in determining referential form.
 
-\textcite[24]{gernsbacher-1990-language} compares the effects of sentence
-topicality (\enquote{first mention} in their terms) and grammatical role.
-A sentence topical element becomes more accessible regardless of its
-grammatical role.\footnote{They also compare sentence topicality with recency and
-	observe that a recent mention is more accessible for a short time while
-	sentence topicality has a longer lasting effect and overrides the recency
-	effect.}
+\textcite[24]{gernsbacher-1990-language} compares the effects of sentence topicality (\enquote{first mention} in their terms) and grammatical role.
+A sentence topical element becomes more accessible regardless of its grammatical role.%
+\footnote{They also compare sentence topicality with recency and observe that a recent mention is more accessible for a short time while sentence topicality has a longer lasting effect and overrides the recency effect.}
 %
-\textcite{strube-hahn-1999-functional} showed that in German, a
-relatively more flexible word order language than English, the discourse status
-(contextually bound versus unbound), and relatedly linear position, overrides
-the effect of grammatical role.
+\textcite{strube-hahn-1999-functional} showed that in German, a relatively more flexible word order language than English, the discourse status (contextually bound versus unbound), and relatedly linear position, overrides the effect of grammatical role.
 %
-\textcite{jarvikivi-etal-2005-ambiguous} showed through a visual-world
-eye-tracking study on Finnish that although there is a complex interplay between
-initial sentential position and subjecthood in the course of pronoun
-resolution, pronouns predominantly target the subject antecedent rather than the
-initially mentioned one.
+\textcite{jarvikivi-etal-2005-ambiguous} showed through a visual-world eye-tracking study on Finnish that although there is a complex interplay between initial sentential position and subjecthood in the course of pronoun resolution, pronouns predominantly target the subject antecedent rather than the initially mentioned one.
 %
-In another study on Finnish, \textcite{kaiser-trueswell-2008-interpreting}
-demonstrated that subjecthood and initial position affect the use of pronouns
-and demonstratives differently.
+In another study on Finnish, \textcite{kaiser-trueswell-2008-interpreting} demonstrated that subjecthood and initial position affect the use of pronouns and demonstratives differently.
 
-Although \textcite{rohde-kehler-2014-grammatical} showed over text completion
-tasks in English and by manipulating the active/passive status of the antecedent
-sentence \textquote[p.\ 913][.]{that topicality influences pronoun
-	production beyond what can be accounted for by grammatical role}, they also
-observe that (p.\ 924) English is not suitable to distinguish the effects of
-these factors, and even in more flexible languages like Japanese, there are
-confounding issues (like \emph{wa-} topic marking carrying a contrastive
-meaning). Being a flexible word order language where the subject does not always
-have to be sentence initial, and where sentence-initial object topics do not
-have to be contrastive
-\parencite{erguvanli-1979-function,issever-2003-information}, Turkish provides a
-good test bed to differentiate between the effects of subjecthood and linear
-sentential position/topicality of the antecedent on referential form.
+Although \textcite{rohde-kehler-2014-grammatical} showed over text completion tasks in English and by manipulating the active/passive status of the antecedent sentence \textquote[p.\ 913][.]{that topicality influences pronoun production beyond what can be accounted for by grammatical role}, they also observe that (p.\ 924) English is not suitable to distinguish the effects of these factors, and even in more flexible languages like Japanese, there are confounding issues (like \emph{wa-} topic marking carrying a contrastive meaning).
+
+Thank to being a flexible word order language where the subject does not always have to be sentence initial, and where sentence-initial object topics do not have to be contrastive \parencite{erguvanli-1979-function,issever-2003-information}, Turkish provides a good test bed to differentiate between the effects of subjecthood and linear sentential position/topicality of the antecedent on referential form.
 
 Another dimension in distinguishing the effects of grammatical role and
 topicality is whether these two features have a say on whether the

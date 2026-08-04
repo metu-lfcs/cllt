@@ -1,3 +1,4 @@
+%! TeX root = ../cllt.tex
 \section{Multivariable and Predictive Analyses}
 \label{sc:model}
 The unadjusted analyses in the previous section describe the marginal associations between individual predictors and referential form. This section evaluates their conditional contributions while accounting for predictor redundancy and the clustered structure of the data. We first specify a parsimonious predictor set, then report Bayesian hierarchical analyses of the three-way referential choice and its component decisions, and finally assess out-of-sample prediction using dialogue-grouped machine-learning models.
@@ -7,10 +8,10 @@ The unadjusted analyses in the previous section describe the marginal associatio
 We examined dependence among the continuous candidate predictors using Spearman's rank correlations, which are appropriate for the ordinal and non-normally distributed discourse measures. The correlation matrix in Figure~\ref{fig:comatrix} was used to identify alternative operationalizations of the same construct rather than to determine inclusion through bivariate significance. Variance-inflation factors (VIFs) computed on the fitted design matrix additionally indicated that word distance and intervening competition remained partially entangled (VIF $\approx 5$-$7$), a dependency considered when interpreting their adjusted coefficients.
 
 \begin{figure}[ht]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/comatrix.png}
-    \caption{Correlation analysis of the continuous candidate predictors.}
-    \label{fig:comatrix}
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/comatrix.png}
+	\caption{Correlation analysis of the continuous candidate predictors.}
+	\label{fig:comatrix}
 \end{figure}
 
 The principal redundancy patterns were theoretically coherent. Sentence and word distance were strongly correlated ($r \approx 0.80$-$0.90$), as were mention- and entity-based competition measures at corresponding discourse windows ($r \approx 0.85$-$0.95$). The four density measures also formed a strongly correlated family ($r \approx 0.70$-$0.95$), while mention rank was moderately related to density ($r \approx 0.30$-$0.50$). Antecedent and current sentence position were strongly associated ($r \approx 0.80$) and moderately negatively related to density ($r \approx -0.30$ to $-0.50$). These patterns motivated the retention of representative measures from each theoretical domain rather than the simultaneous inclusion of every available operationalization.
@@ -20,30 +21,30 @@ Feature selection was guided by theoretical relevance, availability at the point
 The final feature set comprised antecedent form (\texttt{aform}), antecedent and current grammatical role (\texttt{arole}, \texttt{rrole}), mention-level turn transition (\texttt{tt\_mention}), speaker role (\texttt{speaker}), word distance (\texttt{wdist}), intervening competition (\texttt{mcomp3}), global and local discourse density (\texttt{mdensity\_a}, \texttt{mdensity\_m}), and antecedent sentence position (\texttt{awo}). Table~\ref{tab:included_features} summarizes their theoretical organization. The same substantive feature set was used in the adjusted and predictive analyses, with estimation-specific preprocessing described below.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Predictors included in the multivariable and predictive models.}
-    \label{tab:included_features}
-    \begin{tabular}{p{3cm}p{3.5cm}p{6.5cm}}
-    \toprule
-    \textbf{Theoretical Dimension} & \textbf{Feature} & \textbf{Empirical and Theoretical Motivation} \\
-    \midrule
-    \textbf{Linguistic Form and Grammatical Role} & \texttt{aform} & Antecedent form continuity or shift (Cramér's V = 0.299) \\
-     & \texttt{arole} & Grammatical role salience (Cramér's V = 0.064) \\
-     & \texttt{rrole} & Grammatical role salience (Cramér's V = 0.12) \\
-    \midrule
-    \textbf{Turn-Taking and Role} & \texttt{tt\_mention} & New turn marking and referential explicitness (Cramér's V = 0.249) \\
-     & \texttt{speaker} & Task-based role asymmetries (presenter vs operator) \\
-    \midrule
-    \textbf{Discourse Distance} & \texttt{wdist} & Word distance between antecedent and referent ($\varepsilon^2 = 0.235$) \\
-    \midrule
-    \textbf{Competition and Discourse Crowding} & \texttt{mcomp3} & Intervening discourse complexity ($\varepsilon^2 = 0.277$) \\
-    \midrule
-    \textbf{Discourse Density}  & \texttt{mdensity\_a} & Global discourse density ($\varepsilon^2 = 0.252$) \\
-     & \texttt{mdensity\_m} & Local discourse density ($\varepsilon^2 = 0.304$) \\
-    \midrule
-    \textbf{Word Order} & \texttt{awo} & Antecedent sentence position ($\varepsilon^2 = 0.088$) \\
-    \bottomrule
-    \end{tabular}
+	\centering
+	\caption{Predictors included in the multivariable and predictive models.}
+	\label{tab:included_features}
+	\begin{tabular}{p{3cm}p{3.5cm}p{6.5cm}}
+		\toprule
+		\textbf{Theoretical Dimension}                & \textbf{Feature}     & \textbf{Empirical and Theoretical Motivation}                           \\
+		\midrule
+		\textbf{Linguistic Form and Grammatical Role} & \texttt{aform}       & Antecedent form continuity or shift (Cramér's V = 0.299)                \\
+		                                              & \texttt{arole}       & Grammatical role salience (Cramér's V = 0.064)                          \\
+		                                              & \texttt{rrole}       & Grammatical role salience (Cramér's V = 0.12)                           \\
+		\midrule
+		\textbf{Turn-Taking and Role}                 & \texttt{tt\_mention} & New turn marking and referential explicitness (Cramér's V = 0.249)      \\
+		                                              & \texttt{speaker}     & Task-based role asymmetries (presenter vs operator)                     \\
+		\midrule
+		\textbf{Discourse Distance}                   & \texttt{wdist}       & Word distance between antecedent and referent ($\varepsilon^2 = 0.235$) \\
+		\midrule
+		\textbf{Competition and Discourse Crowding}   & \texttt{mcomp3}      & Intervening discourse complexity ($\varepsilon^2 = 0.277$)              \\
+		\midrule
+		\textbf{Discourse Density}                    & \texttt{mdensity\_a} & Global discourse density ($\varepsilon^2 = 0.252$)                      \\
+		                                              & \texttt{mdensity\_m} & Local discourse density ($\varepsilon^2 = 0.304$)                       \\
+		\midrule
+		\textbf{Word Order}                           & \texttt{awo}         & Antecedent sentence position ($\varepsilon^2 = 0.088$)                  \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
 \subsection{Hierarchical multinomial analysis}
@@ -57,39 +58,39 @@ We compared two nested specifications. The \emph{prior-context} model included o
 \intex{refselect_par.tex}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Fixed-effect odds ratios (with 95\% credible intervals) from the
-    production-context hierarchical multinomial model, relative to the full-NP reference, for
-    the overt- and zero-pronoun contrasts.}
-    \label{tab:refselect_or}
-    \intab{refselect_or.tex}
+	\centering
+	\caption{Fixed-effect odds ratios (with 95\% credible intervals) from the
+		production-context hierarchical multinomial model, relative to the full-NP reference, for
+		the overt- and zero-pronoun contrasts.}
+	\label{tab:refselect_or}
+	\intab{refselect_or.tex}
 \end{table}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Variance components: posterior SDs of the dialogue, speaker, and referent-chain
-    random intercepts (log-odds scale).}
-    \label{tab:refselect_vc}
-    \intab{refselect_vc.tex}
+	\centering
+	\caption{Variance components: posterior SDs of the dialogue, speaker, and referent-chain
+		random intercepts (log-odds scale).}
+	\label{tab:refselect_vc}
+	\intab{refselect_vc.tex}
 \end{table}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Leave-one-out (LOO) comparison of the prior-context and production-context
-    models.}
-    \label{tab:refselect_loo}
-    \intab{refselect_loo.tex}
+	\centering
+	\caption{Leave-one-out (LOO) comparison of the prior-context and production-context
+		models.}
+	\label{tab:refselect_loo}
+	\intab{refselect_loo.tex}
 \end{table}
 
 Because word distance and intervening competition are conceptually and statistically related, their coefficients are interpreted jointly rather than as pure estimates of independent cognitive processes. Figure~\ref{fig:refselect_pp} therefore presents predicted form probabilities across both dimensions while holding the remaining predictors at typical values. These conditional predictions are more informative than either coefficient considered in isolation.
 
 \begin{figure}[htbp]
-    \centering
-    \infig[width=\linewidth]{refselect_pp_fig.pdf}{Predicted referential-form probabilities}
-    \caption{Predicted referential-form probabilities from the production-context model as
-    word distance and intervening competition vary, with the other predictors held at typical
-    values.}
-    \label{fig:refselect_pp}
+	\centering
+	\infig[width=\linewidth]{refselect_pp_fig.pdf}{Predicted referential-form probabilities}
+	\caption{Predicted referential-form probabilities from the production-context model as
+		word distance and intervening competition vary, with the other predictors held at typical
+		values.}
+	\label{fig:refselect_pp}
 \end{figure}
 
 \subsection{Two-stage and interaction analyses}
@@ -101,19 +102,19 @@ The multinomial model treats the three forms as alternatives within a single cho
 \intex{refselect_stages_par.tex}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Stage~1 - full noun phrase vs.\ pronominal form (overt and zero collapsed):
-    fixed-effect odds ratios (95\% credible intervals) for the pronominal outcome.}
-    \label{tab:refselect_s1}
-    \intab{refselect_s1_or.tex}
+	\centering
+	\caption{Stage~1 - full noun phrase vs.\ pronominal form (overt and zero collapsed):
+		fixed-effect odds ratios (95\% credible intervals) for the pronominal outcome.}
+	\label{tab:refselect_s1}
+	\intab{refselect_s1_or.tex}
 \end{table}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Stage~2 - overt vs.\ zero pronoun, among pronominal mentions only: fixed-effect
-    odds ratios (95\% credible intervals) for the overt outcome.}
-    \label{tab:refselect_s2}
-    \intab{refselect_s2_or.tex}
+	\centering
+	\caption{Stage~2 - overt vs.\ zero pronoun, among pronominal mentions only: fixed-effect
+		odds ratios (95\% credible intervals) for the overt outcome.}
+	\label{tab:refselect_s2}
+	\intab{refselect_s2_or.tex}
 \end{table}
 
 The two-stage results should be interpreted as a diagnostic decomposition rather than evidence that production necessarily follows a fixed serial architecture. Their principal value is to identify predictors whose associations differ between the full-NP/pronominal distinction and the overt/zero distinction.
@@ -125,20 +126,20 @@ We next tested a small, pre-specified set of interactions motivated by the resea
 \intex{refselect_inter_par.tex}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Leave-one-out comparison of the main-effects production model and the model with
-    the pre-specified interactions.}
-    \label{tab:refselect_inter_loo}
-    \intab{refselect_inter_loo.tex}
+	\centering
+	\caption{Leave-one-out comparison of the main-effects production model and the model with
+		the pre-specified interactions.}
+	\label{tab:refselect_inter_loo}
+	\intab{refselect_inter_loo.tex}
 \end{table}
 
 \begin{table}[htbp]
-    \centering
-    \caption{Interaction odds ratios (95\% credible intervals) for the overt- and zero-pronoun
-    contrasts: antecedent role $\times$ position, distance $\times$ competition, and distance
-    $\times$ turn transition.}
-    \label{tab:refselect_inter_or}
-    \intab{refselect_inter_or.tex}
+	\centering
+	\caption{Interaction odds ratios (95\% credible intervals) for the overt- and zero-pronoun
+		contrasts: antecedent role $\times$ position, distance $\times$ competition, and distance
+		$\times$ turn transition.}
+	\label{tab:refselect_inter_or}
+	\intab{refselect_inter_or.tex}
 \end{table}
 
 The interaction analysis is interpreted cautiously: model-level improvement indicates whether the pre-specified terms collectively add predictive information, whereas individual interaction estimates indicate which theoretically proposed dependencies are sufficiently identified by the present data. Wide credible intervals are treated as uncertainty rather than as evidence for the absence of an interaction.
@@ -158,25 +159,25 @@ Categorical predictors were one-hot encoded for the machine-learning models. Eva
 \intex{xgboost_par.tex}
 
 \begin{table}[htbp]
-\centering
-\caption{Predictive performance under dialogue-grouped five-fold cross-validation: XGBoost (with a class-weighted variant) against random-forest, decision-tree, multinomial-logistic, and majority-class baselines.}
-\label{tab:xgboost_metrics}
-\intab{xgboost_metrics.tex}
+	\centering
+	\caption{Predictive performance under dialogue-grouped five-fold cross-validation: XGBoost (with a class-weighted variant) against random-forest, decision-tree, multinomial-logistic, and majority-class baselines.}
+	\label{tab:xgboost_metrics}
+	\intab{xgboost_metrics.tex}
 \end{table}
 
 \begin{figure}[htbp]
-\centering
-% Generated by notebooks/xgboost.ipynb (analysis key: xgboost).
-\infig[width=0.85\linewidth]{model_comparison_fig.pdf}{Model comparison}
-\caption{Accuracy, macro-$F_1$, and Cohen's $\kappa$ for each candidate model under dialogue-grouped five-fold cross-validation.}
-\label{fig:model_comparison}
+	\centering
+	% Generated by notebooks/xgboost.ipynb (analysis key: xgboost).
+	\infig[width=0.85\linewidth]{model_comparison_fig.pdf}{Model comparison}
+	\caption{Accuracy, macro-$F_1$, and Cohen's $\kappa$ for each candidate model under dialogue-grouped five-fold cross-validation.}
+	\label{fig:model_comparison}
 \end{figure}
 
 \begin{table}[h]
-\centering
-\caption{XGBoost confusion matrix (rows: true class; columns: predicted) with per-class recall, from the dialogue-grouped cross-validated out-of-fold predictions.}
-\label{tab:xgboost}
-\intab{xgboost.tex}
+	\centering
+	\caption{XGBoost confusion matrix (rows: true class; columns: predicted) with per-class recall, from the dialogue-grouped cross-validated out-of-fold predictions.}
+	\label{tab:xgboost}
+	\intab{xgboost.tex}
 \end{table}
 
 Table~\ref{tab:xgboost} shows that full noun phrases and zero pronouns were recovered more reliably than overt pronouns. The lower overt-pronoun recall is important because overall accuracy can conceal poor performance on a minority class. The class-weighted analysis therefore provides a complementary assessment of the trade-off between overt-pronoun sensitivity and aggregate predictive performance. Similar performance across nonlinear models should be interpreted as evidence that XGBoost is useful for feature attribution, not necessarily that it is decisively more accurate than the alternatives.
@@ -185,10 +186,10 @@ Table~\ref{tab:xgboost} shows that full noun phrases and zero pronouns were reco
 Feature contributions in the XGBoost model were assessed using SHAP (Shapley additive explanation) values. After one-hot encoding, contributions from dummy variables belonging to the same categorical predictor were aggregated at the parent-feature level, allowing predictors such as \texttt{aform} and \texttt{rrole} to be compared as single theoretical variables. The resulting mean absolute SHAP values ranked intervening competition (\texttt{mcomp3}), global density (\texttt{mdensity\_a}), and word distance (\texttt{wdist}) highest, followed by antecedent form (\texttt{aform}) and current grammatical role (\texttt{rrole}); mention-level turn transition and speaker role contributed less to the fitted predictions.
 
 \begin{figure}[htbp]
-    \centering
-    \infig[width=0.8\linewidth]{xgboost_importance_fig.pdf}{XGBoost feature importance (SHAP)}
-    \caption{XGBoost feature importance (mean $|$SHAP$|$, aggregated by parent feature). Generated by \texttt{notebooks/xgboost.ipynb}.}
-    \label{fig:xgboost_importance}
+	\centering
+	\infig[width=0.8\linewidth]{xgboost_importance_fig.pdf}{XGBoost feature importance (SHAP)}
+	\caption{XGBoost feature importance (mean $|$SHAP$|$, aggregated by parent feature). Generated by \texttt{notebooks/xgboost.ipynb}.}
+	\label{fig:xgboost_importance}
 \end{figure}
 
 \subsection{Analytical synthesis}

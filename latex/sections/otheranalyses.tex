@@ -1,24 +1,25 @@
+%! TeX root = ../cllt.tex
 \section{otheranalyses}
 
 \subsection{The task role of the discourse participants}
-The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \parencite{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context: 
+The dialogs in our dataset originate from an experimental setting where participants collaborate to solve tangram puzzles \parencite{mance-calisir-2018-genis}. In this task, pairs of participants work together to build a target shape by manipulating seven geometric shapes using a computer simulator. The participants are assigned specific roles to simulate natural language production in a goal-oriented context:
 
 The presenter has access to the target shape, provides instructions to operator.
-The operator controls the mouse to manipulate the shapes but cannot see the target shape. 
+The operator controls the mouse to manipulate the shapes but cannot see the target shape.
 
 Given these role differences, we examined the distribution of referring expressions (REs) produced by each participant type.
 
 \begin{figure}[h]
-    \centering
-    \includegraphics[width=\linewidth]{figures/speakerrole.png}
-    \caption{Speaker roles and distribution of referring expression forms}
-    \label{fig:speakerrole}
+	\centering
+	\includegraphics[width=\linewidth]{figures/speakerrole.png}
+	\caption{Speaker roles and distribution of referring expression forms}
+	\label{fig:speakerrole}
 \end{figure}
 
 As seen in the figure, the results show distinct patterns based on participant roles:
 \begin{itemize}
-\item The presenter, whose role involves giving detailed instructions, produced the majority of full noun phrases (51\%). These explicit expressions likely help ensure clarity in describing the target shape and its components. The presenter also used zero pronouns in 33\% of their REs, likely relying on shared context established earlier in the dialog. Overt pronouns accounted for 16\% of their REs, likely for referencing previously mentioned entities.
-\item The operator, whose role is to follow the presenter's instructions and execute them, relied heavily on zero pronouns, which made up 51\% of their REs. This reflects the operator's dependence on the shared understanding established by the presenter's instructions. Full noun phrases accounted for 32\% of their REs, likely used when seeking clarification or confirming specific components of the task. Overt pronouns were used in 17\% of the operator's REs.
+	\item The presenter, whose role involves giving detailed instructions, produced the majority of full noun phrases (51\%). These explicit expressions likely help ensure clarity in describing the target shape and its components. The presenter also used zero pronouns in 33\% of their REs, likely relying on shared context established earlier in the dialog. Overt pronouns accounted for 16\% of their REs, likely for referencing previously mentioned entities.
+	\item The operator, whose role is to follow the presenter's instructions and execute them, relied heavily on zero pronouns, which made up 51\% of their REs. This reflects the operator's dependence on the shared understanding established by the presenter's instructions. Full noun phrases accounted for 32\% of their REs, likely used when seeking clarification or confirming specific components of the task. Overt pronouns were used in 17\% of the operator's REs.
 \end{itemize}
 
 This asymmetry highlights the influence of role-specific tasks on the linguistic forms chosen in communication. The presenter's focus on planning and managing the task necessitates explicit references, while the operator, responding within an established context, relies more on implicit forms like zero pronouns. This difference underscores the interplay between task demands and language production in dialog-based interaction.
@@ -30,62 +31,61 @@ Turn-taking has been shown to shape linguistic choices in real-time conversation
 The distribution of referring expression forms varied systematically as a function of turn-taking at the sentence level (Table~\ref{tab:tt_sentence_rform}). Full noun phrases were more likely to be produced at the beginning of new speaker turns compared to overt and zero pronouns, whereas reduced forms were generally favored in same-turn contexts.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Distribution of referring expression forms (rform) by turn-taking at sentence level (tt\_sentence)}
-    \label{tab:tt_sentence_rform}
-    \begin{tabular}{lccc}
-    \hline
-    \textbf{tt\_sentence} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
-    \hline
-    0 (Same Turn) & 1074 & 319 & 674 \\
-    1 (New Turn)  & 301  & 124 & 304 \\
-    \hline
-    \end{tabular}
+	\centering
+	\caption{Distribution of referring expression forms (rform) by turn-taking at sentence level (tt\_sentence)}
+	\label{tab:tt_sentence_rform}
+	\begin{tabular}{lccc}
+		\hline
+		\textbf{tt\_sentence} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
+		\hline
+		0 (Same Turn)         & 1074             & 319                    & 674                   \\
+		1 (New Turn)          & 301              & 124                    & 304                   \\
+		\hline
+	\end{tabular}
 \end{table}
-    
+
 A chi-square test of independence confirmed that this association was statistically significant, $\chi^2$(2) = 26.06, $p$ < .05. Although the effect size, as indicated by Cramer's V ($V$ = 0.097), was small, the pattern suggests that turn transitions increase the likelihood of using more explicit referring expressions. These findings are consistent with discourse continuity accounts, which propose that speakers tend to use full noun phrases at turn boundaries to re-establish referent identity, while reduced forms such as overt and zero pronouns are preferred in contexts where referential continuity is maintained within the same turn.
 
 \subsubsection{Turn-Taking at Mention Level}
 The distribution of referring expression forms showed a strong association with turn-taking at the mention level (Table~\ref{tab:tt_mention_rform}). Full noun phrases were markedly more frequent when the referential mention occurred at a new speaker turn (589 out of 1375 full NPs), whereas overt and zero pronouns were strongly associated with same-turn contexts. Specifically, overt pronouns exhibited a strong preference for same-turn production (369 out of 443 occurrences), while zero pronouns also occurred predominantly within the same turn (768 out of 978 occurrences).
 
 \begin{table}[htbp]
-    \centering
-    \caption{Distribution of referring expression forms (rform) by turn-taking at mention level (tt\_mention)}
-    \label{tab:tt_mention_rform}
-    \begin{tabular}{lccc}
-    \hline
-    \textbf{tt\_mention} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
-    \hline
-    0 (Same Turn) & 786 & 369 & 768 \\
-    1 (New Turn)  & 589 & 74  & 210 \\
-    \hline
-    \end{tabular}  
+	\centering
+	\caption{Distribution of referring expression forms (rform) by turn-taking at mention level (tt\_mention)}
+	\label{tab:tt_mention_rform}
+	\begin{tabular}{lccc}
+		\hline
+		\textbf{tt\_mention} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
+		\hline
+		0 (Same Turn)        & 786              & 369                    & 768                   \\
+		1 (New Turn)         & 589              & 74                     & 210                   \\
+		\hline
+	\end{tabular}
 \end{table}
-    
+
 A chi-square test of independence confirmed that this relationship was statistically significant, $\chi^2$(2) = 173.14, $p$ < .05. The effect size, as indicated by Cramer's V ($V$ = 0.249), was small-to-moderate but notably larger than that observed at the sentence level. This suggests that turn transitions at the point of mention has a stronger influence on referential form choice. Full noun phrases are more likely to be used when a new turn is initiated, presumably to facilitate referent identification across speaker boundaries. By contrast, overt and zero pronouns are favored when discourse continuity is maintained within the same speaker turn.
 
-\subsection{The Linguistic form of the antecedent \texttt{aform}} 
+\subsection{The Linguistic form of the antecedent \texttt{aform}}
 We analyzed the relationship between \texttt{aform} (full noun phrases, overt pronouns, and zero pronouns)  and the \texttt{rform} (full noun phrases, overt pronouns, and zero pronouns).
 
 \begin{table}[ht]
-    \centering
-    \caption{Cross-tabulation of Antecedent Form (\texttt{\texttt{aform}}) and Referring Expression Form (\texttt{\texttt{rform}})}
-    \label{tab:aform_rform} 
-    \begin{tabular}{lrrr}
-    \toprule
-    \textbf{Antecedent Form} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
-    \midrule
-    Full NP    & 1033 & 167 & 322 \\
-    Overt Pronoun & 109 & 114 & 172 \\
-    Zero Pronoun  & 233 & 162 & 484 \\
-    \bottomrule
-    \end{tabular}     
+	\centering
+	\caption{Cross-tabulation of Antecedent Form (\texttt{\texttt{aform}}) and Referring Expression Form (\texttt{\texttt{rform}})}
+	\label{tab:aform_rform}
+	\begin{tabular}{lrrr}
+		\toprule
+		\textbf{Antecedent Form} & \textbf{Full NP} & \textbf{Overt Pronoun} & \textbf{Zero Pronoun} \\
+		\midrule
+		Full NP                  & 1033             & 167                    & 322                   \\
+		Overt Pronoun            & 109              & 114                    & 172                   \\
+		Zero Pronoun             & 233              & 162                    & 484                   \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
-Table~\ref{tab:aform_rform} shows the distribution of referring expression forms as a function of antecedent form. When the antecedent was a full noun phrase, the referent was also most likely to be realized as a full noun phrase (1033 instances), although a notable number of cases shifted to zero pronouns (322 instances). When the antecedent was an overt pronoun, mentions were more evenly distributed across full noun phrases (109 instances), overt pronouns (114 instances), and zero pronouns (172 instances). Similarly, antecedents that were zero pronouns often led to full noun phrase referents (233 instances) or remained as zero pronouns (484 instances). Overall, while there is a tendency for form continuity between antecedents and referring expressions, shifts — especially toward zero pronouns — were frequent, suggesting flexible referential strategies in discourse.    
+Table~\ref{tab:aform_rform} shows the distribution of referring expression forms as a function of antecedent form. When the antecedent was a full noun phrase, the referent was also most likely to be realized as a full noun phrase (1033 instances), although a notable number of cases shifted to zero pronouns (322 instances). When the antecedent was an overt pronoun, mentions were more evenly distributed across full noun phrases (109 instances), overt pronouns (114 instances), and zero pronouns (172 instances). Similarly, antecedents that were zero pronouns often led to full noun phrase referents (233 instances) or remained as zero pronouns (484 instances). Overall, while there is a tendency for form continuity between antecedents and referring expressions, shifts — especially toward zero pronouns — were frequent, suggesting flexible referential strategies in discourse.
 
 A Pearson's Chi-squared test revealed a highly significant association between antecedent form (\texttt{aform}) and referring expression form (\texttt{rform}), $\chi^2$(4) = 498.96, p < .05. The strength of the association was close to moderate (Cramér's V = 0.299; Contingency Coefficient = 0.389), indicating that the form of the antecedent plays a meaningful role in shaping the form of subsequent referring expressions, with both form continuity and form shifts being characteristic features of discourse reference patterns.
-
 
 \subsection{Sentential position}
 Another related factor influencing the referential form is the syntactic position of the  referring expressions within the sentence. In languages with flexible word order, earlier sentence positions often correlate with greater syntactic prominence and discourse accessibility due to information structure, which may in turn influence how referents are later encoded. To investigate this, we examined the relationship between the word order of antecedent and anaphor (encoded as a normalized score ranging from 0 for sentence-initial to 1 for sentence-final positions) and the form of the referring expression (full noun phrases, overt pronouns, and zero pronouns). This analysis aims to find out whether referential form vary according to syntactic postistion in line with status-based theories of reference production.
@@ -96,18 +96,18 @@ To explore how word order of antecedents affects the choice of referential form 
 The table \ref{tab:awo_rform} summarizes how the antecedent's position (scaled between 0 for sentence-initial and 1 for sentence-final) varies by referring expression form. Full noun phrases (\texttt{fullnp}) had the highest mean \texttt{awo} (M = 0.39), indicating they are more likely to refer back to later-occurring antecedents. Overt pronouns (\texttt{overt}) had a moderate mean (M = 0.29), while zero pronouns (\texttt{zero}) were associated with antecedents in the earliest positions (M = 0.21). The increasing skewness from full NPs (0.20) to zero pronouns (1.13) further reflects that zero pronouns overwhelmingly refer to antecedents in sentence-initial positions. These trends suggest that reduced forms prefer antecedents that appear earlier and are likely more prominent in the sentence structure.
 
 \begin{table}[ht]
-    \centering
-    \caption{Descriptive statistics for antecedent word order (\texttt{awo}) by referring expression form (\texttt{rform})}
-    \label{tab:awo_rform}
-    \begin{tabular}{lrrrrrrrrr}
-    \toprule
-    \textbf{rform} & \textbf{n} & \textbf{Mean} & \textbf{SD} & \textbf{Med} & \textbf{Min} & \textbf{Max} & \textbf{Skew} & \textbf{Kurt} & \textbf{SE} \\
-    \midrule
-    fullnp & 1375 & 0.39 & 0.29 & 0.38 & 0.00 & 0.96 & 0.20  & $-1.10$ & 0.01 \\
-    overt  & 443  & 0.29 & 0.28 & 0.23 & 0.00 & 0.97 & 0.72  & $-0.58$ & 0.01 \\
-    zero   & 978  & 0.21 & 0.27 & 0.08 & 0.00 & 0.98 & 1.13  & 0.12    & 0.01 \\
-    \bottomrule
-    \end{tabular}  
+	\centering
+	\caption{Descriptive statistics for antecedent word order (\texttt{awo}) by referring expression form (\texttt{rform})}
+	\label{tab:awo_rform}
+	\begin{tabular}{lrrrrrrrrr}
+		\toprule
+		\textbf{rform} & \textbf{n} & \textbf{Mean} & \textbf{SD} & \textbf{Med} & \textbf{Min} & \textbf{Max} & \textbf{Skew} & \textbf{Kurt} & \textbf{SE} \\
+		\midrule
+		fullnp         & 1375       & 0.39          & 0.29        & 0.38         & 0.00         & 0.96         & 0.20          & $-1.10$       & 0.01        \\
+		overt          & 443        & 0.29          & 0.28        & 0.23         & 0.00         & 0.97         & 0.72          & $-0.58$       & 0.01        \\
+		zero           & 978        & 0.21          & 0.27        & 0.08         & 0.00         & 0.98         & 1.13          & 0.12          & 0.01        \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
 %The analysis of antecedent word order (\texttt{awo}) revealed clear patterns associated with referring expression form (\texttt{rform}). Descriptive statistics indicated that full noun phrases were more likely to occur in later portions of the sentence (mean = 0.39), whereas overt pronouns (mean = 0.29) and particularly zero pronouns (mean = 0.21) were produced earlier in the sentence on average. This trend was also evident in the boxplots and distribution plots, where zero pronouns exhibited a strong left-skew towards sentence-initial positions.
@@ -115,10 +115,10 @@ The table \ref{tab:awo_rform} summarizes how the antecedent's position (scaled b
 Figure~\ref{fig:rform_awo} provides a detailed visualization showing that  referring expression forms varies systematically across antecedent word order. Full noun phrases \texttt{fullnp} tend to occur later in the sentence. The median value for full NPs is approximately 0.40, which suggests that they are frequently produced after the sentence-initial part. The relatively wide interquartile range (IQR) indicates that full NPs are quite flexible and can appear across various sentence positions, though they show a tendency towards later slots. Overt pronouns \texttt{overt} have a lower median value (about 0.23) and a narrower spread compared to full NPs. This suggests that overt pronouns are more likely to appear towards the earlier half of the sentence, though they are still distributed across various positions. Their range and spread are moderate. Zero pronouns \texttt{zero} are clearly the most skewed towards the beginning of the sentence. The median is very low (around 0.08), and the IQR and lower whisker indicate that the majority of zero pronouns appear very early, often at the start of the sentence. There are some outliers in higher sentence positions, but the general pattern indicates a preference for sentence-initial use.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/rform_awo.png}
-    \caption{Distribution of referring expression forms across antecedent positions}
-    \label{fig:rform_awo}
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/rform_awo.png}
+	\caption{Distribution of referring expression forms across antecedent positions}
+	\label{fig:rform_awo}
 \end{figure}
 
 A Kruskal-Wallis test confirmed that the differences among referring forms were statistically significant, $\chi^2(2) = 245.17$, $p < .05$, with an epsilon squared ($\varepsilon^2 = 0.088$) indicating a moderate effect size. Post-hoc pairwise comparisons with Bonferroni correction revealed that full noun phrases were significantly later in the sentence than overt pronouns ($Z = 6.64$, $p < .05$) and zero pronouns ($Z = 15.56$, $p < .05$). Additionally, overt pronouns appeared later than zero pronouns ($Z = 5.03$, $p < .05$), though this difference was comparatively smaller.
@@ -129,27 +129,27 @@ Taken together, these findings indicate that word order systematically affects r
 To further explore how referring expression form \texttt{rform} interacts with word order, we analyzed the distribution of forms of referring expressions along the sentence structure using the word order of expression \texttt{rwo} itself. This measure captures the linear position of a mention within the sentence, enabling us to assess whether different forms (i.e. \texttt{fullnp}, \texttt{overt}, and \texttt{zero}) exhibit systematic tendencies towards earlier or later positions.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Descriptive Statistics of Word Order \texttt{rwo} by Referring Expression Form \texttt{rform}}
-    \label{tab:rwo_rform}
-    \begin{tabular}{lcccccccc}
-    \hline
-    \textbf{rform} & \textbf{n} & \textbf{Mean} & \textbf{SD} & \textbf{Med} & \textbf{Min} & \textbf{Max} & \textbf{Skew} & \textbf{Kurt} \\
-    \hline
-    fullnp & 1375 & 0.26 & 0.20 & 0.22 & 0.00 & 0.90 & 0.72 & -0.24 \\
-    overt  & 443  & 0.27 & 0.28 & 0.17 & 0.00 & 0.97 & 1.05 & -0.10 \\
-    zero   & 978  & 0.13 & 0.24 & 0.00 & 0.00 & 0.97 & 1.79 & 2.17 \\
-    \hline
-    \end{tabular}
+	\centering
+	\caption{Descriptive Statistics of Word Order \texttt{rwo} by Referring Expression Form \texttt{rform}}
+	\label{tab:rwo_rform}
+	\begin{tabular}{lcccccccc}
+		\hline
+		\textbf{rform} & \textbf{n} & \textbf{Mean} & \textbf{SD} & \textbf{Med} & \textbf{Min} & \textbf{Max} & \textbf{Skew} & \textbf{Kurt} \\
+		\hline
+		fullnp         & 1375       & 0.26          & 0.20        & 0.22         & 0.00         & 0.90         & 0.72          & -0.24         \\
+		overt          & 443        & 0.27          & 0.28        & 0.17         & 0.00         & 0.97         & 1.05          & -0.10         \\
+		zero           & 978        & 0.13          & 0.24        & 0.00         & 0.00         & 0.97         & 1.79          & 2.17          \\
+		\hline
+	\end{tabular}
 \end{table}
 
 The descriptive statistics reveal distinct patterns across referring expression forms regarding their word order positions. Full noun phrases (fullnp) exhibit a moderate mean word order position (M = 0.26) and relatively low variability (SD = 0.20), suggesting they tend to occur towards earlier-to-mid positions in the sentence but still with some spread. The skewness (0.72) indicates a slight tendency towards earlier positions, but not extreme. Overt pronouns (overt) have a similar mean (M = 0.27) but higher variability (SD = 0.28) and higher skewness (1.05). This implies that while their average position is also early-to-mid, they are more often positioned early, and there is a stronger skew towards the sentence-initial part. Zero pronouns (zero) display the lowest mean (M = 0.13) and a very strong positive skew (1.79), alongside leptokurtic distribution (Kurtosis = 2.17). This indicates that zero pronouns overwhelmingly occur at the very beginning of the sentence (many zeros at 0), with few exceptions scattered towards later positions.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.7\textwidth]{figures/rform_rwo.png}
-    \caption{Distribution of referring expression forms across referring expression positions}
-    \label{fig:rform_rwo}
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/rform_rwo.png}
+	\caption{Distribution of referring expression forms across referring expression positions}
+	\label{fig:rform_rwo}
 \end{figure}
 
 Figure~\ref{fig:rform_rwo} displays the distribution of referential word order positions (rwo) for different referring expression forms (rform), including full noun phrases (fullnp), overt pronouns (overt), and zero pronouns (zero). Overall, zero pronouns are strongly associated with early positions in the word order. This is indicated by their lower median and compact interquartile range near the bottom of the scale, despite having several outliers extending to higher positions. This suggests that zero pronouns mostly occur in initial or early sentence positions but occasionally also appear later. Overt pronouns, in contrast, exhibit a slightly higher median rwo and a wider spread than zero pronouns, reflecting their more flexible distribution across the sentence. However, they still lean towards earlier positions overall. Full noun phrases display the widest spread and a higher median compared to both zero and overt pronouns. This pattern indicates that full NPs are more likely to occur later in the word order, while also showing variability in their placement.
