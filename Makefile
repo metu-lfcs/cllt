@@ -14,4 +14,3 @@ brew:
 
 setup: brew
 	ENV_NAME=$(ENV_NAME) ENV_FILE=$(ENV_FILE) ./scripts/bootstrap.sh
-

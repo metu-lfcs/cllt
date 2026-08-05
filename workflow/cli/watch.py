@@ -20,7 +20,7 @@ def run_latexmk(root: Path, tex_file: Path, texdir: Path, outdir: Path):
                 [
                     "latexmk",
                     "-pvc",
-                    "-pdf",
+                    "-lualatex",
                     "-interaction=nonstopmode",
                     "-halt-on-error",
                     "-outdir=" + str(outdir),

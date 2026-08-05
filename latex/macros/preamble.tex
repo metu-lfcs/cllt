@@ -1,0 +1,48 @@
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{microtype}
+\usepackage{linguex}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{csquotes}
+
+%% bibliography and citations
+\usepackage[useprefix=true, style=apa, sortcites=false,
+	sorting=nyt, uniquename=false, uniquelist=false, backend=biber,
+	hyperref=true]{biblatex}
+\addbibresource{bib/references.bib}
+
+%% collaboration
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks,
+	linkcolor={blue!80!black},
+	citecolor={blue!80!black},
+	urlcolor={blue!80!black}
+}
+
+\usepackage[colorinlistoftodos,
+	prependcaption,
+	textsize=tiny,
+	backgroundcolor=gray!40,
+	textwidth=120pt]{todonotes}
+
+% required for jason2tex
+\usepackage{pdftexcmds}
+\makeatletter
+\providecommand\pdfstrcmp[2]{\pdf@strcmp{#1}{#2}}
+\makeatother
+\InputIfFileExists{macros/artifacts.tex}{}{}
+\InputIfFileExists{macros/generated/vars.tex}{}{}
+
+\newcommand{\posscite}[1]{\citeauthor{#1}'s~(\citeyear{#1})}
+\newcommand{\citep}{\parencite}
+\newcommand{\citet}{\textcite}
+\newcommand{\feature}[1]{\textsf{#1}}
+\newcommand{\term}[1]{\textbf{#1}}

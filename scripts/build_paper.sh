@@ -9,7 +9,7 @@ LOG="${LATEX_DIR}/${OUTDIR}/latexmk.log"
 run_latexmk () {
   ( cd "$LATEX_DIR" &&
     mkdir -p "$OUTDIR" &&
-    latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$OUTDIR" "$MAIN_TEX"
+    latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir="$OUTDIR" "$MAIN_TEX"
   ) >"$LOG" 2>&1
 }
 
@@ -21,7 +21,7 @@ fi
 if grep -qE '/var/folders/.*/par-|PAR::Packer|Biber/Internals\.pm' "$LOG"; then
   rm -rf "$(biber --cache)"
   # after cache clear, force a more thorough rebuild
-  ( cd "$LATEX_DIR" && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$OUTDIR" -gg "$MAIN_TEX" ) >>"$LOG" 2>&1
+  ( cd "$LATEX_DIR" && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir="$OUTDIR" -gg "$MAIN_TEX" ) >>"$LOG" 2>&1
   exit 0
 fi
 
