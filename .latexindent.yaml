@@ -4,4 +4,49 @@ modifyLineBreaks:
   oneSentencePerLine:
     manipulateSentences: 1
     removeSentenceLineBreaks: 0
-  condenseMultipleBlankLinesInto: 1
+  # commands:
+  #   footnote:
+  #     CommandStartsOnOwnLine: 1
+  # mandatoryArguments:
+  #   footnote:
+  #     RCuBFinishesWithLineBreak: 1
+
+fineTuning:
+  modifyLineBreaks:
+    betterFullStop: |-
+      (?x)
+      (?:
+        \.\)
+        (?!\h*[a-z])
+      )
+      |
+      (?:
+        (?<!
+          (?:
+            (?:[eE]\.[gG])
+            |
+            (?:[iI]\.[eE])
+            |
+            (?:etc)
+            |
+            (?:[wW]\.[rR]\.[tT])
+            |
+            (?:\[) # <-- added
+          )
+        )
+        \.
+        (?!
+          (?:
+            [a-zA-Z0-9-~,]
+            |
+            \),
+            |
+            \)\.
+            |
+            %      # <-- added
+            |
+            \\     # <-- added
+          )
+        )
+      )
+
