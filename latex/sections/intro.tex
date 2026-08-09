@@ -1,3 +1,4 @@
+%! TeX root = ../cllt.tex
 \section{Introduction and Motivation}
 
 \paragraph{General intro}
@@ -81,20 +82,19 @@ The study makes three principal contributions.
 \medskip\noindent
 \paragraph{Terminology}
 Some notes on our terminology are in order.
-We use reference to denote the act by which a speaker directs attention to an entity.
-A discourse entity is an participant, object, or other representational unit which emerges in the discourse, and the entity associated with a particular mention is its referent.
-A referring expression is an overt linguistic form used to refer to such an entity, including a lexical noun phrase or an overt pronoun.
-The broader term mention refers to an annotated occurrence associated with a discourse entity.
+We name the act by which a speaker uses a linguistic expression that denotes an entity \term{reference}.
+The object targeted by a reference act is the \term{referent}.
+We use \term{referent}, \term{entity} and \term{target} interchangeably.
+We use the term \term{mention} to denote the linguistic object used to refer to a referent. Mentions can be overt or phonologically null.
 In the present work, mentions include not only overt referring expressions but also referential information realized through agreement morphology and licensed zero arguments.
-We therefore use mention as the annotation-level category encompassing the different overt and non-overt forms examined in the study.
-Referential form denotes the realization of a mention as a full noun phrase, an overt pronoun, or a null expression.
-Two mentions are coreferential when they refer to the same discourse entity.
-The ordered set of mentions associated with one entity constitutes a coreference chain.
-A mention is anaphoric when its referent has already been introduced in the preceding discourse.
-For each anaphoric mention, we identify the most recent preceding mention in the same coreference chain.
-We refer to this operationally selected mention as the previous coreferential mention or, where needed for consistency with the feature names, the antecedent.
-Each observation in the referential-choice analyses corresponds to one anaphoric mention, its previous coreferential mention, and the grammatical, discourse, and interactional properties associated with the current mention, the previous mention, and their intervening context.Initial mentions, which have no preceding coreferential mention, are excluded from analyses requiring antecedent-based predictors.
-\todo{return to terminology}
+The term \term{referential form} denotes the realization of a mention as a full noun phrase, an overt pronoun, or a null expression.
+Two mentions are \term{coreferential} when they target the same referent.
+We use the terms \term{antecedent} and \term{precedent} to talk about coreferential mentions temporally ordered.
+The ordered sequence of mentions targeting an individual entity constitutes a \term{coreference chain}.
+A mention is \term{anaphoric} if it is involved in a coreference relation with an antecedent.
+Our unit of observation is a pair of coreferential mentions, where we use \term{anaphor} and \term{antecedent} when we need to distinguish between their exact roles in the coreference relation.
+Each observation in the referential-choice analyses corresponds to one anaphoric mention, its previous coreferential mention, and the grammatical, discourse, and interactional properties associated with the current mention, the previous mention, and their intervening context.
+Initial mentions, which have no preceding coreferential mention, are excluded from analyses requiring antecedent-based predictors.
 
 \medskip\noindent
 \paragraph{Organization}

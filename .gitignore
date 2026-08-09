@@ -5,6 +5,7 @@ latex/.build/cllt.pdf
 latex/.artifacts.manifest
 tmp/*
 runs/*
+indent.log
 
 
 workflow.egg-info/
