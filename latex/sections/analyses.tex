@@ -12,11 +12,12 @@ The multivariable models in \S\ref{sc:model} provide the analyses adjusted to th
 
 \subsection{Analytic sample and unit of analysis}
 
-The unit of analysis is a single referential mention paired with its most recent coreferential antecedent.
+The unit of analysis is a pair of coreferential mentions named \term{antecedent} and \term{reference} (see \pageref{pg:terminology} for our terminology).
 The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential mentions across 60 dialogues.
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
 We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
+The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{Faruk approve}
 The analytic sample comprised \vars[n_fullnp] full noun phrases (\feature{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\feature{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\feature{zero}; \vars[pct_zero]\%).
 
 \subsection{Unadjusted associations with referential form}
@@ -37,33 +38,21 @@ are provided in Appendix~\ref{app:bivariate-details}.
 \subsubsection{Interactional context}
 \label{sec:bivariate-interaction}
 
-The task distinguished between \term{presenters}, who could see the target configuration of the Tangram shape, and \term{operators}, who manipulated the pieces \parencite{mance-calisir-2018-genis}.
-Referential-form distributions differed across these roles (Table~\ref{tab:speaker}): presenters produced proportionally more full noun phrases, whereas operators produced proportionally more zero pronouns.
-This association was descriptive of the task-role asymmetry and is evaluated jointly with the other predictors in \S\ref{sc:model}.
+The collaborative Tangram task (\S\ref{sc:task}), the source of our corpus, distinguished between a \term{presenter}, who sees the goal Tangram figure, and an \term{operator}, who manipulates the individual pieces to build the goal figure under the instructions of the presenter \parencite{mance-calisir-2018-genis}.
+Referential form distributions, given in Table~\ref{tab:speaker}, differed across these roles: Presenters produced proportionally more full noun phrases (\feature{fullnp}), whereas operators produced proportionally more zero pronouns (\feature{zero}).
+This association was descriptive of the task-role asymmetry and is evaluated jointly with other predictors in \S\ref{sc:model}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Distribution of referring-expression forms (\feature{rform}) by speaker
-    role (\feature{speaker}); cells show counts with within-role percentages.}
+  \caption{Distribution of referential forms (\feature{rform}) by speaker role (\feature{speaker}); cells show counts with within-role percentages.}
   \label{tab:speaker}
   \intab{speaker.tex}
 \end{table}
 
-Turn-taking was operationalized at the sentence and mention levels
-\parencite{sacks-etal-1974-simplest}.
-Both measures were associated with referential
-form, but the mention-level measure showed the larger association
-(Table~\ref{tab:tt_summary}; Cram\'er's
-$V=\vars[tt_mention_cramers_v]$, compared with
-$V=\vars[tt_sentence_cramers_v]$ for the sentence-level measure).
-At the mention
-level, full noun phrases were more frequent when the antecedent and current mention
-were produced by different speakers, whereas overt and zero pronouns were more
-frequent when both mentions were produced by the same speaker
-(Table~\ref{tab:tt_mention_rform}).
-The sentence-level distribution was weaker and did
-not reproduce the mention-level pattern in the same form; its full cross-tabulation is
-reported in Appendix~\ref{app:bivariate-details}.
+Turn-taking was operationalized at the sentence and mention levels \parencite{sacks-etal-1974-simplest}.
+Both measures were associated with referential form, but the mention-level measure showed the larger association (Table~\ref{tab:tt_summary}; Cram\'er's $V=\vars[tt_mention_cramers_v]$, compared with $V=\vars[tt_sentence_cramers_v]$ for the sentence-level measure).
+At the mention level, full noun phrases were more frequent when the antecedent and current mention were produced by different speakers (turn taking), whereas overt and zero pronouns were more frequent when both mentions were produced by the same speaker (no turn taking, Table~\ref{tab:tt_mention_rform}).
+The sentence-level distribution was weaker and did not reproduce the mention-level pattern in the same form; its full cross-tabulation is reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering
@@ -75,9 +64,7 @@ reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Distribution of referring-expression forms (\feature{rform}) by
-    mention-level turn transition (\feature{tt\_mention}); cells show counts with
-    within-context percentages.}
+  \caption{Distribution of referential form (\feature{rform}) by mention-level turn transition (\feature{tt\_mention}); cells show counts with within-context percentages.}
   \label{tab:tt_mention_rform}
   \intab{turntaking_mention.tex}
 \end{table}
@@ -85,25 +72,19 @@ reported in Appendix~\ref{app:bivariate-details}.
 \subsubsection{Form continuity and grammatical configuration}
 \label{sec:bivariate-grammar}
 
-Table~\ref{tab:grammrole_summary} summarizes the associations of antecedent
-grammatical role (\feature{arole}), current mention role (\feature{rrole}), and antecedent
-form (\feature{aform}) with referential form.
-Antecedent role showed a very weak
-association (Cram\'er's $V=\vars[arole_cramers_v]$).
-Current mention role showed a
-larger, though still weak, association
-($V=\vars[rrole_cramers_v]$).
-Because \feature{rrole} is a property of the expression
-being produced rather than of the preceding discourse, its additional contribution is
-assessed in \S\ref{sc:model} by comparing a prior-context model with a full
-production-context model.
+Table~\ref{tab:grammrole_summary} summarizes the associations of antecedent grammatical role (\feature{arole}), reference role (\feature{rrole}), and antecedent form (\feature{aform}) with referential form (\feature{rform}).\todo{En sonda bahsettigimiz rform dimi?
+  Bu kisim biraz karisik geldi bana.
+}
+Antecedent role showed a very weak association (Cram\'er's $V=\vars[arole_cramers_v]$).
+Reference role showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
+Because \feature{rrole} is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model.\todo{page or section ref}
 
 Antecedent form produced the clearest categorical differentiation.
-The cross-tabulation
-showed form continuity across successive mentions: full noun phrases, overt pronouns,
-and zero pronouns were each overrepresented following antecedents of the same form.
-This is a marginal pattern and does not establish whether antecedent form remains
-informative after the grammatical and discourse predictors are controlled.
+The cross-tabulation showed form continuity across successive mentions: full noun phrases, overt pronouns, and zero pronouns were each overrepresented following antecedents of the same form.
+This is a marginal pattern and does not establish whether antecedent form remains informative after the grammatical and discourse predictors are controlled.
+We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
+  If yes put a link here.
+}
 
 \begin{table}[htbp]
   \centering
@@ -116,17 +97,10 @@ informative after the grammatical and discourse predictors are controlled.
 \subsubsection{Distance, discourse density, and competition}
 \label{sec:bivariate-discourse}
 
-Referential form differed across both sentence distance (\feature{sdist}) and word
-distance (\feature{wdist}) (Table~\ref{tab:distance_kw}).
-Full noun phrases occurred at
-greater antecedent-mention distances than the pronominal forms.
-The two measures
-showed closely corresponding distributions, with effect sizes of
-$\varepsilon^2=\vars[sdist_eps2]$ and
-$\varepsilon^2=\vars[wdist_eps2]$, respectively.
-Word distance is emphasized in the
-multivariable models, while the complete descriptive results for both measures are
-reported in Appendix~\ref{app:bivariate-details}.
+Referential form (\feature{rform}) differed across both sentence distance (\feature{sdist}) and word distance (\feature{wdist}) between the reference and the antecedent (Table~\ref{tab:distance_kw}).
+Full noun phrases occurred at greater antecedent-reference distances than the pronominal forms.
+The two measures showed closely corresponding distributions, with effect sizes of $\varepsilon^2=\vars[sdist_eps2]$ and $\varepsilon^2=\vars[wdist_eps2]$, respectively.
+Word distance is emphasized in the multivariable models, while the complete descriptive results for both measures are reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering
@@ -137,6 +111,7 @@ reported in Appendix~\ref{app:bivariate-details}.
   \intab{distance_kw.tex}
 \end{table}
 
+We use four density measures to capture the concept of discourse topicality (\S\ref{sc:disctop}).
 Four measures captured global and local discourse density
 (Table~\ref{tab:density_kw}).
 The mention-based and sentence-based global measures

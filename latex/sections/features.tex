@@ -202,6 +202,7 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 \todo{we need to look at the independence of the accessiblity and sentence position relation from grammatical role. \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
 
 \subsubsection{Discourse Topicality}
+\label{sc:disctop}
 
 We saw above that cross-linguistic evidence shows how sentence topicality affects referential form, possibly at times overriding the effect of grammatical role.
 Discourse topicality, on the other hand, is rather associated with frequency (or likelihood) of re-mention.
@@ -268,20 +269,18 @@ between the anaphor and the antecedent.
 }
 \todo{Did we look at a competition metric that counts the number of mentions to other entities since the last mention of the referent under discussion?}
 
-\subsection{Turn taking}
+\subsection{Contextual interaction}
 
-The dialogical nature of our data allows us to explore the effects of
-turn-taking on referential choice.
-We distinguish between two types of
-turn-taking:
+The dialogical nature of our data allows us to explore the effects of asymmetric speaker roles (e.g.\ one participant instructing the other) and turn-taking on referential choice.
+We distinguish between two types of turn-taking \parencite{sacks-etal-1974-simplest}:
 
 \ex.
 \a.
-Sentence based turn taking: the host sentence of the reference and the previous sentence is uttered by different parties.
+Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the reference and the previous sentence is uttered by different parties.
 \b.
-Mention based turn taking: when the reference and antecedent are uttered by different participants.
+Mention level turn-taking (\feature{tt\_mention}): when the reference and antecedent are uttered by different participants.
 
-We not only investigate the effect of turn taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of the antecedent.
+We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of the antecedent.
 
 \todo{Simdilik word order'a girmedik. \cite[340]{vogels-etal-2019-accessibility} provides references for the salience word-order relation: the more salient an entity is, more likely it is to come early in its host sentence.
   They also give references for animacy-word-order, information structure-word-order relations.
