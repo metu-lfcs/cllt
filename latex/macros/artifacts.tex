@@ -7,16 +7,22 @@
 \newcommand{\figpath}[1]{figures/#1}
 \newcommand{\texpath}[1]{tex/#1}
 
-% \intab[Label]{name.tex}  -> inputs tables/name.tex if it exists
-\newcommand{\intab}[2][]{%
-  \InputIfFileExists{\tblpath{#2}}{}{%
-    \typeout{WARNING: missing table artifact: \tblpath{#2}}%
-    \if\relax\detokenize{#1}\relax\else
-      \par\noindent\fbox{Missing table: #1}\par
-    \fi
+% % \intab[Label]{name.tex}  -> inputs tables/name.tex if it exists
+% \newcommand{\intab}[2][]{%
+%   \InputIfFileExists{\tblpath{#2}}{}{%
+%     \typeout{WARNING: missing table artifact: \tblpath{#2}}%
+%     \if\relax\detokenize{#1}\relax\else
+%       \par\noindent\fbox{Missing table: #1}\par
+%     \fi
+%   }%
+% }
+
+\newcommand{\intab}[1]{%
+  \InputIfFileExists{\tblpath{#1}}{}{%
+    \typeout{WARNING: missing table artifact: \tblpath{#1}}%
+    \par\noindent\fbox{Missing table: #1}\par
   }%
 }
-
 
 % \intex[Label]{name.tex}  -> inputs tex/name.tex if it exists
 \newcommand{\intex}[2][]{%
@@ -27,7 +33,6 @@
     \fi
   }%
 }
-
 
 % \infig[<includegraphics opts>]{name.pdf}{Label} -> includes figures/name.pdf if it exists
 \newcommand{\infig}[3][]{%
