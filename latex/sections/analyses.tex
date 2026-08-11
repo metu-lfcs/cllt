@@ -94,7 +94,7 @@ We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
   \intab{grammrole_summary.tex}
 \end{table}
 
-\subsubsection{Distance, discourse density, and competition}
+\subsubsection{Distance, discourse topicality, and competition}
 \label{sec:bivariate-discourse}
 
 Referential form (\feature{rform}) differed across both sentence distance (\feature{sdist}) and word distance (\feature{wdist}) between the reference and the antecedent (Table~\ref{tab:distance_kw}).
@@ -111,26 +111,16 @@ Word distance is emphasized in the multivariable models, while the complete desc
   \intab{distance_kw.tex}
 \end{table}
 
-We use four density measures to capture the concept of discourse topicality (\S\ref{sc:disctop}).
-Four measures captured global and local discourse density
-(Table~\ref{tab:density_kw}).
-The mention-based and sentence-based global measures
-(\feature{mdensity\_a} and \feature{mdensity\_as}) showed the same broad pattern: full
-noun phrases occurred at lower density than overt and zero pronouns, while the two
-pronominal forms did not differ reliably.
-The local measures
-(\feature{mdensity\_m} and \feature{mdensity\_s}) produced larger differentiation.
-For
-\feature{mdensity\_m}, zero pronouns occurred in the densest contexts, overt pronouns
-were intermediate, and full noun phrases occurred in the least dense contexts.
-Of the
-four measures, \feature{mdensity\_m} had the largest effect
-($\varepsilon^2=\vars[mdensity_m_eps2]$), followed by the closely corresponding
-sentence-based local measure
-($\varepsilon^2=\vars[mdensity_s_eps2]$).
-The global effect sizes were
-$\varepsilon^2=\vars[mdensity_a_eps2]$ and
-$\varepsilon^2=\vars[mdensity_as_eps2]$.
+\paragraph{Discourse topicality}
+We use four density measures (\S\ref{sc:disctop}) to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).\todo{Burada features section'i ile uyumsuzluk var.
+  Ben tam cikamadim isin icinden.
+  Sen bir bak, sonra olmadi preprocess.py icinden tam ne anlama geldiklerine bakip cozelim.
+}
+The mention-based and sentence-based global measures (\feature{mdensity\_a} and \feature{mdensity\_as}) showed the same broad pattern: full noun phrases occurred at lower density than overt and zero pronouns, while the two pronominal forms did not differ reliably.
+The local measures (\feature{mdensity\_m} and \feature{mdensity\_s}) produced larger differentiation.
+For \feature{mdensity\_m}, zero pronouns occurred in the densest contexts, overt pronouns were intermediate, and full noun phrases occurred in the least dense contexts.
+Of the four measures, \feature{mdensity\_m} had the largest effect ($\varepsilon^2=\vars[mdensity_m_eps2]$), followed by the closely corresponding sentence-based local measure ($\varepsilon^2=\vars[mdensity_s_eps2]$).
+The global effect sizes were $\varepsilon^2=\vars[mdensity_a_eps2]$ and $\varepsilon^2=\vars[mdensity_as_eps2]$.
 
 \begin{table}[htbp]
   \centering
@@ -140,24 +130,14 @@ $\varepsilon^2=\vars[mdensity_as_eps2]$.
   \intab{density_kw.tex}
 \end{table}
 
+\paragraph{Competition}
 Competition was calculated over four discourse windows corresponding to the number of intervening competitor mentions and unique entities.
-Mention-
-based and entity-based competition measures were strongly correlated.
+Mention- based and entity-based competition measures were strongly correlated.
 The multivariable analyses therefore use the mention-based measures rather than entering both representations simultaneously.
-The four windows differed considerably in their ability to distinguish the forms
-(Table~\ref{tab:competition_kw}).
-Competition in the immediately local windows was
-weak: \feature{mcomp0} yielded
-$\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window
-\feature{mcomp1} yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
-Competition in the
-antecedent sentence (\feature{mcomp2}) also showed a small association
-($\varepsilon^2=\vars[mcomp2_eps2]$).
-By contrast, the number of competitor mentions
-between the antecedent and current mention (\feature{mcomp3}) produced the largest
-competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred
-with more intervening competitor mentions than overt and zero pronouns, which did not
-differ reliably from each other.
+The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
+Competition in the immediately local windows was weak: \feature{mcomp0} yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \feature{mcomp1} yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
+Competition in the antecedent sentence (\feature{mcomp2}) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
+By contrast, the number of competitor mentions between the antecedent and current mention (\feature{mcomp3}) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
 
 \begin{table}[htbp]
   \centering
@@ -167,27 +147,19 @@ differ reliably from each other.
   \intab{competition_kw.tex}
 \end{table}
 
-\subsubsection{Antecedent sentence position}
+\subsubsection{Antecedent sentence position (Sentence topicality)}
 \label{sec:bivariate-position}
 
-Antecedent position (\feature{awo}) was encoded so that lower scores indicated earlier
-sentence positions.
-Referential forms differed on this measure
-(Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero
-pronouns occurred earliest, antecedents of overt pronouns were intermediate, and
-antecedents of full noun phrases occurred latest.
-The adjusted models test whether
-antecedent position contributes after antecedent grammatical role and the other
-predictors are taken into account.
+Antecedent position (\feature{awo}) was encoded so that lower scores indicated earlier sentence positions.\todo{Bu sentence topicality dedigimiz sey degil mi?
+  Oyleyse baslgiini o sekilde degistirebiliriz.
+  AWO'yu sentence topicality icin proxy olarak kullaniyoruz demistik.
+}
+Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
+The adjusted models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
 The position of the current mention (\feature{rwo}) is reported descriptively only.
-Because null subjects were conventionally assigned sentence-initial position during
-annotation, \feature{rwo} is partly determined by referential form by construction.
-Its
-large bivariate association
-($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that
-current position independently predicts form selection, and \feature{rwo} is excluded
-from the multivariable models.
+Because null subjects were conventionally assigned sentence-initial position during annotation, \feature{rwo} is partly determined by referential form by construction.
+Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that current position independently predicts form selection, and \feature{rwo} is excluded from the multivariable models.
 
 \begin{table}[htbp]
   \centering
