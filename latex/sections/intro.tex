@@ -1,7 +1,7 @@
 %! TeX root = ../cllt.tex
 \section{Introduction and Motivation}
 
-\paragraph{General intro}
+% \paragraph{General intro}
 Speakers can refer to a discourse entity using linguistic forms of a varying degree of explicitness.
 %
 An entity may be realized through a lexical noun phrase, an overt pronoun, or, in languages that permit argument omission, a null pronoun.
@@ -10,7 +10,7 @@ Explaining how speakers select among these alternatives is a central problem in 
 %
 Although different theoretical traditions assign different roles to accessibility, salience, expectation, and communicative inference, they generally agree that referential form choice depends on the discourse status of the intended referent and on the linguistic and interactional context in which the expression is produced \parencite{gundel-etal-1993-cognitive,ariel-1990-accessing,grosz-etal-1995-centering,kehler-rohde-2013-probabilistic, arnold-zerkle-2019-why}.
 
-\paragraph{General intro 2}
+% \paragraph{General intro 2}
 The act of referring involves a speaker, an entity (\term{referent}), and a referential expression (\term{reference} or \term{mention}) that is linked to the entity in some way.%
 \footnote{Although model examples of reference involves concrete objects in the utterance context, the notion of entity can be fairly abstract.
   See, \cite{vogels-etal-2019-accessibility}, for discussion.
@@ -22,14 +22,14 @@ The most crucial distinction is whether the reference is a first mention or targ
 %
 In coreference, certain properties of the \term{antecedent} (the previous reference to the same entity), such as its grammatical role or position, recency, frequency of mention, and the presence of other entities competing for reference may all affect the probability that a speaker will use a certain form.
 
-\paragraph{Why dialog}
+% \paragraph{Why dialog}
 In dialogue, these factors may further interact with speaker roles and turn transitions.
 %
 For example, a referent that has recently been mentioned by the current speaker may not have the same discourse status as one introduced by the addressee, even when the two mentions are equally recent.
 %
 The influence of these factors may also depend on the communicative task, the speaker's goals, and the information available to the addressee.
 
-\paragraph{Why situated dialogs, why corpus}
+% \paragraph{Why situated dialogs, why corpus}
 Empirical evidence concerning these factors remains fragmented across languages, experimental paradigms, and individual predictor variables.
 %
 Studies based on sentence-completion or tightly controlled production tasks have provided important evidence about grammatical role, recency, and topicality, but their limited discourse contexts make it difficult to examine longer-distance dependencies, repeated reference, evolving competition among entities, and turn-taking.
@@ -38,7 +38,7 @@ Conversely, corpus studies provide extended discourse histories but do not alway
 %
 A multifactorial analysis of extended dialogue is therefore needed to determine whether these sources of information make independent or interacting contributions to referential choice.
 
-\paragraph{Why situated dialogs 2}
+% \paragraph{Why situated dialogs 2}
 Situated dialogues are particularly informative for such an analysis.
 %
 In a collaborative task, participants repeatedly refer to entities in a shared physical or visual environment while coordinating task related goals and roles.
@@ -49,7 +49,7 @@ Unlike scripted experimental items, task-oriented dialogues allow these patterns
 %
 The present study is based on a corpus of natural dialogues elicited from pairs of participants collaboratively solving Tangram puzzles, adopting asymmetric roles (one describes, the other implements) in the task.
 
-\paragraph{Why Turkish}
+% \paragraph{Why Turkish}
 Although languages draw their content from a fairly universal semantics and their speakers communicate this content via an equally universal pragmatics, the inventory of referential forms and the principles governing the use of their items vary even between languages with quite similar inventories.
 %
 A particular stream of interest in such variation concerns languages that allow items without any phonological realization in their surface forms.\todo{We need some linking discussion to Turkish.
@@ -61,7 +61,7 @@ Turkish, the language we investigate in the present paper, provides a fruitful g
 Furthermore, enjoying a pragmatically governed flexible constituent order, Turkish allows for a clearer view of the distinction between the effects of grammatical role and linear position than in languages like English, where the two categories are largely realized by sentence initial constituents.\todo{check realized vs.
   manifested}\todo{For Turkish zeroes motivation see \cite{comrie-1988-coreference} \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
 
-\paragraph{Research questions}
+% \paragraph{Research questions}
 The present study investigates the contribution of various predictors in referential form selection in Turkish, in a corpus of natural task-oriented situated dialog data.
 %
 Our main research questions are:
@@ -73,7 +73,7 @@ Do grammatical role and antecedent sentence position make contributions to refer
 \b.
 Do antecedent grammatical role and antecedent sentence position make distinguishable contributions to referential-form choice, particularly to the use of zero expressions?
 
-\paragraph{Methods}
+% \paragraph{Methods}
 The primary outcome in our study is the form of an anaphoric mention (\term{coreference}), falling into one of the categories of a full noun phrase, an overt pronoun, or a null pronoun.
 %
 The analyses consider five broad groups of predictors: grammatical configuration, distance or recency, topicality and discourse density, referential competition, and interactional structure, including speaker role and turn-taking.
@@ -82,7 +82,7 @@ A manually annotated coreference corpus is used to identify discourse entities, 
   Yeteri kadar detay, bir iki cumle belki.
 }
 
-\paragraph{Contributions}
+% \paragraph{Contributions}
 The study makes three principal contributions.
 \ex.
 \a.
@@ -92,8 +92,7 @@ Linguistically, it examines a three-way contrast among full noun phrases, overt 
 \b.
 Methodologically, it combines detailed manual coreference annotation, feature-based statistical analysis, and supervised predictive modeling to compare the contributions of multiple sources of discourse information.
 
-\medskip\noindent
-\paragraph{Terminology}
+% \paragraph{Terminology}
 \label{pg:terminology}
 Some notes on our terminology are in order.
 A linguistic expression used by a speaker to refer to a physical or abstract object is a \term{mention}.
@@ -106,16 +105,11 @@ Our unit of analysis will always be a textually ordered pair of coreferential me
   To clarify, let $\mu^{(\epsilon)}_\iota$ denote a mention with the textual position $\iota$ and the target entity $\epsilon$.
   We are interested in pairs $\langle m^{(e)}_i,n^{(e)}_j\rangle$ such that $i < j$ and there is no $p^{(e)}_k$ with $i < k < j$.
 }
-We call the first component of such a pair the \term{antecedent} and the second component the \term{reference}.
+Adapting the terminology of \textcite{same-van-deemter-2020-linguistic}, we call the first component of such a pair \ant and the second component \reff.
 Our analytic categories will be named accordingly with \feature{a-} and \feature{r-} prefixes, e.g.\ we will use \feature{aform} and \feature{rform} to talk about the referential forms of the mentions in a coreferential pair.
-% The ordered sequence of mentions targeting an individual entity constitutes a \term{coreference chain}.
-% A mention is \term{anaphoric} if it is involved in a coreference relation with an antecedent.
-% Our unit of observation is a pair of coreferential mentions, where we use \term{anaphor} and \term{antecedent} when we need to distinguish between their exact roles in the coreference relation.
-% Each observation in the referential-choice analyses corresponds to one anaphoric mention, its previous coreferential mention, and the grammatical, discourse, and interactional properties associated with the current mention, the previous mention, and their intervening context.
 Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.
 
-\medskip\noindent
-\paragraph{Organization}
+% \paragraph{Organization}
 The rest of the paper is organized as follows:
 \S\ref{sc:features} develops the theoretical motivation and operationalization of the predictor domains;\todo{Predictor domain terimi acik mi?
   Yaygin bir seyse Ok, degilse Ok degil :)}
