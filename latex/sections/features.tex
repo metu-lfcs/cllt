@@ -2,7 +2,7 @@
 \section{Features explored}
 \label{sc:features}
 
-\paragraph{Mapping v. inferential}
+% \paragraph{Mapping v. inferential}
 The accounts of referential choice can be broadly categorized into \textit{mapping} and \textit{inferential} approaches.%
 \footnote{%
   \cite{arnold-zerkle-2019-why}, make a similar distinction between what they call \enquote{pragmatic selection models} and \enquote{rational models}.
@@ -17,14 +17,14 @@ Although mapping accounts may differ on the exact definition of the \term{status
 %
 we will adopt \term{level of activation} as a general term in this paper.
 
-\paragraph{Mapping}
+% \paragraph{Mapping}
 Within mapping approaches, cognitive approaches, most notably \textcite{prince-1981-taxonomy, givon-1983-introduction, gundel-etal-1993-cognitive, chafe-1994-discourse, ariel-1990-accessing}, take the level of activation of a referent to be a non-linguistic mental representation associated with the referent, where the representations are usually ordered along a scale of activation or accessibility, e.g.\ the Familiarity Scale of \textcite{prince-1981-taxonomy}, the Givenness Scale of \textcite{gundel-etal-1993-cognitive}, which is an elaboration of the former, and Accessibility Scale of \textcite{ariel-1990-accessing}.
 %
 In a more discourse structure oriented computational vein, Centering Theory \parencite{grosz-etal-1995-centering} can also be seen as a mapping account, as it thrives on the ordering of the candidate entities along a dimension of salience, where the highest ranked candidate is most likely to be targeted by a pronoun.
 %
 Centering models differ from the above by thriving mainly on formal rather than psychological predictors.
 
-\paragraph{Key ideas of mapping}
+% \paragraph{Key ideas of mapping}
 The two key ideas in mapping approaches are that (i) the referential form gets attenuated with increasing level of activation of the referent, and (ii) a particular referential choice cues the hearer in resolving the reference.
 %
 \todo{cue boyle kullanilir mi?}
@@ -32,17 +32,17 @@ In this setting, as \textcite[85]{almor-nair-2007-form} observe, referential for
 %
 This type of approach unifies the comprehension and production aspects of reference in what \textcite{kehler-rohde-2013-probabilistic} calls a \enquote{mirror model}.
 
-\paragraph{Inferential}
+% \paragraph{Inferential}
 The alternative to the mapping approach is the inferential approach, which does not attribute to referential expressions any inherent function of guiding the hearer in reference resolution.
 This approach, as \textcite[337]{bach-1998-review} puts it, holds \enquote{that the different degrees of accessibility associated with different types of referring expressions are not encoded at all and that the correlation is instead a by-product of the interaction between semantic information that \emph{is} encoded by these expressions and general facts about rational communication.
 }
 %
 The Rational Speech Act models of reference production \parencite{frank-goodman-2012-predicting}, which bring together Bayesian probabilistic modeling, conventional semantics, and principles of rational communication \parencite{grice-1975-logic}, are typical examples of the inferential paradigm.
 
-\paragraph{Hybrid}
+% \paragraph{Hybrid}
 There are also hybrid Bayesian approaches \parencite{kehler-etal-2008-coherence,rohde-kehler-2014-grammatical} which resort to inference on the interpretation side and mapping on the production side.
 
-\paragraph{Our scope}
+% \paragraph{Our scope}
 Our aim is not to directly contribute to the development or comparative evaluation of models of referntial choice (see \cite{arnold-zerkle-2019-why, orita-etal-2021-informativity} for comparative reviews).
 Instead, we focus on determining the relative weights, and gauging interactions, of certain features that are common to all approaches, in the hope that our findings contribute to building better models of referential choice.%
 \footnote{%
@@ -52,9 +52,8 @@ Instead, we focus on determining the relative weights, and gauging interactions,
 }
 
 We now discuss in turn the features we explore.
-In a coreferential pair, our prediction target is the form of the reference, denoted by the feature \feature{rform}.
-All the features discussed below will be a parameter in predicting \feature{rform}.\todo{buradaki parameter, feature, prediction talk OK mi?
-}
+In a coreferential pair, our prediction target is the form of \reff, denoted by the feature \feature{rform}.
+All the features discussed below will be a parameter in predicting \feature{rform}.
 We end each subsection with the parameter names we use in subsequent analyses presented in \S\ref{sc:analyses} and \S\ref{sc:model}.%
 
 \subsection{Distance/Recency}
@@ -63,30 +62,30 @@ It is widely taken for granted that the referential form gets attenuated as the 
 Accounts may differ on the exact nature of the association.
 For instance, \textcite{orita-etal-2021-informativity} take the distance of previous mention (\enquote{recency} in their terms) to be a proxy for referential predictability, which itself is what facilitates the use of attenuated forms.
 
-\paragraph{Different notions of distance}
+% \paragraph{Different notions of distance}
 There are multiple ways to define the distance between a mention and its antecedent \parencite[33]{ariel-2001-accessibility}, like words, sentences, propositions, paragraphs, or other types of semantically defined segments.
 In this study we look at two separate measures of distance: \term{word distance} and \term{sentence distance}.
 
-\paragraph{Speciality of one-clause back}
+% \paragraph{Speciality of one-clause back}
 \textcite{clark-sengul-1979-search} experimentally observe that when it comes to pronominalization, the critical measure of recency is one clause back, and there is not much difference between two and three clauses back.
-Accordingly, we will pay special attention to the case where the antecedent is in the immediately preceding sentence.\todo{Are we really paying that attention?
+Accordingly, we will pay special attention to the case where \ant is in the immediately preceding sentence.\todo{Are we really paying that attention?
 }
 
-\paragraph{Why corpus work is critical}
+% \paragraph{Why corpus work is critical}
 The majority of the literature on the topic consists of sentence completion studies where the effects of recency beyond the immediately preceding sentence cannot be explored.
 The present study is suitable to test such interactions thanks to being a corpus study over relatively long dialogs.
 
 \ex.
 \textit{Distance/recency features} ($s(m)$ and $w(m)$ give the sentence and word indices of mention $m$, respectively):
-\a. \feature{wdist}: $w(\text{reference}) - w(\text{antecedent})$;
-\b. \feature{sdist}: $s(\text{reference}) - s(\text{antecedent})$;
+\a. \feature{wdist}: $w(\text{\reff}) - w(\text{\ant})$;
+\b. \feature{sdist}: $s(\text{\reff}) - s(\text{\ant})$;
 
 \subsection{Grammatical role}
 
 \todo{\cite{lam-hwang-2025-pronoun} subject bias in pronoun production and resolution
   is more than kehler's Bayesian predictions.}
 
-Grammatical role of the antecedent is one of the major factors that is widely thought to influence referential choice.
+Grammatical role of \ant is one of the major factors that is widely thought to influence referential choice.
 In Centering Theory \parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the referents in their competition to receive a pronominal reference, in the descending order of subject, object(s), and others (but also see \cite{strube-hahn-1999-functional}).
 
 Many empirical studies demonstrated that subject
@@ -114,19 +113,19 @@ Likewise, in a study on Turkish, \textcite{turan-1995-null} found that null pron
 \textcite{wolna-etal-2022-pronominal} observed a similar picture in Polish, where null pronouns target subject, and overt pronouns target non-subject antecedents.
 Additionally, they found that null pronouns are more flexible in this division of labor than overt pronouns.
 
-Grammatical role, however, is usually thought to interact with some other aspects of the antecedent, like its linear position in the sentence, topicality of the referent entity both locally in the sentence and globally in the discourse, the recency of the antecedent, and possibly others.
+Grammatical role, however, is usually thought to interact with some other aspects of \ant, like its linear position in the sentence, its recency, topicality of the referent entity both locally in the sentence and globally in the discourse, and possibly others.
 We also aim to explore these interactions, as will be discussed below.
 
 \ex.
 \textit{Grammatical role features}:
-\a. \feature{arole}: grammatical role of the antecedent.
-\b. \feature{rrole}: grammatical role of the reference.
+\a. \feature{arole}: grammatical role of \ant.
+\b. \feature{rrole}: grammatical role of \reff.
 
 \subsection{Topicality}
 
 Topicality is another major factor that is thought to be influential in the choice of referential form.
 %
-Generally, the more topical a referent is, the more attenuated the form of reference tends to be \parencite{givon-1983-introduction,rohde-kehler-2014-grammatical}.
+Generally, the more topical a referent is, the more attenuated the form of \reff tends to be \parencite{givon-1983-introduction,rohde-kehler-2014-grammatical}.
 %
 In comparison to grammatical role, however, topicality is a more complex notion.
 %
@@ -151,7 +150,7 @@ Abstracting away from prosodic devices employed especially by rigid word-order l
 In the present study we will adhere to this simplification.
 
 In many languages, especially the relatively rigid word order ones like English, subjecthood coincides with initial linear position, and thereby sentence topicality.
-An active research question is how to dissociate the effects of subjecthood and topicality of the antecedent in determining referential form.
+An active research question is how to dissociate the effects of subjecthood and topicality of \ant in determining referential form.
 
 \textcite[24]{gernsbacher-1990-language} compares the effects of sentence topicality (\enquote{first mention} in their terms) and grammatical role.
 A sentence topical element becomes more accessible regardless of its grammatical role.%
@@ -166,15 +165,15 @@ In another study on Finnish, \textcite{kaiser-trueswell-2008-interpreting} demon
 
 Although \textcite{rohde-kehler-2014-grammatical} showed over text completion tasks in English and by manipulating the active/passive status of the antecedent sentence \textquote[p.\ 913][.]{that topicality influences pronoun production beyond what can be accounted for by grammatical role}, they also observe that (p.\ 924) English is not suitable tc> distinguish the effects of these factors, and even in more flexible languages like Japanese, there are confounding issues (like \emph{wa-} topic marking carrying a contrastive meaning).
 
-Thanks to being a flexible word order language where the subject does not always have to be sentence initial, and where sentence-initial object topics do not have to be contrastive \parencite{erguvanli-1979-function,issever-2003-information}, Turkish is a suitable test bed to differentiate the effects of subjecthood from linear sentential position/topicality of the antecedent.
+Thanks to being a flexible word order language where the subject does not always have to be sentence initial, and where sentence-initial object topics do not have to be contrastive \parencite{erguvanli-1979-function,issever-2003-information}, Turkish is a suitable test bed to differentiate the effects of subjecthood from linear sentential position/topicality of \ant.
 
-\paragraph{null v. overt}
+% \paragraph{null v. overt}
 Another dimension in distinguishing the effects of grammatical role and topicality is whether these two features have a say on the form of the pronominalization, null or overt.
 
 For instance, \textcite[Exp.
-  \ 1]{hwang-etal-2022-role} found in Mandarin that grammatical role of the antecedent had a significant effect on pronominalization, but curiously, \enquote{the rate of null pronouns for subjects was very low compared to that of overt pronouns} in their study, even though null pronouns were generally frequent in the language.
+  \ 1]{hwang-etal-2022-role} found in Mandarin that grammatical role of \ant had a significant effect on pronominalization, but curiously, \enquote{the rate of null pronouns for subjects was very low compared to that of overt pronouns} in their study, even though null pronouns were generally frequent in the language.
 %
-Further exploring the reason for this, \textcite{lam-hwang-2022-topicality} found that null pronoun use is facilitated by sentence topicality of the antecedent.%
+Further exploring the reason for this, \textcite{lam-hwang-2022-topicality} found that null pronoun use is facilitated by sentence topicality of \ant.%
 \footnote{
   \cite{lam-hwang-2022-topicality} use topicality as a general term without discussing its sentence and discourse sub-types.
   Given that they employ left dislocation structures in Mandarin to manipulate topicality, we interpret their results to pertain to sentence topicality.
@@ -213,8 +212,8 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 
 \ex.
 \textit{Sentence topicality features}:
-\a. \feature{awo}: sentential position of the antecedent, as a measure of how \enquote{sentence topical} the antecedent is;
-\b. \feature{rwo}: sentential position of the reference.\todo{ayrintilarini yazacagiz.}
+\a. \feature{awo}: sentential position of \ant, as a measure of how \enquote{sentence topical} \ant is;
+\b. \feature{rwo}: sentential position of \reff.\todo{ayrintilarini yazacagiz.}
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
@@ -230,7 +229,7 @@ One sensible proxy for the discourse topicality of an entity is the frequency of
 We have two parameters in devising a metric for discourse topicality based on mention frequency:%
 \footnote{%
   There is also this interesting issue, which we leave to a future occasion.
-  Apart from counting the number of mentions up to the point of reference, could it also be revealing to look at the mention frequency in the entire discourse?
+  Apart from counting the number of mentions up to the point of \reff, could it also be revealing to look at the mention frequency in the entire discourse?
   This latter metric has the potential to reflect the global topicality of the entity, assuming the frequency would be correlated with the \enquote{significance} of the entity for that particular collaborative task.
   \cite[14-5]{givon-1983-introduction}, talks about a similar \enquote{forward looking} metric of persistence  (or decay) as the frequency of mention in the subsequent discourse, operationlized as the number of clauses that the entity is mentioned continuously as a semantic argument.
 }
@@ -271,7 +270,7 @@ Sentence-based density: local (\feature{mdensity\_s}) and global (\feature{mdens
 } \textcite{arnold-griffin-2007-effect} found that the choice of referential form is influenced by the competition among referents in the discourse.
 In measuring the effect of competition on referential choice, they controlled for the competition at the entity level versus mention level.
 They found that the number of competitors at the mention level had a negative effect on the rate of speaker's pronominalization.
-On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).\todo{see \textcite{song-kaiser-2024-effects} for looking at the competitors in the sentence of the reference.
+On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).\todo{see \textcite{song-kaiser-2024-effects} for looking at the competitors in the sentence hosting \reff.
 }
 
 We have two main competition categories: mention based and entity based.
@@ -280,10 +279,10 @@ We also vary the span over which we measure competition, resulting the measures 
 \label{ex:compfeats}
 \textit{Competition features:}
 \a.
-Mention competition: The number of mentions to other entities in (i) the clause of the reference (\feature{mcomp0}), (ii) the clause of the reference and the one preceding it (\feature{mcomp1}, relevant for claims of Centering Theory), (iii) the clause of the antecedent (\feature{mcomp2}), and (iv) the stretch of clauses from the antecedent to the reference.\todo{Burada reference'in sentence'inda hepsini mi aliyoruz, reference'a kadar olani mi bakamamiz lazim bir.
+Mention competition: The number of mentions to other entities in (i) the clause of \reff (\feature{mcomp0}), (ii) the clause of \reff and the one preceding it (\feature{mcomp1}, relevant for claims of Centering Theory), (iii) the clause of \ant (\feature{mcomp2}), and (iv) the stretch of clauses from \ant to \reff.\todo{Burada REF'in sentence'inda hepsini mi aliyoruz, REF'e kadar olani mi, bakamamiz lazim bir.
 }
 \b.
-Entity competition: The number of other entities mentioned at least once in (i) the clause of the reference (\feature{ecomp0}), (ii) the clause of the reference and the one preceding it (\feature{ecomp1}, relevant for claims of Centering Theory), (iii) the clause of the antecedent (\feature{ecomp2}), and (iv) the stretch of clauses from the antecedent to the reference.
+Entity competition: The number of other entities mentioned at least once in (i) the clause of \reff (\feature{ecomp0}), (ii) the clause of the \reff and the one preceding it (\feature{ecomp1}, relevant for claims of Centering Theory), (iii) the clause of \ant (\feature{ecomp2}), and (iv) the stretch of clauses from \ant to the \reff.
 \b.
 
 \todo{In competition we do not look at the grammatical salience of competitors, perhaps we can device another metric for this.
@@ -303,7 +302,7 @@ Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the re
 \b.
 Mention level turn-taking (\feature{tt\_mention}): when the reference and antecedent are uttered by different participants.
 
-We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of the antecedent.
+We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of \ant.
 
 \todo{Simdilik word order'a girmedik. \cite[340]{vogels-etal-2019-accessibility} provides references for the salience word-order relation: the more salient an entity is, more likely it is to come early in its host sentence.
   They also give references for animacy-word-order, information structure-word-order relations.
@@ -318,7 +317,7 @@ Apart from investigating the effects of the features discussed, we also like to 
 
 \ex.
 \a.
-Is it true that sentence topicality of the antecedent facilitates the use of the most reduced form, as conjectured by \textcite{lam-hwang-2022-topicality}.
+Is it true that sentence topicality of \ant facilitates the use of the most reduced form, as conjectured by \textcite{lam-hwang-2022-topicality}.
 \b.
 In recency effects, does the immediately preceding sentence have a special role, as observed by \textcite{clark-sengul-1979-search} in an experimental setting?
 
