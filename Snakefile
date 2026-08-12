@@ -33,12 +33,9 @@ PAPER_TEX_DIR = str(Path(PAPER_DIR, "tex").resolve())
 PAPER_MACROS_DIR = str(Path(PAPER_DIR, "macros").resolve())
 PAPER_MACROS_GEN_DIR = str(Path(PAPER_MACROS_DIR, "generated").resolve())
 
+# Generated stuff
 GLOBAL_VARS_JSON = "runs/global.vars.json"
 VARS_TEX = str(Path(PAPER_MACROS_GEN_DIR, "vars.tex").resolve())
-
-
-
-
 
 TEX_SOURCES = (
     [PAPER_TEX]
@@ -55,7 +52,6 @@ TEX_SOURCES = (
 )
 
 PREPROCESS_CFG_SUBSET = "runs/preprocess.cfg.yaml"
-
 
 # --------------------
 # Analysis helpers
@@ -88,22 +84,17 @@ def ensure_placeholder(out_dict: Dict):
         # (You can change this to raise if you prefer strictness.)
         p.write_bytes(b"")
 
-
 def analyses():
     return config.get("analyses", {}) or {}
-
 
 def enabled_analyses():
     return [k for k, v in analyses().items() if (v or {}).get("enabled", False)]
 
-
 def analysis_spec(name):
     return analyses()[name]
 
-
 def output_paths(analysis_name):
     return analysis_spec(analysis_name).get("outputs", []) or []
-
 
 def output_path_to_str(output_path: Dict) -> str:
     try:
@@ -124,17 +115,14 @@ def output_path_to_str(output_path: Dict) -> str:
 
     return str(Path(dir_path, f"{name}.{suffix}").resolve())
 
-
 def enabled_artifact_paths():
     paths = []
     for a in enabled_analyses():
         paths += [output_path_to_str(op) for op in output_paths(a)]
     return paths
 
-
 def notebook_path(name):
     return str(Path(NOTEBOOKS_DIR, f"{name}.ipynb").resolve())
-
 
 def notebook_params_dict(name):
     p = Path(NOTEBOOK_CONFIGS_DIR, f"{name}.yaml").resolve()
@@ -143,12 +131,10 @@ def notebook_params_dict(name):
     with open(p, "r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
-
 def write_manifest(out_path, paths):
     p = Path(out_path)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("\n".join(sorted(map(str, paths))) + "\n", encoding="utf-8")
-
 
 def validate_unique_artifacts():
     seen = {}
@@ -168,7 +154,6 @@ def validate_unique_artifacts():
         for p, a1, a2 in dups:
             msg.append(f"  - {p}: {a1} and {a2}")
         raise ValueError("\n".join(msg))
-
 
 validate_unique_artifacts()
 

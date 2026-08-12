@@ -50,8 +50,12 @@ Instead, we focus on determining the relative weights, and gauging interactions,
   However, as \cite[76]{kehler-rohde-2019-prominence}, rightfully observe, \enquote{[w]hereas empirical findings of the relevance of different factors on reference are useful, they are not themselves theories; they are instead the data that we build theories to try to explain.
   }
 }
-%
-The rest of this section discusses the features we explore.
+
+We now discuss in turn the features we explore.
+In a coreferential pair, our prediction target is the form of the reference, denoted by the feature \feature{rform}.
+All the features discussed below will be a parameter in predicting \feature{rform}.\todo{buradaki parameter, feature, prediction talk OK mi?
+}
+We end each subsection with the parameter names we use in subsequent analyses presented in \S\ref{sc:analyses} and \S\ref{sc:model}.%
 
 \subsection{Distance/Recency}
 
@@ -72,18 +76,18 @@ Accordingly, we will pay special attention to the case where the antecedent is i
 The majority of the literature on the topic consists of sentence completion studies where the effects of recency beyond the immediately preceding sentence cannot be explored.
 The present study is suitable to test such interactions thanks to being a corpus study over relatively long dialogs.
 
+\ex.
+\textit{Distance/recency features} ($s(m)$ and $w(m)$ give the sentence and word indices of mention $m$, respectively):
+\a. \feature{wdist}: $w(\text{reference}) - w(\text{antecedent})$;
+\b. \feature{sdist}: $s(\text{reference}) - s(\text{antecedent})$;
+
 \subsection{Grammatical role}
 
 \todo{\cite{lam-hwang-2025-pronoun} subject bias in pronoun production and resolution
   is more than kehler's Bayesian predictions.}
 
-Grammatical role of the antecedent is one of the major factors that is widely
-thought to influence referential choice.
-In Centering Theory
-\parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the
-referents in their competition to receive a pronominal reference, in the
-descending order of subject, object(s), and others (but also see
-\cite{strube-hahn-1999-functional}).
+Grammatical role of the antecedent is one of the major factors that is widely thought to influence referential choice.
+In Centering Theory \parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the referents in their competition to receive a pronominal reference, in the descending order of subject, object(s), and others (but also see \cite{strube-hahn-1999-functional}).
 
 Many empirical studies demonstrated that subject
 antecedents are more likely to be referred to with pronouns than non-subject
@@ -113,6 +117,11 @@ Additionally, they found that null pronouns are more flexible in this division o
 Grammatical role, however, is usually thought to interact with some other aspects of the antecedent, like its linear position in the sentence, topicality of the referent entity both locally in the sentence and globally in the discourse, the recency of the antecedent, and possibly others.
 We also aim to explore these interactions, as will be discussed below.
 
+\ex.
+\textit{Grammatical role features}:
+\a. \feature{arole}: grammatical role of the antecedent.
+\b. \feature{rrole}: grammatical role of the reference.
+
 \subsection{Topicality}
 
 Topicality is another major factor that is thought to be influential in the choice of referential form.
@@ -135,6 +144,7 @@ In this regard we care to distinguish between discourse and sentence topics
 in the present study.
 
 \subsubsection{Sentence Topicality}
+\label{sc:senttop}
 
 The simpler of the two notions of topicality is the sentence topicality.
 Abstracting away from prosodic devices employed especially by rigid word-order languages \parencite{buring-1997-meaning}, the general consensus is that appearance as the initial constituent of the sentence is a good enough proxy for sentence topicality \parencite{reinhart-1981-pragmatics,lambrecht-1994-information}.
@@ -201,6 +211,11 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 \todo{zero subj ile obj'lara ayri bir bakalim}
 \todo{we need to look at the independence of the accessiblity and sentence position relation from grammatical role. \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
 
+\ex.
+\textit{Sentence topicality features}:
+\a. \feature{awo}: sentential position of the antecedent, as a measure of how \enquote{sentence topical} the antecedent is;
+\b. \feature{rwo}: sentential position of the reference.\todo{ayrintilarini yazacagiz.}
+
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
 
@@ -211,58 +226,65 @@ The latter is rather determined by discourse topicality.
 
 In the present study, we will nevertheless explore the effects of discourse topicality on the choice of referential form.
 
-One property that is a proxy for discourse topicality is the frequency of mentions targeting the topical entity (\cite[140]{gernsbacher-1990-language}; \cite{givon-1983-introduction}).
-There are two critical issues here:
-
-\ex.
-\a.
-How for back in the discourse one needs to consider in counting the mention frequency;
-\b.
-Apart from counting the number of mentions up to the point of reference, could it also be revealing to look at the mention frequency in the entire discourse?
-This latter metric has the potential to reflect the global topicality of the entity, assuming the frequency is correlated with the significance of the entity for that particular collaborative task.
-
-Here are the metrics related to discourse topicality that we investigate:
-
-\ex.
-{\it Discourse Topicality metrics:}\\
-\a.
-Local frequency: The total number of mentions to the entity in the last 4 sentences \parencite{toole-1996-effect}.
-\b.
-Global frequency: The number of mentions to the entity from the beginning up to (i) the point of reference and (ii) the end.
-\b.
-Local density: The number of mentions to the entity per sentence in the last 4 sentences.
-\b.
-Global density: The number of mentions to the entity per sentence from the beginning up to (i) the point of reference and (ii) the end.
-
-\todo{global topicality icin tum metindeki frekansina da bakabilir miyiz?}
-
-\todo{\cite[14-5]{givon-1983-introduction}: persistence  (decay) as the frequency of mention in the subsequent discourse.
-  The number of clauses that the entity is mentioned continuously as a semantic argument.
+One sensible proxy for the discourse topicality of an entity is the frequency of mentions targeting it (\cite[140]{gernsbacher-1990-language}; \cite{givon-1983-introduction}).
+We have two parameters in devising a metric for discourse topicality based on mention frequency:%
+\footnote{%
+  There is also this interesting issue, which we leave to a future occasion.
+  Apart from counting the number of mentions up to the point of reference, could it also be revealing to look at the mention frequency in the entire discourse?
+  This latter metric has the potential to reflect the global topicality of the entity, assuming the frequency would be correlated with the \enquote{significance} of the entity for that particular collaborative task.
+  \cite[14-5]{givon-1983-introduction}, talks about a similar \enquote{forward looking} metric of persistence  (or decay) as the frequency of mention in the subsequent discourse, operationlized as the number of clauses that the entity is mentioned continuously as a semantic argument.
 }
+
+\ex.
+\a.
+Lookback: how far back in the discourse to count;
+\b.
+Normalization: how to normalize the counts;
+
+We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions to the entity v.\ (ii) the number of sentences that host a mention to the entity divided by the lookback.
+We call such normalized frequencies \term{mention density}.%
+\footnote{%
+  To illustrate, let $C(e,i)$ be the number of mentions of entity $e$ in the $i$th sentence, let $P(e,i)$ give 1 if there is at least one mention of $e$ in sentence $i$, and 0 otherwise, let $k$ be the size of lookback (in number of sentences), and $S(e)$ give the index of the sentence that hosts the first mention of $e$.
+  For a coreferential mention of an entity $e$ in sentence $n$, our density metrics are defined as:
+
+  \begin{align*}
+    \begin{aligned}
+      mdensity_m(e,n) = \frac{\sum^{n-1}_{i=n-k}
+                          C(e,i)}{k}                    \\
+      mdensity_a(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)}  \\
+      mdensity_s(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}        \\
+      mdensity_as(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
+    \end{aligned}
+  \end{align*}
+}
+
+\ex.
+\textit{Discourse topicality (density) features:}
+\a.
+Mention-based density: local (\feature{mdensity\_m}) and global (\feature{mdensity\_a});
+\b.
+Sentence-based density: local (\feature{mdensity\_s}) and global (\feature{mdensity\_as})
 
 \subsection{Competition}
 
-\textcite[33]{ariel-2001-accessibility} observed that \enquote{[t]he more potential antecedents there are, the lower the degree of accessibility each is entertained with.}
-\textcite{arnold-griffin-2007-effect} found that the choice of referring expression is influenced by the competition among referents in the discourse.
+\textcite[33]{ariel-2001-accessibility} observed that \enquote{[t]he more potential antecedents there are, the lower the degree of accessibility each is entertained with.
+} \textcite{arnold-griffin-2007-effect} found that the choice of referential form is influenced by the competition among referents in the discourse.
 In measuring the effect of competition on referential choice, they controlled for the competition at the entity level versus mention level.
 They found that the number of competitors at the mention level had a negative effect on the rate of speaker's pronominalization.
-On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).
+On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).\todo{see \textcite{song-kaiser-2024-effects} for looking at the competitors in the sentence of the reference.
+}
 
-\todo{see \textcite{song-kaiser-2024-effects} for looking at the competitors in the sentence of the reference.}
-
-In this paper, we employ three metrics of competition:
-
+We have two main competition categories: mention based and entity based.
+We also vary the span over which we measure competition, resulting the measures of competitiion below.
 \ex.
-{\it Competition metrics:}%\\
+\label{ex:compfeats}
+\textit{Competition features:}
 \a.
-Mention Level Competition: The number of mentions to other other entities in
-the clause of (i) the anaphor and (ii) the antecedent.
+Mention competition: The number of mentions to other entities in (i) the clause of the reference (\feature{mcomp0}), (ii) the clause of the reference and the one preceding it (\feature{mcomp1}, relevant for claims of Centering Theory), (iii) the clause of the antecedent (\feature{mcomp2}), and (iv) the stretch of clauses from the antecedent to the reference.\todo{Burada reference'in sentence'inda hepsini mi aliyoruz, reference'a kadar olani mi bakamamiz lazim bir.
+}
 \b.
-Entity Level Competition: The number of entities that are mentioned in the
-clause of (i) the anaphor and (ii) the antecedent.
+Entity competition: The number of other entities mentioned at least once in (i) the clause of the reference (\feature{ecomp0}), (ii) the clause of the reference and the one preceding it (\feature{ecomp1}, relevant for claims of Centering Theory), (iii) the clause of the antecedent (\feature{ecomp2}), and (iv) the stretch of clauses from the antecedent to the reference.
 \b.
-Intervention: the number of (i) mentions and (ii) entities that intervene
-between the anaphor and the antecedent.
 
 \todo{In competition we do not look at the grammatical salience of competitors, perhaps we can device another metric for this.
   List the competitor entities, give them a score based on their mentions' grammatical role.
@@ -275,8 +297,9 @@ The dialogical nature of our data allows us to explore the effects of asymmetric
 We distinguish between two types of turn-taking \parencite{sacks-etal-1974-simplest}:
 
 \ex.
+\textit{Interactional features:}
 \a.
-Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the reference and the previous sentence is uttered by different parties.
+Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the reference and the previous sentence is uttered by different participants.
 \b.
 Mention level turn-taking (\feature{tt\_mention}): when the reference and antecedent are uttered by different participants.
 
@@ -290,7 +313,8 @@ We not only investigate the effect of turn-taking on referential choice, we also
 
 Above we discussed the major features that are thought to influence the choice of referential form.
 We also outlined the metrics we will employ to represent these features in our analyses.
-Apart from investigating the effects of the features discussed, we also like to address some specific research questions.
+Apart from investigating the effects of the features discussed, we also like to address some specific research questions.\todo{buradaki sorulara henuz bakmadim, revize etmek gerekecektir.
+}
 
 \ex.
 \a.
