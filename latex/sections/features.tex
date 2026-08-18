@@ -119,6 +119,21 @@ We also aim to explore these interactions, as will be discussed below.
 \a. \feature{arole}: grammatical role of \ant.
 \b. \feature{rrole}: grammatical role of \reff.
 
+Caveat: As we take into consideration only \ant-\reff pairs that are not sentence mates, the cases where \ant has coreferential mentions in its host sentence need special treatment.
+Take the following example from our corpus (Dialog code: \fvalue{burcin4}):
+
+\exg.\label{ex:ytriangle}%
+Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
+\\
+yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn.
+Imp\\
+`Turn the yellow triangle so that its hypotenuse faces downwards.
+'
+
+There are two mentions of the entity \enquote{yellow triangle} in \ref{ex:ytriangle}, the first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc') and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
+When it comes to the grammatical role of the antecedent, we take the former mention's grammatical role as \feature{arole} as it is hierarchically higher than the latter mention embedded in the adjunct.
+A decision based on proximity would have picked the latter mention's role.
+
 \subsection{Topicality}
 
 Topicality is another major factor that is thought to be influential in the choice of referential form.
@@ -210,7 +225,7 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 
 We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the begining and the end of the sentence, respectively.
 We name these word order based topicality features \feature{awo} and \feature{rwo} for \ant and \reff, respectively.
-By this non-binary measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-et-al-1986-meaning}, which, we think, might better apply to flexible word order languages like Turkish.
+By this non-binary measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-etal-1986-meaning}, which, we think, would better apply to flexible word order languages like Turkish.
 
 For a mention $m$ in sentence $s$, we define \feature{awo} and \feature{rwo} features as follows:
 
