@@ -1,4 +1,4 @@
-from typing import List, Dict, Tuple, Any, Callable
+from typing import List, Dict, Sequence, Tuple, Any, Callable
 import json
 import networkx as nx
 import itertools
@@ -104,6 +104,16 @@ def entities_in_dialog(g: nx.DiGraph) -> List[int]:
 
 def mentions_in_sentence(sentence_id: int, g: nx.DiGraph) -> List[int]:
     return list(filter(lambda i: g.nodes[i]['sentence']['id'] == sentence_id and g.nodes[i]['type'] in ['mention','target'] , g.nodes))
+
+def coref_sent_mates(node: int, g: nx.DiGraph) -> List[int]:
+    """return the ids of mentions coref with node in the same sentence, excluding node itself"""
+    dnode: dict = g.nodes[node]
+    return list(filter(lambda i: (g.nodes[i]['sentence']['id'] == dnode['sentence']['id']
+                                  and
+                                  g.nodes[i]['entity'] == dnode['entity']
+                                  and
+                                  i != node
+                                 ), g.nodes))
 
 def entities_in_sentence(sentence_id: int, g: nx.DiGraph) -> List[int]:
     return list(set([g.nodes[mention]['entity'] for mention in mentions_in_sentence(sentence_id, g)]))
@@ -610,16 +620,16 @@ def add_entities(g: nx.DiGraph) -> nx.DiGraph:
         g.nodes[node]['entity'] = find_entity(node, g)
     return g
 
+def _improved_ant_wo(node: int, g: nx.DiGraph) -> Dict:
+    """Replace node id with the dict of a coreferential one earlier in the sentence, if exists."""
+    coref_class: list[int] = coref_sent_mates(node, g)
+    return g.nodes[node if not coref_class else sorted(coref_class, key=lambda m: g.nodes[m]['start'])[0]]
 
-def _improved_ant(node: int, g: nx.DiGraph) -> Dict:
-    """Replace node with a coreferential one earlier in the sentence, if exists."""
-    current: Dict = g.nodes[node]
-    sentence: int = current['sentence']['id']
-    entity: int = current['entity']
-    mentions: list[int] = mentions_in_sentence(sentence, g)
-    coref_class: list[int] = [m for m in mentions if g.nodes[m]['entity'] == entity and m != node]
-    return current if not coref_class else g.nodes[sorted(coref_class, key=lambda m: g.nodes[m]['start'])[0]]
-
+def _improved_ant_role(node: int, g: nx.DiGraph) -> Dict:
+    """Replace node id with the dict of a coreferential one with a higher role in the sentence, if exists."""
+    coref_class: list[int] = [node] + coref_sent_mates(node, g)
+    role_hierarchy = {'subj': 5, 'poss': 2, 'obj': 4, 's_obj': 1, 's_subj': 3}
+    return g.nodes[sorted(coref_class, key=lambda m: role_hierarchy.get(g.nodes[m]['role'], 0), reverse=True)[0]]
 
 def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
     attrs = {(i,j):{'aid': j,
@@ -627,12 +637,12 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'aform': (ant := g.nodes[j])['form'],
                     'aformq': {'fullnp':0,'overt':1,'zero':2}[ant['form']],
                     'rform': (ref := g.nodes[i])['form'],
-                    'arole': ant['role'],
+                    'arole': _improved_ant_role(j, g)['role'],
                     'aroleq': {'subj':3, 'obj':1, 'poss': 2}.get(ant['role'], 0),
                     'rrole': ref['role'],
                     'rfm': first_mention(ref['id'],g), # ref is first mention in its sentence
                     # 'awo': ant['wo'],
-                    'awo': _improved_ant(j, g)['wo'], # adjusted word order of antecdent
+                    'awo': _improved_ant_wo(j, g)['wo'], # adjusted word order of antecdent
                     'rwo': ref['wo'],
                     'asent': ant['sentence']['id'],
                     'rsent': ref['sentence']['id'],

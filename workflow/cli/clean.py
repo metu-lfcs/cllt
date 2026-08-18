@@ -6,7 +6,7 @@ from workflow.cli.common import repo_root
 
 LATEX_EXTS = {
     ".aux", ".log", ".toc", ".out", ".bbl", ".blg",
-    ".fls", ".fdb_latexmk", ".nav", ".snm",
+    ".fls", ".fdb_latexmk", ".nav", ".snm", ".bcf", ".run.xml",
 }
 
 def rm_tree(p: Path):
@@ -28,7 +28,7 @@ def main():
     if latex.exists():
         # delete common aux files
         for p in latex.rglob("*"):
-            if p.is_file() and (p.suffix in LATEX_EXTS or p.name.endswith(".synctex.gz")):
+            if p.is_file() and (p.suffix in LATEX_EXTS or "synctex" in p.name):
                 p.unlink(missing_ok=True)
         # delete minted dirs etc.
         for p in latex.rglob("_minted*"):
