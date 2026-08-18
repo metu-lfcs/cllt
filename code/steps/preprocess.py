@@ -6,7 +6,6 @@ from functools import reduce
 import pandas as pd
 import re
 import sys
-import os
 import subprocess
 
 import argparse
@@ -14,7 +13,8 @@ from pathlib import Path
 import yaml
 
 from icecream import ic
-ic.configureOutput(includeContext=True)
+ic.configureOutput(includeContext=False)
+ic.use_stderr()
 ic.enable()
 
 pdebug = lambda x: print(x) or x
@@ -89,7 +89,7 @@ def count(system:List[nx.DiGraph],
     return ((lambda x: x) if list else len)(items) 
 
 def entity_nodes(g: nx.DiGraph) -> List:
-    return list(filter(lambda node:g.nodes[node]['type'] != 'mention', g.nodes)) 
+    return list(filter(lambda node:g.nodes[node]['type'] != 'mention', g.nodes))
 
 def chains(g: nx.DiGraph) -> List[List]:
     def _chain(node: int, g: nx.DiGraph, chain=[]) -> List[List]:
@@ -214,8 +214,48 @@ def tt_mention(ref: dict, ant: dict) -> int:
 
 ## Reporters
 
-def report_dialogs(system: List[nx.DiGraph]) -> json:
+def report_dialogs(system: List[nx.DiGraph]) -> list[dict[str,Any]]:
     return [g.graph for g in system]
+
+
+def _diagnose_edges(system: List[nx.DiGraph]) -> None:
+    for g in system:
+        dialog = g.graph["dialog"]
+        for i, j in g.edges:
+            e = g.edges[i,j]
+            rtype = g.nodes[g.nodes[i]['entity']]['type']
+            atype = g.nodes[g.nodes[j]['entity']]['type']
+            if rtype == atype == 'participant':
+                continue
+            if e['asent'] == e['rsent']:
+                mates = f"{i}-{j}"
+                forms = str(e['rform'])  + str(e['aform'])
+                sys.stderr.write(f"{dialog}\t{mates}\t{forms}\n")
+
+def _diagnose_intrasent(system: List[nx.DiGraph]) -> None:
+    for g in system:
+        dialog = g.graph["dialog"]
+        for i, j in g.edges:
+            e = g.edges[i,j]
+            rtype = g.nodes[g.nodes[i]['entity']]['type']
+            atype = g.nodes[g.nodes[j]['entity']]['type']
+            if rtype == atype == 'participant':
+                continue
+            if e['asent'] == e['rsent']:
+                mates = f"{e['rsent']}:{i}-{e['asent']}:{j}"
+                forms = str(e['rform'])  + str(e['aform'])
+                sys.stderr.write(f"Mate: {dialog}\t{mates}\t{forms}\n")
+            else:
+                refant = f"{e['rsent']}:{i}-{e['asent']}:{j}"
+                forms = str(e['rform'])  + str(e['aform'])
+                sys.stderr.write(f"NonMate: {dialog}\t{refant}\t{forms}\n")
+
+def _diagnose_multi_mention_sents(system: List[nx.DiGraph]) -> None:
+    for g in system:
+        dialog = g.graph["dialog"]
+        sents = [g.nodes[m]['sentence']['id'] for m in g.nodes if g.nodes[m]['type'] == 'mention']
+        mention_sents = {sid: [m for m in g.nodes if g.nodes[m]['sentence']['id'] == sid and g.nodes[m]['type'] == 'mention'] for sid in set(sents)}
+   
 
 
 def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
@@ -415,19 +455,19 @@ def compute_form_accuracy(system: List[nx.DiGraph], salience_metrics: pd.DataFra
 
     return true/pdebug((false+true))
 
-def to_excel(system: List[nx.DiGraph]):
-    from pathlib import Path
-    import shutil
-
-    excel_name = Path(f'report-{make_file_tag()}.xlsx')
-
-    with pd.ExcelWriter(excel_name, mode='w') as xls:
-        salience_metrics = report_salience_metrics(system)
-        report_raw_data(system).to_excel(xls, index=False, sheet_name='data')
-        report_edges(system,include_sent_mates=True, include_participants=False).to_excel(xls, index=False, sheet_name='refs')
-        report_chains(system).to_excel(xls, index=False, sheet_name='chains')
-        report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
-        salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
+# def to_excel(system: List[nx.DiGraph]):
+#     from pathlib import Path
+#     import shutil
+#
+#     excel_name = Path(f'report-{make_file_tag()}.xlsx')
+#
+#     with pd.ExcelWriter(excel_name, mode='w') as xls:
+#         salience_metrics = report_salience_metrics(system)
+#         report_raw_data(system).to_excel(xls, index=False, sheet_name='data')
+#         report_edges(system,include_sent_mates=True, include_participants=False).to_excel(xls, index=False, sheet_name='refs')
+#         report_chains(system).to_excel(xls, index=False, sheet_name='chains')
+#         report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
+#         salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
 
 #         report_form_rankings(system,salience_metrics).to_excel(xls, index=False, sheet_name='form_ranks')
 
@@ -826,5 +866,10 @@ def main(argv=None):
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_disk(system, args)
 
+def debug():
+    # _diagnose_edges([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
+    _diagnose_intrasent([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
+
 if __name__ == "__main__":
-    main()
+    debug()
+    # main()
