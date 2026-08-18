@@ -88,9 +88,7 @@ The present study is suitable to test such interactions thanks to being a corpus
 Grammatical role of \ant is one of the major factors that is widely thought to influence referential choice.
 In Centering Theory \parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the referents in their competition to receive a pronominal reference, in the descending order of subject, object(s), and others (but also see \cite{strube-hahn-1999-functional}).
 
-Many empirical studies demonstrated that subject
-antecedents are more likely to be referred to with pronouns than non-subject
-antecedents
+Many empirical studies demonstrated that subject antecedents are more likely to be referred to with pronouns than non-subject antecedents
 \parencite[e.g.,][]{
   gordon-etal-1993-pronouns,
   stevenson-etal-1994-thematic,
@@ -210,10 +208,21 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 \todo{zero subj ile obj'lara ayri bir bakalim}
 \todo{we need to look at the independence of the accessiblity and sentence position relation from grammatical role. \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
 
+We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the begining and the end of the sentence, respectively.
+We name these word order based topicality features \feature{awo} and \feature{rwo} for \ant and \reff, respectively.
+By this non-binary measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-et-al-1986-meaning}, which, we think, might better apply to flexible word order languages like Turkish.
+
+For a mention $m$ in sentence $s$, we define \feature{awo} and \feature{rwo} features as follows:
+
 \ex.
-\textit{Sentence topicality features}:
-\a. \feature{awo}: sentential position of \ant, as a measure of how \enquote{sentence topical} \ant is;
-\b. \feature{rwo}: sentential position of \reff.\todo{ayrintilarini yazacagiz.}
+\a.
+If \feature{aform} is \fvalue{zero}, then \feature{awo} = 0.0;
+\b.
+else, \feature{awo} = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
+\b.
+Likewise for \feature{rwo}.
+
+Caveat: In computing \feature{awo}, if there are multiple mentions to the entity under consideration in the host sentence of \ant, we take the first mention as the reference point for computing the sentential position of \ant.
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
