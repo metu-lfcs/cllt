@@ -1,4 +1,4 @@
-from typing import Union, List, Dict, Tuple, TypeVar, Any, Callable
+from typing import List, Dict, Tuple, Any, Callable
 import json
 import networkx as nx
 import itertools
@@ -119,9 +119,9 @@ def debug(data: Dict) -> Dict:
 
 ## Mention Operations
 
-def mention_rank(node: int, g:nx.DiGraph, count=0, mention_filter=lambda x:True) -> int:
+def mention_rank(node: int, g:nx.DiGraph, count=0, mention_filter=lambda _ :True) -> int:
     if (typ := g.nodes[node]['type']) == 'target':
-        return count + 1 
+        return count + 1
     elif typ == 'mention':
         return mention_rank(g.nodes[node]['ant'],
                             g,
@@ -138,11 +138,11 @@ def get_first_mention(node: int, g:nx.DiGraph, result=None) -> int:
     else:
         return get_first_mention(list(g.successors(node))[0], g, node)
 
-def get_last_mention(node: int, g:nx.DiGraph, result=None, mention_filter=lambda x: True) -> int:
+def get_last_mention(node: int, g:nx.DiGraph, mention_filter=lambda _ : True) -> int | None:
     if  not g.nodes[node]['pre']:
         return node if mention_filter(node) else None
     else:
-        return get_last_mention(g.nodes[node]['pre'], g, node, mention_filter) or (node if mention_filter(node) else None)
+        return get_last_mention(g.nodes[node]['pre'], g, mention_filter) or (node if mention_filter(node) else None)
 
 # def word_order(mention: int, g: nx.DiGraph) -> float:
 #     sent = g.nodes[mention]['sentence']
@@ -153,8 +153,8 @@ def word_order(mention: dict) -> dict:
     mention['wo'] =  0 if (mention['form'] == 'zero' and mention['role'] != 'poss') else ((mention['start'] - sent['start'])/(sent['end']-sent['start']) + 1)
     return mention
 
-def first_mention(mention: int, g: nx.DiGraph) -> int:
-    mention: Dict = g.nodes[mention]
+def first_mention(m: int, g: nx.DiGraph) -> int:
+    mention: Dict = g.nodes[m]
     sent: int = mention['sentence']
     mentions: List[int] = mentions_in_sentence(sent['id'], g)
     if len(mentions) > 1:
@@ -200,7 +200,7 @@ def mdensity(mention: int,
 
 #     return (g.nodes[mention]['start'] - sent['start'])/(sent['end']-sent['start'])
 
-def tt_sentence(ref: dict, ant: dict, g: nx.DiGraph) -> int:
+def tt_sentence(ref: dict, g: nx.DiGraph) -> int:
     return\
      int(
          # speaker of the previous sentence
@@ -216,7 +216,6 @@ def tt_mention(ref: dict, ant: dict) -> int:
 
 def report_dialogs(system: List[nx.DiGraph]) -> list[dict[str,Any]]:
     return [g.graph for g in system]
-
 
 def _diagnose_edges(system: List[nx.DiGraph]) -> None:
     for g in system:
@@ -255,7 +254,7 @@ def _diagnose_multi_mention_sents(system: List[nx.DiGraph]) -> None:
         dialog = g.graph["dialog"]
         sents = [g.nodes[m]['sentence']['id'] for m in g.nodes if g.nodes[m]['type'] == 'mention']
         mention_sents = {sid: [m for m in g.nodes if g.nodes[m]['sentence']['id'] == sid and g.nodes[m]['type'] == 'mention'] for sid in set(sents)}
-   
+
 
 
 def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
@@ -611,6 +610,17 @@ def add_entities(g: nx.DiGraph) -> nx.DiGraph:
         g.nodes[node]['entity'] = find_entity(node, g)
     return g
 
+
+def _improved_ant(node: int, g: nx.DiGraph) -> Dict:
+    """Replace node with a coreferential one earlier in the sentence, if exists."""
+    current: Dict = g.nodes[node]
+    sentence: int = current['sentence']['id']
+    entity: int = current['entity']
+    mentions: list[int] = mentions_in_sentence(sentence, g)
+    coref_class: list[int] = [m for m in mentions if g.nodes[m]['entity'] == entity and m != node]
+    return current if not coref_class else g.nodes[sorted(coref_class, key=lambda m: g.nodes[m]['start'])[0]]
+
+
 def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
     attrs = {(i,j):{'aid': j,
                     'rid': i,
@@ -621,7 +631,8 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'aroleq': {'subj':3, 'obj':1, 'poss': 2}.get(ant['role'], 0),
                     'rrole': ref['role'],
                     'rfm': first_mention(ref['id'],g), # ref is first mention in its sentence
-                    'awo': ant['wo'],
+                    # 'awo': ant['wo'],
+                    'awo': _improved_ant(j, g)['wo'], # adjusted word order of antecdent
                     'rwo': ref['wo'],
                     'asent': ant['sentence']['id'],
                     'rsent': ref['sentence']['id'],
@@ -650,7 +661,7 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'mdensity_as': mdensity(i,g,strategy='all_s'),
                     'mdensity_m': mdensity(i,g,strategy='mentions'),
                     'mdensity_s': mdensity(i,g,strategy='sentences'),
-                    'tt_sentence': tt_sentence(ref, ant, g),
+                    'tt_sentence': tt_sentence(ref, g),
                     'tt_mention': tt_mention(ref, ant),
                     'speaker': ref['speaker'],
                     'dialog': g.graph['dialog']
@@ -866,10 +877,10 @@ def main(argv=None):
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_disk(system, args)
 
-def debug():
+def debugg():
     # _diagnose_edges([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
     _diagnose_intrasent([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
 
 if __name__ == "__main__":
-    debug()
-    # main()
+    # debugg()
+    main()
