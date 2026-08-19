@@ -1,0 +1,36 @@
+\section{Terminology and notation}
+\label{sc:terminology}
+
+A linguistic expression used by a speaker to refer to a physical or abstract object is a \term{mention}.
+We use \term{entity} and \term{referent} interchangeably to talk about the object targeted by a mention.
+Mentions include not only overt referring expressions but also phonologically null items like dropped pronouns (licensed by agreement) or elided arguments.
+The \term{referential form} of a mention denotes the realization of a mention as a full noun phrase (\fvalue{fullnp}), an overt pronoun (\fvalue{overt}), or a null expression (\fvalue{zero}).
+
+Two mentions are \term{coreferential} when they target the same referent.
+%
+In this study we are mainly concerned with mentions that are coreferential with at least one other mention that textually/temporally precedes it.
+%
+Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.
+%
+In this regard, our basic unit of analysis will be a \term{coreference relation}, which we will also call \term{coreference pair}, rather than an individual mention.
+
+Put some symbolism
+
+Adapting from \textcite{same-van-deemter-2020-linguistic}, we will name the components of a coreference relation as \ANT (suggestive of \enquote{antecedent}) and \REF.
+%
+\REF will always denote the mention whose form we aim to predict.
+%
+As will be clarified in due course, it is not always correct to think of \ANT as a particular mention.
+%
+It rather denotes an abstract bundle of information already available at the point of \REF that might be playing a role in determining its form.
+%
+In the most simple case, where one is interested in the effect of the textual distance between the two successive mentions of an entity on the form of the later mention, \ANT will simply be the first mention of the pair.
+%
+But take a more intricate context of investigation, where, say, one is interested in how the referential form of a mention depends on whether the target entity is, or is not, what the previous sentence was about (see \S\ref{sc:senttop}).
+In such a context, what \ANT symbolizes is not the closest mention of the target entity, but the \enquote{earliest} mention of the entity in the previous sentence, for it is this property that approximately makes an entity the topic of a sentence.
+If there is a single mention of the entity in the previous sentence, then the notion in the distance investigation and the topic investigation coincide.
+Otherwise, we look at the latest mention for distance, and earliest for topic.
+%
+
+Our analytic categories will be prefixed by \feature{A-} and \feature{R-} accordingly, e.g.\ \AForm and \RForm denote the referential forms of the mentions in a coreference pair.
+
