@@ -1,5 +1,5 @@
 %! TeX root = ../cllt.tex
-\section{Introduction and Motivation}
+\section{Introduction}
 
 % \paragraph{General intro}
 Speakers can refer to a discourse entity using linguistic forms of a varying degree of explicitness.
@@ -27,7 +27,7 @@ In dialogue, these factors may further interact with speaker roles and turn tran
 %
 For example, a referent that has recently been mentioned by the current speaker may not have the same discourse status as one introduced by the addressee, even when the two mentions are equally recent.
 %
-The influence of these factors may also depend on the communicative task, the speaker's goals, and the information available to the addressee.
+The influence of these factors may also depend on the communicative task, the speaker's goals, and the information the speaker believes to be available to the addressee.
 
 % \paragraph{Why situated dialogs, why corpus}
 Empirical evidence concerning these factors remains fragmented across languages, experimental paradigms, and individual predictor variables.
@@ -92,27 +92,13 @@ Linguistically, it examines a three-way contrast among full noun phrases, overt 
 \b.
 Methodologically, it combines detailed manual coreference annotation, feature-based statistical analysis, and supervised predictive modeling to compare the contributions of multiple sources of discourse information.
 
-% \paragraph{Terminology}
-\label{pg:terminology}
-Some notes on our terminology are in order.
-A linguistic expression used by a speaker to refer to a physical or abstract object is a \term{mention}.
-We use \term{entity} and \term{referent} interchangeably to talk about the object targeted by a mention.
-Mentions include not only overt referring expressions but also phonologically null items like dropped pronouns (licensed by agreement) or elided arguments.
-The \term{referential form} of a mention denotes the realization of a mention as a full noun phrase (\feature{fullnp}), an overt pronoun (\feature{overt}), or a null expression (\feature{zero}).
-Two mentions are \term{coreferential} when they target the same referent.
-Our unit of analysis will always be a textually ordered pair of coreferential mentions with no intervening coreferential mentions.%
-\footnote{%
-  To clarify, let $\mu^{(\epsilon)}_\iota$ denote a mention with the textual position $\iota$ and the target entity $\epsilon$.
-  We are interested in pairs $\langle m^{(e)}_i,n^{(e)}_j\rangle$ such that $i < j$ and there is no $p^{(e)}_k$ with $i < k < j$.
-}
-Adapting the terminology of \textcite{same-van-deemter-2020-linguistic}, we call the first component of such a pair \ant and the second component \reff.
-Our analytic categories will be named accordingly with \feature{a-} and \feature{r-} prefixes, e.g.\ we will use \feature{aform} and \feature{rform} to talk about the referential forms of the mentions in a coreferential pair.
-Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.
-
 % \paragraph{Organization}
+\medskip\noindent
 The rest of the paper is organized as follows:
+\S\ref{sc:terminology} presents the terminology and notation we employ in the paper.
 \S\ref{sc:features} develops the theoretical motivation and operationalization of the predictor domains;\todo{Predictor domain terimi acik mi?
   Yaygin bir seyse Ok, degilse Ok degil :)}
 \S\ref{sc:corpus} presents the corpus;
 \S\ref{sc:analyses} and \ref{sc:model} present the statistical and predictive analyses;
 \S\ref{sc:disco} discusses the implications and limitations of the findings.
+
