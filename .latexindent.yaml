@@ -46,6 +46,8 @@ fineTuning:
             %      # <-- added
             |
             \\     # <-- added
+            |
+            \}     # <-- added
           )
         )
       )

@@ -1,5 +1,7 @@
-\section{Terminology and notation}
+\section{Conceptual framework and terminology}
 \label{sc:terminology}
+
+In this section we lay our assumptions and terminological conventions regarding the basic units of analysis in our study.
 
 A linguistic expression used by a speaker to refer to a physical or abstract object is a \term{mention}.
 We use \term{entity} and \term{referent} interchangeably to talk about the object targeted by a mention.
@@ -7,30 +9,99 @@ Mentions include not only overt referring expressions but also phonologically nu
 The \term{referential form} of a mention denotes the realization of a mention as a full noun phrase (\fvalue{fullnp}), an overt pronoun (\fvalue{overt}), or a null expression (\fvalue{zero}).
 
 Two mentions are \term{coreferential} when they target the same referent.
-%
-In this study we are mainly concerned with mentions that are coreferential with at least one other mention that textually/temporally precedes it.
-%
-Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.
-%
-In this regard, our basic unit of analysis will be a \term{coreference relation}, which we will also call \term{coreference pair}, rather than an individual mention.
+The study focuses on mentions that are coreferential with at least one other mention that textually (and therefore temporally) precedes it.
+Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.\todo{makalenin basligini reference'tan co-reference'a cevirmek gerek gibi.}
+In this regard, our basic unit of analysis will be a \term{coreference relation}, rather than an individual mention.
+We shorten it to \term{coreference}, as long as the context allows.
 
-Put some symbolism
+Every coreference involves a single target entity, which we will name \ENT.%
+\footnote{%
+  I.e.\ our notion of coreference is strict, excluding \enquote{quasi-coreference} cases like associative, aka.\ bridging, anaphora.
+}
+The set of mentions of a particular \ENT is a \term{coref(erence) class}.
+Each unit (or data point) in our analyses singles out from this class a pivotal mention of \ENT, which will be named \REF.
+The referential form of \REF will be of interest for that particular data point.%
+\footnote{%
+  We adapt the symbols \REF and \ANT (suggestive of \enquote{antecedent}) from \cite{same-van-deemter-2020-linguistic}.
+}
 
-Adapting from \textcite{same-van-deemter-2020-linguistic}, we will name the components of a coreference relation as \ANT (suggestive of \enquote{antecedent}) and \REF.
-%
-\REF will always denote the mention whose form we aim to predict.
-%
+The third component of a coreference is \ANT.
+There are some potentially confusing points about \ANT which better be taken guard against from the very beginning.
+For this purpose, we introduce a symbolic notation to talk about various coreference configurations encountered and analyzed in the paper.
+
+\ex.
+For a coreference instance involving some \ENT.
+\a.
+Sentence: Square brackets indicate sentence boundaries.
+\b.
+Mention: $m_i$ indicate mentions of \ENT.
+\b.
+Exclusive stretch: `$\nonezone$' indicates possibly empty sentence-internal content that does not include any mention of \ENT.
+\b.
+Non-exclusive stretch: `$\anyzone$' indicates possibly empty sentence-internal content that \emph{may} include mention(s) of \ENT.
+\b.
+Repetition: `*' indicates a repetition of zero or more.
+\b.
+Some mentions of \ENT will appear as \ANT and \REF.
+\z.
+
+In the most simple case, where one is interested in how the textual distance between the two successive mentions of an entity affect the form of the second mention, there are two possible configurations:
+
+\ex.
+\a.\label{ex:simp1} $[\anyzone\ANT\nonezone\REF\anyzone]$
+\b.\label{ex:simp2} $[\anyzone\ANT\nonezone]\,[\nonezone]\!\!*\,[\nonezone\REF\anyzone]$
+\z.
+
+The configuration (\ref{ex:simp1}) depicts a case where we have a sentence-internal coreference.%
+\footnote{%
+  We care to distinguish between coreference and binding, \cite{buring-2005-binding}, and make sure that none of the sentence-internal cases we include involves the latter, which is governed by syntactic configuration rather than semantic or pragmatic principles.
+}
+A given sentence may have more than one coreference instance of this sort, each involving separate successive pairs of mentions.
+The configuration (\ref{ex:simp2}) is a scenario where the coreference relation reaches beyond sentence boundaries, but still without any intervening mention from the coref class of \ENT.
+
+Let us now take a more intricate context of investigation, where, say, one is interested in how the referential form of a mention depends on whether or not the previous sentence is about the target entity, where aboutness is decided on the basis of how close to the beginning an entity is mentioned in the sentence (see \S\ref{sc:senttop}).
+Given the possibility of multiple mentions of the entity in the previous sentence, let us first inspect the general configuration of possible cases:
+
+\ex.\label{ex:comp} $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone] [\nonezone \REF \anyzone]$ for $n \ge 1$.
+
+In a configuration like (\ref{ex:comp}), what we want \ANT to symbolize would not be the closest mention ($m_n$), but the \enquote{earliest} one, since it this positional property approximately pertains to the topic of the sentence.
+Therefore, the fully specified schema for this investigation on topicality is,
+
+\ex.
+$[\nonezone \ANT \anyzone]  [\nonezone \REF \anyzone]$
+\z.
+which would boil down to (\ref{ex:simp2}) for $n=1$, except that we do not tolerate any intervening sentences.
+
+Apart from the constants \REF, \ANT, and \ENT denoting components of the coreference instance under discussion, we employ the typographic convention of \feature{FeatureName} and \fvalue{feature\_value} to talk about our analytic categories and the values they get.
+We use the prefixes \feature{A-} and \feature{R-} in feature names to signify which component of the coreference relation they belong to (e.g.\ \AForm and \RForm denote the referential forms of \ANT and \REF, respectively).
+
 As will be clarified in due course, it is not always correct to think of \ANT as a particular mention.
 %
-It rather denotes an abstract bundle of information already available at the point of \REF that might be playing a role in determining its form.
-%
-In the most simple case, where one is interested in the effect of the textual distance between the two successive mentions of an entity on the form of the later mention, \ANT will simply be the first mention of the pair.
-%
-But take a more intricate context of investigation, where, say, one is interested in how the referential form of a mention depends on whether the target entity is, or is not, what the previous sentence was about (see \S\ref{sc:senttop}).
-In such a context, what \ANT symbolizes is not the closest mention of the target entity, but the \enquote{earliest} mention of the entity in the previous sentence, for it is this property that approximately makes an entity the topic of a sentence.
-If there is a single mention of the entity in the previous sentence, then the notion in the distance investigation and the topic investigation coincide.
-Otherwise, we look at the latest mention for distance, and earliest for topic.
-%
+It is rather an abstract bundle of information already available at the point of \REF that might play a role in determining its form.
 
-Our analytic categories will be prefixed by \feature{A-} and \feature{R-} accordingly, e.g.\ \AForm and \RForm denote the referential forms of the mentions in a coreference pair.
+% we disregard intra-sentential coreference relations in this study. the reason is that the referential form of the coreferential mention in the intra-sentential case is goverened, at least to a very large extent, by the structural configuration of the sentence. a variant like,
+%
+% \ex. grab it in a way that \emph{the yellow triangle's} hypotenuse faces downwards.
+%
+% where the same coreferential relation is intended to be maintained is odd, of not totally unaccaptable, in english. crucially, it is well-known that the issue is not a simple matter of linear order, as the following sentence still suffers the same oddness:
+%
+% \ex. in a way that \emph{the yellow triangle's} hypotenuse faces downwards.
+%
+% this move, which may appear arbitrary from the perspective of english, is imperative for turkish, our case language. take the following actual example from our corpus (\feature{dialog}:\fvalue{burcin4}):
+%
+% \exg.\label{ex:ytriangle}%
+% Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
+% \\
+% yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn.
+% Imp\\
+% \enquote*{Turn the yellow triangle in a way that its hypotenuse faces downwards.
+% }
+% \z.
+% that involves a intra-sentential coreference.
+%
+% One difference from the English counterpart is that an overt pronoun is replaced with a zero form licenced by agreement on the possessive marker on \textit{hypotenuse}. 
+%
+%
+%
+% Put some symbolism
 
