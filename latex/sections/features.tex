@@ -34,8 +34,7 @@ This type of approach unifies the comprehension and production aspects of refere
 
 % \paragraph{Inferential}
 The alternative to the mapping approach is the inferential approach, which does not attribute to referential expressions any inherent function of guiding the hearer in reference resolution.
-This approach, as \textcite[337]{bach-1998-review} puts it, holds \enquote{that the different degrees of accessibility associated with different types of referring expressions are not encoded at all and that the correlation is instead a by-product of the interaction between semantic information that \emph{is} encoded by these expressions and general facts about rational communication.
-}
+This approach, as \textcite[337]{bach-1998-review} puts it, holds \enquote{that the different degrees of accessibility associated with different types of referring expressions are not encoded at all and that the correlation is instead a by-product of the interaction between semantic information that \emph{is} encoded by these expressions and general facts about rational communication.}
 %
 The Rational Speech Act models of reference production \parencite{frank-goodman-2012-predicting}, which bring together Bayesian probabilistic modeling, conventional semantics, and principles of rational communication \parencite{grice-1975-logic}, are typical examples of the inferential paradigm.
 
@@ -52,9 +51,8 @@ Instead, we focus on determining the relative weights, and gauging interactions,
 }
 
 We now discuss in turn the features we explore.
-In a coreference pair, our prediction target is the form of \REF, denoted by \RForm.
+In a coreference pair, our prediction target is the form of \REF, denoted by \RForm (see \S\ref{sc:terminology}).
 All the features discussed below will be a parameter in predicting \RForm.
-To aid readability, we end each subsection with the parameter names used in our analyses (\S\ref{sc:analyses} and \S\ref{sc:model}).%
 
 \subsection{Distance/Recency}
 
@@ -115,7 +113,8 @@ Likewise, in a study on Turkish, \textcite{turan-1995-null} found that null pron
 Additionally, they found that null pronouns are more flexible in this division of labor than overt pronouns.
 
 Grammatical role, however, is usually thought to interact with some other aspects of \ANT, like its linear position in the sentence, its recency, topicality of the referent entity both locally in the sentence and globally in the discourse, and possibly others.
-We also aim to explore these interactions, as will be discussed below.
+We also aim to explore these interactions below.
+Taken in isolation the relevant features and their values are,
 
 \ex.
 \textit{Grammatical role features}:
@@ -124,8 +123,13 @@ We also aim to explore these interactions, as will be discussed below.
 \b.
 Values: \fvalue{subj}, \fvalue{obj}, \fvalue{s\_subj} (\enquote*{s} for subordinate), \fvalue{s\_obj}.
 
-Caveat: As we take into consideration only \ANT-\REF pairs that are not sentence mates, the cases where \ANT has coreferential mentions in its host sentence need special treatment.
-Take the following example from our corpus (Dialog code: \fvalue{burcin4}):
+In picking the \ANT for a coreference instance in the interest of grammatical role, care needs to be taken in the following cases:
+
+\ex.\label{ex:multi} $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone] [\nonezone \REF \anyzone]$ for $n \ge 2$.
+\z.
+namely those with more than one coreferential mention in the sentence preceding that of \REF.
+
+As a concrete instance of the multi-mention first sentence in (\ref{ex:multi}), take the following sentence from our corpus (Dialog code: \fvalue{burcin4}):
 
 \exg.\label{ex:ytriangle}%
 Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
@@ -135,13 +139,21 @@ Imp\\
 \enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.
 }
 
-There are two mentions of the entity \enquote{yellow triangle} in (\ref{ex:ytriangle}), the first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc') and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
-When it comes to the grammatical role of the antecedent, we take the former mention's grammatical role as \ARole as it is hierarchically higher than the latter mention embedded in the adjunct.
-We follow the hierarchy of \fvalue{subj} $>$ \fvalue{obj} $>$ \fvalue{s\_subj} $>$ \fvalue{s\_obj}.
-A decision based on proximity would have picked the latter mention's role.
+There are two mentions of \ENT \enquote{yellow triangle} in (\ref{ex:ytriangle}), the first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc') and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
+A choice of \ANT based on textual proximity would pick the second mention ($m_2$) which will set \feature{ARole} to \fvalue{s-subj}.%
+\footnote{%
+  To be precise, the second mention is the possessor of the subordinate subject.
+  We stick to the current coarser categorization for any finer one leaves too few data points to examine for infrequent types of observations.
+}
 
-As the discussion above would clarify, the notion we symbolize as \ANT is not a simple name for the \enquote{immediately preceding coreferential mention}.
-It rather is a symbol that represents the information rooted in the preceding discourse that is thought to have a bearing on referential choice.
+This choice, however, apparently runs counter to the main intuition capitalized on theories like Centering, namely that syntactic prominence of a mention, which increases with hiearchical command, has a facilitating effect on the pronominalization of a coreferential mention in the following sentence.
+In (\ref{ex:ytriangle}) there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
+
+In the face of this, we employ the following principle in tracking the feature \feature{ARole}:
+
+\ex.
+\ARole selection:\\
+In determining \ARole, pick as \ANT, the mention in coref class with the hightest role in the hierarchy \fvalue{subj} $>$ \fvalue{obj} $>$ \fvalue{s\_subj} $>$ \fvalue{s\_obj}.
 
 \subsection{Topicality}
 
@@ -248,7 +260,18 @@ else, \feature{awo} = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}
 Likewise for \feature{rwo}.
 \z.
 
-Caveat: In computing \feature{awo}, if there are multiple mentions to the entity under consideration in the host sentence of \ANT, we take the first mention as the reference point for computing the sentential position of \ant.
+The logic we argued above to apply for the selection of \ANT in the case of grammatical role appears to apply here, as well.
+The degree of topicality of an \ENT in a given sentence needs to be determined by the prosimity of its \emph{first} mention in that sentence.
+Thus, we collect \AWO metrics thus:
+
+\ex.
+\AWO selection:\\
+If there are multiple mentions of \ENT in the antecedent sentence, pick the earliest one in computing \AWO.
+
+\todo{Bence bu word order isi buna da bakariz dedigimiz zamandan basimiza bela kalan bir terminology.
+  Bunu ATop gibi (antecedent topicality) gibi biseyle degistirsek de olabilir gibi.
+  Mevcut durumda gereksiz karisiklik oluyor gibi geliyor bana.
+}
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
