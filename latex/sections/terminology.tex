@@ -12,7 +12,7 @@ Two mentions are \term{coreferential} when they target the same referent.
 The study focuses on mentions that are coreferential with at least one other mention that textually (and therefore temporally) precedes it.
 Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.\todo{makalenin basligini reference'tan co-reference'a cevirmek gerek gibi.}
 In this regard, our basic unit of analysis will be a \term{coreference relation}, rather than an individual mention.
-We shorten it to \term{coreference}, as long as the context allows.
+We shorten it to \term{coreference)}, as long as the context allows.
 
 Every coreference involves a single target entity, which we will name \ENT.%
 \footnote{%
@@ -25,7 +25,7 @@ The referential form of \REF will be of interest for that particular data point.
   We adapt the symbols \REF and \ANT (suggestive of \enquote{antecedent}) from \cite{same-van-deemter-2020-linguistic}.
 }
 
-The third component of a coreference is \ANT.
+The third component of a coreference instance is \ANT.
 There are some potentially confusing points about \ANT which better be taken guard against from the very beginning.
 For this purpose, we introduce a symbolic notation to talk about various coreference configurations encountered and analyzed in the paper.
 
@@ -40,54 +40,51 @@ Exclusive stretch: `$\nonezone$' indicates possibly empty sentence-internal cont
 \b.
 Non-exclusive stretch: `$\anyzone$' indicates possibly empty sentence-internal content that \emph{may} include mention(s) of \ENT.
 \b.
-Repetition: `*' indicates a repetition of zero or more.
+Repetition: `$*$' indicates a repetition of zero or more.
 \b.
 Some mentions of \ENT will appear as \ANT and \REF.
 \z.
 
-In the most simple case, where one is interested in how the textual distance between the two successive mentions of an entity affect the form of the second mention, there are two possible configurations:
+In the most simple case, where one is interested in how the textual distance between the two successive mentions of an entity affects the form of the second one, there are two possible configuration schemas:%
+\footnote{%
+  Unless stated otherwise our schemas are underspecified regarding their left and right context, i.e.\ they have an invisible $[\anyzone]\,\sentrep$ on both sides.
+}
 
 \ex.
 \a.\label{ex:simp1} $[\anyzone\ANT\nonezone\REF\anyzone]$
-\b.\label{ex:simp2} $[\anyzone\ANT\nonezone]\,[\nonezone]\!\!*\,[\nonezone\REF\anyzone]$
+\b.\label{ex:simp2} $[\anyzone\ANT\nonezone]\,[\nonezone]\sentrep\,[\nonezone\REF\anyzone]$
 \z.
 
-The configuration (\ref{ex:simp1}) depicts a case where we have a sentence-internal coreference.%
+Schema (\ref{ex:simp1}) depicts cases of sentence-internal coreference.%
 \footnote{%
   We care to distinguish between coreference and binding, \cite[Ch.\ 4]{buring-2005-binding}, and make sure that none of the sentence-internal cases we include involves the latter, which is governed by syntactic configuration rather than semantic or pragmatic principles.
 }
 A given sentence may have more than one coreference instance of this sort, each involving separate successive pairs of mentions.
-The configuration (\ref{ex:simp2}) is a scenario where the coreference relation reaches beyond sentence boundaries, but still without any intervening mention from the coref class of \ENT.
+%
+In schema (\ref{ex:simp2}), the coreference relation reaches beyond \REF's sentence, still without intervening mentions from the coref class of \ENT.
 
-Let us now take a more intricate context of investigation, where, say, one is interested in how the referential form of a mention depends on whether or not the previous sentence is about the target entity, where aboutness is decided on the basis of how close to the beginning an entity is mentioned in the sentence (see \S\ref{sc:senttop}).
-Given the possibility of multiple mentions of the entity in the previous sentence, let us first inspect the general configuration of possible cases:
+Let us now take a more intricate context of investigation, where, say, one is interested in how the form of \REF depends on whether or not the immediately preceding sentence was about \ENT.
+Also assume aboutness is decided on the basis of how close to the beginning an entity is mentioned in the sentence (see \S\ref{sc:senttop}).
+The abstract schema in (\ref{ex:comp}) represents the possibility of multiple mentions of \ENT in the preceding sentence, leaving \ANT unspecified:
 
 \ex.\label{ex:comp} $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone] [\nonezone \REF \anyzone]$ for $n \ge 1$.
+\z.
 
-In a configuration like (\ref{ex:comp}), what we want \ANT to symbolize would not be the closest mention ($m_n$), but the \enquote{earliest} one, since it this positional property approximately pertains to the topic of the sentence.
-Therefore, the fully specified schema for this investigation on topicality is,
+In such a configuration, basing the selection of \ANT on distance (i.e.\ always picking $m_n$) would go wrong for $n>1$.
+Instead, the right choice is to pick the \enquote{earliest} mention $m_1$.
+Therefore, the fully specified schema for the investigation on topicality in the above sense is,
 
 \ex.
 $[\nonezone\ANT\anyzone]  [\nonezone\REF\anyzone]$
 \z.
 which would boil down to (\ref{ex:simp2}) for $n=1$, except that we do not tolerate any intervening sentences.
 
-Apart from the constants \REF, \ANT, and \ENT denoting components of the coreference instance under discussion, we employ the typographic convention of \feature{FeatureName} and \fvalue{feature\_value} to talk about our analytic categories and the values they get.
+Apart from the constants \REF, \ANT, and \ENT, we employ the typographic convention of \feature{FeatureName} and \fvalue{feature\_value} to talk about our analytic categories and the values they get.
 We use the prefixes \feature{A-} and \feature{R-} in feature names to signify which component of the coreference relation they belong to (e.g.\ \AForm and \RForm denote the referential forms of \ANT and \REF, respectively).
 
-As will be clarified in due course, it is not always correct to think of \ANT as a particular mention.
+In summary, we use pattern matching schemata to describe what counts as a relevant observation given a particular type of inquiry.
 %
-It is rather an abstract bundle of information already available at the point of \REF that might play a role in determining its form.
-
-%
-% \ex. grab it in a way that \emph{the yellow triangle's} hypotenuse faces downwards.
-%
-%
-% \exg.\label{ex:ytriangle}%
-% Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
-% \\
-% yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn.
-% Imp\\
-% \enquote*{Turn the yellow triangle in a way that its hypotenuse faces downwards.
-% }
-% \z.
+Given a schema, \REF is the pivotal mention whose form (\RForm) is our major dependent.
+It is not, however, always correct to think of \ANT as the closest, or even a particular, mention coreferential with \REF.
+It is rather a bundle of information already available at the point of \REF, and is hypothesized to play a role in determining \RForm.
+The next section further clarifies this last point.
