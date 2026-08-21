@@ -20,17 +20,17 @@ Variance-inflation factors (VIFs) computed on the fitted design matrix additiona
 
 The principal redundancy patterns were theoretically coherent.
 Sentence and word distance were strongly correlated ($r \approx 0.80$-$0.90$), as were mention- and entity-based competition measures at corresponding discourse windows ($r \approx 0.85$-$0.95$).
-The four density measures also formed a strongly correlated family ($r \approx 0.70$-$0.95$), while mention rank was moderately related to density ($r \approx 0.30$-$0.50$).
+The four density measures also formed a strongly correlated family ($r \approx 0.70$-$0.95$), while mention rank was moderately related to density ($r \approx 0.30$-$0.50$).\todo{mention rank ilk ve tak burada geciyor}
 Antecedent and current sentence position were strongly associated ($r \approx 0.80$) and moderately negatively related to density ($r \approx -0.30$ to $-0.50$).
 These patterns motivated the retention of representative measures from each theoretical domain rather than the simultaneous inclusion of every available operationalization.
 
 Feature selection was guided by theoretical relevance, availability at the point of production, and statistical parsimony.
 Predictors were not removed solely because their bivariate association was weak: variables central to accounts of accessibility, grammatical salience, competition, and interactional structure were retained where they could serve as theoretically necessary controls.
 Conversely, redundant measures were excluded to improve interpretability.
-Word distance (\feature{wdist}) was retained instead of sentence distance and absolute sentence indexes; mention-based intervening competition (\feature{mcomp3}) was retained instead of the highly correlated entity-based measures and alternative competition windows; and mention-level turn transition (\feature{tt\_mention}) was retained instead of the weaker, overlapping sentence-level measure.
+Word distance (\WDist) was retained instead of sentence distance and absolute sentence indexes; mention-based intervening competition (\MCompAntRef) was retained instead of the highly correlated entity-based measures and alternative competition windows; and mention-level turn transition (\TTMen) was retained instead of the weaker, overlapping sentence-level measure.
 The dialogue identifier was not entered as a fixed predictor because dialogue-level heterogeneity was represented in the hierarchical models and dialogue was used as the grouping unit in predictive evaluation.
 
-The final feature set comprised antecedent form (\feature{aform}), antecedent and current grammatical role (\feature{arole}, \feature{rrole}), mention-level turn transition (\feature{tt\_mention}), speaker role (\feature{speaker}), word distance (\feature{wdist}), intervening competition (\feature{mcomp3}), global and local discourse density (\feature{mdensity\_a}, \feature{mdensity\_m}), and antecedent sentence position (\feature{awo}).
+The final feature set comprised antecedent form (\AForm), antecedent and current grammatical role (\ARole, \RRole), mention-level turn transition (\TTMen), speaker role (\Speaker), word distance (\WDist), intervening competition (\MCompAntRef), global and local discourse density (\GloMDen, \LocMDen), and antecedent sentence position (\AWO).
 Table~\ref{tab:included_features} summarizes their theoretical organization.
 The same substantive feature set was used in the adjusted and predictive analyses, with estimation-specific preprocessing described below.
 
@@ -40,23 +40,23 @@ The same substantive feature set was used in the adjusted and predictive analyse
   \label{tab:included_features}
   \begin{tabular}{p{3cm}p{3.5cm}p{6.5cm}}
     \toprule
-    \textbf{Theoretical Dimension}                & \textbf{Feature}      & \textbf{Empirical and Theoretical Motivation}                           \\
+    \textbf{Theoretical Dimension}                & \textbf{Feature} & \textbf{Empirical and Theoretical Motivation}                           \\
     \midrule
-    \textbf{Linguistic Form and Grammatical Role} & \feature{aform}       & Antecedent form continuity or shift (Cramér's V = 0.299)                \\
-                                                  & \feature{arole}       & Grammatical role salience (Cramér's V = 0.064)                          \\
-                                                  & \feature{rrole}       & Grammatical role salience (Cramér's V = 0.12)                           \\
+    \textbf{Linguistic Form and Grammatical Role} & \AForm           & Antecedent form continuity or shift (Cramér's V = 0.299)                \\
+                                                  & \ARole           & Grammatical role salience (Cramér's V = 0.064)                          \\
+                                                  & \RRole           & Grammatical role salience (Cramér's V = 0.12)                           \\
     \midrule
-    \textbf{Turn-Taking and Role}                 & \feature{tt\_mention} & New turn marking and referential explicitness (Cramér's V = 0.249)      \\
-                                                  & \feature{speaker}     & Task-based role asymmetries (presenter vs operator)                     \\
+    \textbf{Turn-Taking and Role}                 & \TTMen           & New turn marking and referential explicitness (Cramér's V = 0.249)      \\
+                                                  & \Speaker         & Task-based role asymmetries (presenter vs operator)                     \\
     \midrule
-    \textbf{Discourse Distance}                   & \feature{wdist}       & Word distance between antecedent and referent ($\varepsilon^2 = 0.235$) \\
+    \textbf{Discourse Distance}                   & \WDist           & Word distance between antecedent and referent ($\varepsilon^2 = 0.235$) \\
     \midrule
-    \textbf{Competition and Discourse Crowding}   & \feature{mcomp3}      & Intervening discourse complexity ($\varepsilon^2 = 0.277$)              \\
+    \textbf{Competition and Discourse Crowding}   & \MCompAntRef     & Intervening discourse complexity ($\varepsilon^2 = 0.277$)              \\
     \midrule
-    \textbf{Discourse Density}                    & \feature{mdensity\_a} & Global discourse density ($\varepsilon^2 = 0.252$)                      \\
-                                                  & \feature{mdensity\_m} & Local discourse density ($\varepsilon^2 = 0.304$)                       \\
+    \textbf{Discourse Density}                    & \GloMDen         & Global discourse density ($\varepsilon^2 = 0.252$)                      \\
+                                                  & \LocMDen         & Local discourse density ($\varepsilon^2 = 0.304$)                       \\
     \midrule
-    \textbf{Word Order}                           & \feature{awo}         & Antecedent sentence position ($\varepsilon^2 = 0.088$)                  \\
+    \textbf{Word Order}                           & \AWO             & Antecedent sentence position ($\varepsilon^2 = 0.088$)                  \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -65,12 +65,12 @@ The same substantive feature set was used in the adjusted and predictive analyse
 \label{sc:refselect}
 We fitted a Bayesian hierarchical multinomial regression to the three-way outcome (\feature{fullnp}, \feature{overt}, \feature{zero}), with full noun phrases as the reference category.
 Random intercepts for dialogue, speaker, and referent chain accounted for repeated observations associated with the same discourse, producer, and entity history.
-Skewed continuous predictors (\feature{wdist}, \feature{mcomp3}) were $\log(1+x)$-transformed, and continuous predictors were standardized.
-Categorical predictors were entered with explicit reference levels; scene-introduced antecedent anchors constituted a \feature{none} level of \feature{arole}.
+Skewed continuous predictors (\WDist, \MCompAntRef) were $\log(1+x)$-transformed, and continuous predictors were standardized.
+Categorical predictors were entered with explicit reference levels; scene-introduced antecedent anchors constituted a \feature{none} level of \ARole.
 
 We compared two nested specifications.
 The \emph{prior-context} model included only information available before the current expression was produced.
-The \emph{production-context} model additionally included the current grammatical role (\feature{rrole}), a property of the developing utterance rather than the preceding discourse.
+The \emph{production-context} model additionally included the current grammatical role (\RRole), a property of the developing utterance rather than the preceding discourse.
 The comparison therefore tests whether production-internal grammatical planning contributes beyond antecedent and discourse context.
 
 \todo{Report the prior distributions, software and package versions, sampling settings, convergence diagnostics ($\hat{R}$, effective sample sizes, and divergent transitions), posterior-predictive checks, missing-data treatment, and the exact nesting or crossing of the random effects.}
@@ -223,8 +223,8 @@ Similar performance across nonlinear models should be interpreted as evidence th
 
 \subsubsection{Feature attribution}
 Feature contributions in the XGBoost model were assessed using SHAP (Shapley additive explanation) values.
-After one-hot encoding, contributions from dummy variables belonging to the same categorical predictor were aggregated at the parent-feature level, allowing predictors such as \feature{aform} and \feature{rrole} to be compared as single theoretical variables.
-The resulting mean absolute SHAP values ranked intervening competition (\feature{mcomp3}), global density (\feature{mdensity\_a}), and word distance (\feature{wdist}) highest, followed by antecedent form (\feature{aform}) and current grammatical role (\feature{rrole}); mention-level turn transition and speaker role contributed less to the fitted predictions.
+After one-hot encoding, contributions from dummy variables belonging to the same categorical predictor were aggregated at the parent-feature level, allowing predictors such as \AForm and \RRole to be compared as single theoretical variables.
+The resulting mean absolute SHAP values ranked intervening competition (\MCompAntRef), global density (\GloMDen), and word distance (\WDist) highest, followed by antecedent form (\AForm) and current grammatical role (\RRole); mention-level turn transition and speaker role contributed less to the fitted predictions.
 
 \begin{figure}[htbp]
   \centering
@@ -239,4 +239,4 @@ The resulting mean absolute SHAP values ranked intervening competition (\feature
 \label{sc:model_summary}
 The hierarchical and predictive analyses address different evidential questions.
 The hierarchical models estimate conditional associations while accounting for repeated observations, whereas the machine-learning models assess generalization to held-out dialogues and describe which variables the nonlinear classifier uses most.
-Their results are therefore compared for convergence in the Discussion rather than treated as interchangeable measures of theoretical importance.
+Their results are therefore compared for convergence in \S\ref{sc:disco} rather than treated as interchangeable measures of theoretical importance.
