@@ -254,7 +254,7 @@ For a mention $m$ in sentence $s$, we define \AWO and \RWO features as follows:
 \a.
 If \AForm is \fvalue{zero}, then \AWO = 0.0;
 \b.
-else, \feature{awo} = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
+else, \AWO = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
 \b.
 Likewise for \RWO.
 \z.
@@ -357,9 +357,11 @@ We distinguish between two types of turn-taking \parencite{sacks-etal-1974-simpl
 \ex.
 \textit{Interactional features:}
 \a.
-Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the reference and the previous sentence is uttered by different participants.
+Sentence level turn-taking (\TTSen): the sentence of \REF and the one preceding it are uttered by different speakers.
 \b.
-Mention level turn-taking (\feature{tt\_mention}): when the reference and antecedent are uttered by different participants.
+Mention level turn-taking (\TTMen): when the \REF and \ANT are uttered by different speakers.
+\b.
+Values: \fvalue{true} or \fvalue{false}.
 
 We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of \ANT.
 

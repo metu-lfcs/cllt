@@ -112,7 +112,7 @@ Word distance is emphasized in the multivariable models, while the complete desc
 \end{table}
 
 \paragraph{Discourse topicality}
-As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).t
+As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).
 The global measures (\GloMDen and \GloSDen) showed the same broad pattern: full noun phrases occurred at lower density than overt and zero pronouns, while the two pronominal forms did not differ reliably.
 The local measures (\LocMDen and \LocSDen) produced larger differentiation.
 For \LocMDen, zero pronouns occurred in the densest contexts, overt pronouns were intermediate, and full noun phrases occurred in the least dense contexts.
@@ -147,7 +147,7 @@ By contrast, the number of competitor mentions between \ANT and \REF (\MCompAntR
 \subsubsection{Sentence topicality}
 \label{sec:bivariate-position}
 
-The position of \ANT in its host sentence (\AWO, ), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
+The position of \ANT in its host sentence (\AWO), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
 Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
 The adjusted models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
@@ -167,6 +167,6 @@ Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefo
 \subsubsection{Summary}
 \label{sec:bivariate-summary}
 The largest marginal differences were associated with antecedent form, local discourse density, intervening competition, mention-level speaker transition, and antecedent-mention distance.
-Speaker role and \ref role showed smaller associations, whereas antecedent role and antecedent position showed comparatively limited marginal differentiation.
-These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction, and the observations are clustered within dialogues, speakers, and coreference chains.
+Speaker role (\Speaker) and \RRole showed smaller associations, whereas \ARole and \AWO showed comparatively limited marginal differentiation.
+These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction,\todo{'by construction' ile kastettigimizi acalim} and the observations are clustered within dialogues, speakers, and coreference chains.
 The following section evaluates their conditional contributions using multivariable models.
