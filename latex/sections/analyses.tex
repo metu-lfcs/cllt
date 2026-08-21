@@ -12,13 +12,13 @@ The multivariable models in \S\ref{sc:model} provide the analyses adjusted to th
 
 \subsection{Analytic sample and unit of analysis}
 
-The unit of analysis is a pair of coreferential mentions named \ant and \reff (see \pageref{pg:terminology} for our terminology).
+The unit of analysis is a pair of coreferential mentions named \ANT and \REF (see \pageref{pg:terminology} for our terminology).
 The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential mentions across 60 dialogues.
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
 We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
 The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{Faruk approve}
-The analytic sample comprised \vars[n_fullnp] full noun phrases (\feature{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\feature{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\feature{zero}; \vars[pct_zero]\%).
+The analytic sample comprised \vars[n_fullnp] full noun phrases (\fvalue{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\fvalue{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\fvalue{zero}; \vars[pct_zero]\%).
 
 \subsection{Unadjusted associations with referential form}
 \label{sec:bivariate-results}
@@ -39,24 +39,24 @@ are provided in Appendix~\ref{app:bivariate-details}.
 \label{sec:bivariate-interaction}
 
 The collaborative Tangram task (\S\ref{sc:task}), the source of our corpus, distinguished between a \term{presenter}, who sees the goal Tangram figure, and an \term{operator}, who manipulates the individual pieces to build the goal figure under the instructions of the presenter \parencite{mance-calisir-2018-genis}.
-Referential form distributions, given in Table~\ref{tab:speaker}, differed across these roles: Presenters produced proportionally more full noun phrases (\feature{fullnp}), whereas operators produced proportionally more zero pronouns (\feature{zero}).
+Referential form distributions, given in Table~\ref{tab:speaker}, differed across these roles: Presenters produced proportionally more full noun phrases (\fvalue{fullnp}), whereas operators produced proportionally more zero pronouns (\fvalue{zero}).
 This association was descriptive of the task-role asymmetry and is evaluated jointly with other predictors in \S\ref{sc:model}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Distribution of referential forms (\feature{rform}) by speaker role (\feature{speaker}); cells show counts with within-role percentages.}
+  \caption{Distribution of referential forms (\RForm) by speaker role (\Speaker); cells show counts with within-role percentages.}
   \label{tab:speaker}
   \intab{speaker.tex}
 \end{table}
 
 Turn-taking was operationalized at the sentence and mention levels \parencite{sacks-etal-1974-simplest}.
 Both measures were associated with referential form, but the mention-level measure showed the larger association (Table~\ref{tab:tt_summary}; Cram\'er's $V=\vars[tt_mention_cramers_v]$, compared with $V=\vars[tt_sentence_cramers_v]$ for the sentence-level measure).
-At the mention level, full noun phrases were more frequent when \ant and \reff were produced by different speakers (turn taking), whereas overt and zero pronouns were more frequent when both mentions were produced by the same speaker (no turn taking, Table~\ref{tab:tt_mention_rform}).
+At the mention level, full noun phrases were more frequent when \ANT and \REF were produced by different speakers (turn taking), whereas overt and zero pronouns were more frequent when both mentions were produced by the same speaker (no turn taking, Table~\ref{tab:tt_mention_rform}).
 The sentence-level distribution was weaker and did not reproduce the mention-level pattern in the same form; its full cross-tabulation is reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering
-  \caption{$\chi^2$ tests of referential form (\feature{rform}) against turn-taking
+  \caption{$\chi^2$ tests of referential form (\RForm) against turn-taking
     at the sentence and mention levels, with Cram\'er's $V$.}
   \label{tab:tt_summary}
   \intab{turntaking_summary.tex}
@@ -64,7 +64,7 @@ The sentence-level distribution was weaker and did not reproduce the mention-lev
 
 \begin{table}[htbp]
   \centering
-  \caption{Distribution of referential form (\feature{rform}) by mention-level turn transition (\feature{tt\_mention}); cells show counts with within-context percentages.}
+  \caption{Distribution of referential form (\RForm) by mention-level turn transition (\TTMen); cells show counts with within-context percentages.}
   \label{tab:tt_mention_rform}
   \intab{turntaking_mention.tex}
 \end{table}
@@ -72,14 +72,14 @@ The sentence-level distribution was weaker and did not reproduce the mention-lev
 \subsubsection{Form continuity and grammatical configuration}
 \label{sec:bivariate-grammar}
 
-Table~\ref{tab:grammrole_summary} summarizes the associations of \ant's grammatical role (\feature{arole}), \reff's role (\feature{rrole}), and \ant's form (\feature{aform}) with \reff's form (\feature{rform}).\todo{En sonda bahsettigimiz rform dimi?
+Table~\ref{tab:grammrole_summary} summarizes the associations of \ANT's grammatical role (\ARole), \REF's role (\RRole), and \ANT's form (\AForm) with \REF's form (\RForm).\todo{En sonda bahsettigimiz rform dimi?
   Bu kisim biraz karisik geldi bana.
 }
-\feature{Arole} showed a very weak association (Cram\'er's $V=\vars[arole_cramers_v]$).
-\feature{Rrole}  showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
-Because \feature{rrole} is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model.\todo{page or section ref}
+\ARole showed a very weak association (Cram\'er's $V=\vars[arole_cramers_v]$).
+\RRole  showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
+Because \RRole is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model.\todo{page or section ref}
 
-\feature{Aform} produced the clearest categorical differentiation.
+\AForm produced the clearest categorical differentiation.
 The cross-tabulation showed form continuity across successive mentions: full noun phrases, overt pronouns, and zero pronouns were each overrepresented following antecedents of the same form.
 This is a marginal pattern and does not establish whether antecedent form remains informative after the grammatical and discourse predictors are controlled.
 We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
@@ -88,8 +88,8 @@ We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
 
 \begin{table}[htbp]
   \centering
-  \caption{$\chi^2$ tests of referential form (\feature{rform}) against \ant
-    role, \reff role, and \ant form, with Cram\'er's $V$.}
+  \caption{$\chi^2$ tests of referential form (\RForm) against \ANT
+    role, \REF role, and \ANT form, with Cram\'er's $V$.}
   \label{tab:grammrole_summary}
   \intab{grammrole_summary.tex}
 \end{table}
@@ -97,15 +97,15 @@ We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
 \subsubsection{Distance, discourse topicality, and competition}
 \label{sec:bivariate-discourse}
 
-Referential form (\feature{rform}) differed across both sentence distance (\feature{sdist}) and word distance (\feature{wdist}) between \reff and \ant (Table~\ref{tab:distance_kw}).
-Full noun phrases occurred at greater \ant--\reff distances than the pronominal forms.
+Referential form (\RForm) differed across both sentence distance (\SDist) and word distance (\WDist) between \REF and \ANT (Table~\ref{tab:distance_kw}).
+Full noun phrases occurred at greater \ANT--\REF distances than the pronominal forms.
 The two measures showed closely corresponding distributions, with effect sizes of $\varepsilon^2=\vars[sdist_eps2]$ and $\varepsilon^2=\vars[wdist_eps2]$, respectively.
 Word distance is emphasized in the multivariable models, while the complete descriptive results for both measures are reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Kruskal--Wallis tests of sentence distance (\feature{sdist}) and word
-    distance (\feature{wdist}) across referential forms, with $\varepsilon^2$ effect
+  \caption{Kruskal--Wallis tests of sentence distance (\SDist) and word
+    distance (\WDist) across referential forms, with $\varepsilon^2$ effect
     sizes.}
   \label{tab:distance_kw}
   \intab{distance_kw.tex}
@@ -113,10 +113,10 @@ Word distance is emphasized in the multivariable models, while the complete desc
 
 \paragraph{Discourse topicality}
 As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).t
-The global measures (\feature{mdensity\_a} and \feature{mdensity\_as}) showed the same broad pattern: full noun phrases occurred at lower density than overt and zero pronouns, while the two pronominal forms did not differ reliably.
-The local measures (\feature{mdensity\_m} and \feature{mdensity\_s}) produced larger differentiation.
-For \feature{mdensity\_m}, zero pronouns occurred in the densest contexts, overt pronouns were intermediate, and full noun phrases occurred in the least dense contexts.
-Of the four measures, \feature{mdensity\_m} had the largest effect ($\varepsilon^2=\vars[mdensity_m_eps2]$), followed by the closely corresponding sentence-based local measure ($\varepsilon^2=\vars[mdensity_s_eps2]$).
+The global measures (\GloMDen and \GloSDen) showed the same broad pattern: full noun phrases occurred at lower density than overt and zero pronouns, while the two pronominal forms did not differ reliably.
+The local measures (\LocMDen and \LocSDen) produced larger differentiation.
+For \LocMDen, zero pronouns occurred in the densest contexts, overt pronouns were intermediate, and full noun phrases occurred in the least dense contexts.
+Of the four measures, \LocMDen had the largest effect ($\varepsilon^2=\vars[mdensity_m_eps2]$), followed by the closely corresponding sentence-based local measure ($\varepsilon^2=\vars[mdensity_s_eps2]$).
 The global effect sizes were $\varepsilon^2=\vars[mdensity_a_eps2]$ and $\varepsilon^2=\vars[mdensity_as_eps2]$.
 
 \begin{table}[htbp]
@@ -132,9 +132,9 @@ Competition was calculated over four discourse windows corresponding to the numb
 Mention- based and entity-based competition measures were strongly correlated.
 The multivariable analyses therefore use the mention-based measures rather than entering both representations simultaneously.
 The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
-Competition in the immediately local windows was weak: \feature{mcomp0} yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \feature{mcomp1} yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
-Competition in the antecedent sentence (\feature{mcomp2}) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
-By contrast, the number of competitor mentions between \ant and \reff (\feature{mcomp3}) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
+Competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
+Competition in the antecedent sentence (\MCompAnt) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
+By contrast, the number of competitor mentions between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
 
 \begin{table}[htbp]
   \centering
@@ -147,18 +147,18 @@ By contrast, the number of competitor mentions between \ant and \reff (\feature{
 \subsubsection{Sentence topicality}
 \label{sec:bivariate-position}
 
-The position of \ant in its host sentence (\feature{awo}, ), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
+The position of \ANT in its host sentence (\AWO, ), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
 Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
 The adjusted models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
-The position of \reff (\feature{rwo}) is reported descriptively only.
-Because null subjects were conventionally assigned sentence-initial position during annotation, \feature{rwo} is partly determined by referential form by construction.
-Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that \reff independently predicts form selection, and \feature{rwo} is excluded from the multivariable models.
+The position of \REF (\RWO) is reported descriptively only.
+Because null subjects were conventionally assigned sentence-initial position during annotation, \RWO is partly determined by referential form by construction.
+Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that \REF independently predicts form selection, and \RWO is excluded from the multivariable models.
 
 \begin{table}[htbp]
   \centering
-  \caption{Kruskal-Wallis tests of \ant position (\feature{awo}) and
-    \reff position (\feature{rwo}) across referential forms, with
+  \caption{Kruskal-Wallis tests of \ANT position (\AWO) and
+    \REF position (\RWO) across referential forms, with
     $\varepsilon^2$ effect sizes.}
   \label{tab:wordorder_kw}
   \intab{wordorder_kw.tex}
