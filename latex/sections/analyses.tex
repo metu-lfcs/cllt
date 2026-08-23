@@ -2,13 +2,10 @@
 \section{Analyses}
 \label{sc:analyses}
 
-This section reports the unadjusted (see below) relationships between referential form and the interactional, grammatical, and discourse-level predictors introduced in \S\ref{sc:features}.\todo{interactional anlasilmiyor.
-  COmmunicational flaan mi demek gerek, ya da features sectioin'inda interactional'i kullanmak da olabilir.
-}
-The bivariate analyses presented in this section describe marginal patterns by examining one predictor at a time.
+This section reports the bivariate relationships between referential form and the interactional, grammatical, and discourse-level predictors introduced in \S\ref{sc:features}.
+The analyses presented in this section describe marginal patterns by examining one predictor at a time.
 They do not estimate independent contributions and do not account for repeated observations within dialogues, speakers, and coreference chains.
-The multivariable models in \S\ref{sc:model} provide the analyses adjusted to these factors.\todo{adjusted dogru degil gibi, ne olabilir?
-}
+The multivariable models in \S\ref{sc:model} complement these analyses by estimating the conditional contributions of each predictor while controlling for the hierarchical structure of the data.
 
 \subsection{Analytic sample and unit of analysis}
 
@@ -17,10 +14,11 @@ The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential m
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
 We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
-The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{Faruk approve}
+The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{include or exclude?
+}
 The analytic sample comprised \vars[n_fullnp] full noun phrases (\fvalue{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\fvalue{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\fvalue{zero}; \vars[pct_zero]\%).
 
-\subsection{Unadjusted associations with referential form}
+\subsection{Bivariate associations with referential form}
 \label{sec:bivariate-results}
 
 Associations involving categorical predictors were evaluated using Pearson's
@@ -72,19 +70,15 @@ The sentence-level distribution was weaker and did not reproduce the mention-lev
 \subsubsection{Form continuity and grammatical configuration}
 \label{sec:bivariate-grammar}
 
-Table~\ref{tab:grammrole_summary} summarizes the associations of \ANT's grammatical role (\ARole), \REF's role (\RRole), and \ANT's form (\AForm) with \REF's form (\RForm).\todo{En sonda bahsettigimiz rform dimi?
-  Bu kisim biraz karisik geldi bana.
-}
+Table~\ref{tab:grammrole_summary} summarizes the associations of \ANT's grammatical role (\ARole), \REF's role (\RRole), and \ANT's form (\AForm) with \REF's form (\RForm).
+
 \ARole showed a very weak association (Cram\'er's $V=\vars[arole_cramers_v]$).
 \RRole  showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
-Because \RRole is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model.\todo{page or section ref}
+Because \RRole is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model (Table~\ref{tab:refselect_loo}).
 
 \AForm produced the clearest categorical differentiation.
 The cross-tabulation showed form continuity across successive mentions: full noun phrases, overt pronouns, and zero pronouns were each overrepresented following antecedents of the same form.
-This is a marginal pattern and does not establish whether antecedent form remains informative after the grammatical and discourse predictors are controlled.
-We return to this topic in \S\ref{sc:model} to further clarify.\todo{Do we?
-  If yes put a link here.
-}
+This marginal pattern is also retained in the production-context model (Table~\ref{tab:refselect_or}): relative to full-NP antecedents, overt and zero antecedents were each associated with higher odds of both pronominal outcomes, with all 95\% credible intervals excluding~1.
 
 \begin{table}[htbp]
   \centering
@@ -149,7 +143,7 @@ By contrast, the number of competitor mentions between \ANT and \REF (\MCompAntR
 
 The position of \ANT in its host sentence (\AWO), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
 Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
-The adjusted models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
+The multivariable models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
 The position of \REF (\RWO) is reported descriptively only.
 Because null subjects were conventionally assigned sentence-initial position during annotation, \RWO is partly determined by referential form by construction.
@@ -168,5 +162,6 @@ Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefo
 \label{sec:bivariate-summary}
 The largest marginal differences were associated with antecedent form, local discourse density, intervening competition, mention-level speaker transition, and antecedent-mention distance.
 Speaker role (\Speaker) and \RRole showed smaller associations, whereas \ARole and \AWO showed comparatively limited marginal differentiation.
-These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction,\todo{'by construction' ile kastettigimizi acalim} and the observations are clustered within dialogues, speakers, and coreference chains.
+These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction.
+As distance increases, the number of intervening mentions and entities also increases.
 The following section evaluates their conditional contributions using multivariable models.

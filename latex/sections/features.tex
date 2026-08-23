@@ -15,7 +15,7 @@ Although mapping accounts may differ on the exact definition of the \term{status
 \footnote{For instance, \cite{gundel-etal-1993-cognitive}, defines the relevant notion of status as \enquote{information about the location in memory and attentional state}, while \cite{ariel-2001-accessibility}, takes the notion of accessibility to be a \enquote{complex psychological concept}.
 }
 %
-we will use \term{level of activation} as a general term in this section.
+We will use \term{level of activation} as a general term in this section.
 
 % \paragraph{Mapping}
 Within mapping approaches, cognitive approaches, most notably \textcite{prince-1981-taxonomy, givon-1983-introduction, gundel-etal-1993-cognitive, chafe-1994-discourse, ariel-1990-accessing}, take the level of activation of a referent to be a non-linguistic mental representation associated with the referent, where the representations are usually ordered along a scale of activation or accessibility, e.g.\ the Familiarity Scale of \textcite{prince-1981-taxonomy}, the Givenness Scale of \textcite{gundel-etal-1993-cognitive}, which is an elaboration of the former, and Accessibility Scale of \textcite{ariel-1990-accessing}.
@@ -25,9 +25,8 @@ In a more discourse structure oriented computational vein, Centering Theory \par
 Centering models differ from the above by thriving mainly on formal rather than psychological predictors.
 
 % \paragraph{Key ideas of mapping}
-The two key ideas in mapping approaches are that (i) the referential form gets attenuated with increasing level of activation of the referent, and (ii) a particular referential choice cues the hearer in resolving the reference.
+The two key ideas in mapping approaches are that (i) the referential form gets attenuated with increasing level of activation of the referent, and (ii) the speaker's particular referential choice provides the hearer with a cue in resolving the intended referent.
 %
-\todo{cue boyle kullanilir mi?}
 In this setting, as \textcite[85]{almor-nair-2007-form} observe, referential form is seen as \enquote{providing an additional channel of communication between speakers and hearers} in addition to the standard semantic content of the expression.
 %
 This type of approach unifies the comprehension and production aspects of reference in what \textcite{kehler-rohde-2013-probabilistic} calls a \enquote{mirror model}.
@@ -64,11 +63,6 @@ For instance, \textcite{orita-etal-2021-informativity} take the distance of prev
 There are multiple ways to define the distance between \REF and \ANT \parencite[33]{ariel-2001-accessibility}, including words, sentences, propositions, paragraphs, or other pragmatically defined segments.
 In this study we look at two simple measures of distance: \term{word distance} and \term{sentence distance}.
 
-% \paragraph{Speciality of one-clause back}
-\textcite{clark-sengul-1979-search} experimentally observe that when it comes to pronominalization, the critical measure of recency is one clause back, and there is not much difference between two and three clauses back.
-Accordingly, we will pay special attention to the case where \ANT is in the immediately preceding sentence.\todo{Are we really paying that attention?
-}
-
 % \paragraph{Why corpus work is critical}
 The majority of the literature on the topic consists of sentence completion studies where the effects of recency beyond the immediately preceding sentence cannot be explored.
 The present study is suitable to test such interactions thanks to being a corpus study over relatively long dialogs.
@@ -82,9 +76,6 @@ Values: integers.
 
 \subsection{Grammatical role}
 \label{sc:gramrole}
-
-\todo{\cite{lam-hwang-2025-pronoun} subject bias in pronoun production and resolution
-  is more than kehler's Bayesian predictions.}
 
 Grammatical role of \ANT is one of the major factors that is widely thought to influence referential choice.
 In Centering Theory \parencite[214]{grosz-etal-1995-centering} it is \emph{the} factor that ranks the referents in their competition to receive a pronominal reference, in the descending order of subject, object(s), and others (but also see \cite{strube-hahn-1999-functional}).
@@ -105,7 +96,8 @@ Many empirical studies demonstrated that subject antecedents are more likely to 
 Grammatical role also appears to have an effect on the choice between null and overt pronouns.
 \textcite{miltsakaki-2007-rethink} showed in Greek that null pronouns tend to target subject antecedents more than overt pronouns do.
 %
-Likewise, in a study on Turkish, \textcite{turan-1995-null} found that null pronouns overwhelmingly target subject antecedents, while overt pronouns are more flexible in their antecedent choice.\todo{bunu bir kontrol}
+Likewise, in a study on Turkish, \textcite{turan-1995-null} found that null pronouns overwhelmingly target subject antecedents.
+Overt subjects, on the other hand, are associated with certain functions such as topic shift or contrast \parencite{enc-1986-topic}.
 %
 \textcite{filiaci-etal-2014-anaphoric} found in Italian and Spanish that null pronouns are more likely to target the previous subject antecedent than overt pronouns, with the effect being stronger in Italian than in Spanish.
 %
@@ -113,6 +105,8 @@ Likewise, in a study on Turkish, \textcite{turan-1995-null} found that null pron
 Additionally, they found that null pronouns are more flexible in this division of labor than overt pronouns.
 
 Grammatical role, however, is usually thought to interact with some other aspects of \ANT, like its linear position in the sentence, its recency, topicality of the referent entity both locally in the sentence and globally in the discourse, and possibly others.
+\textcite{lam-hwang-2025-pronoun} showed that subject bias in pronoun production and resolution is under estimated by Bayesian models of pronoun production and interpretation, suggesting additional sources of information contribute to the process.
+
 We also aim to explore these interactions below.
 Taken in isolation the relevant features and their values are,
 
@@ -231,18 +225,15 @@ In sum, our study is apt for studying null versus overt pronouns in two respects
 
 \ex.
 \a.
-Our case language Turkish has both null and overt pronouns as well as dropped objects;\todo{Null obj ayrimi yapmiyorsak revize edilecek.
-}
+Our case language Turkish has both overt and null pronouns.
 \b.
 We annotate and analyze naturally occurring dialogical data with long stretches of discourse centered around a collaborative task.
 \z.
 
-\todo{\cite[62-3]{ariel-2001-accessibility} discusses the zero/overt issue.}
-\todo{overt-nulls-nullo countlari nasil?
-  Participant'lari atinca ozellikle.
-}
-\todo{zero subj ile obj'lara ayri bir bakalim}
-\todo{we need to look at the independence of the accessiblity and sentence position relation from grammatical role. \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
+\footnote{See \cite[341]{vogels-etal-2019-accessibility} for a discussion of languages that exhibits the independence of the accessiblity and sentence position relation from grammatical role.}
+
+Another dimension in distinguishing the effects of grammatical role and topicality is whether these features affect the choice between the two pronominal realizations available in Turkish: a zero or an overt pronoun.
+This distinction is theoretically consequential because zero and overt pronouns are distinct accessibility markers rather than interchangeable realizations \parencite{ariel-2001-accessibility}.
 
 We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the begining and the end of the sentence, respectively.
 We name these word order based topicality features \AWO and \RWO for \ANT and \REF, respectively.
@@ -267,10 +258,7 @@ Thus, we collect \AWO metrics thus:
 \AWO selection:\\
 If there are multiple mentions of \ENT in the antecedent sentence, pick the earliest one in computing \AWO.
 
-\todo{Bence bu word order isi buna da bakariz dedigimiz zamandan basimiza bela kalan bir terminology.
-  Bunu ATop gibi (antecedent topicality) gibi biseyle degistirsek de olabilir gibi.
-  Mevcut durumda gereksiz karisiklik oluyor gibi geliyor bana.
-}
+\todo{Awo ATop (antecedent topicality)olacak}
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
@@ -307,7 +295,7 @@ We call such normalized frequencies \term{mention density}.%
   \begin{align*}
     \begin{aligned}
       \LocMDen(e,n) = \frac{\sum^{n-1}_{i=n-k}
-                        C(e,i)}{k}                   \\
+      C(e,i)}{k}                                                \\
       \GloMDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)} \\
       \LocSDen(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}       \\
       \GloSDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
@@ -329,8 +317,8 @@ Sentence-based density: local (\LocSDen) and global (\GloSDen)
 } \textcite{arnold-griffin-2007-effect} found that the choice of referential form is influenced by the competition among referents in the discourse.
 In measuring the effect of competition on referential choice, they controlled for the competition at the entity level versus mention level.
 They found that the number of competitors at the mention level had a negative effect on the rate of speaker's pronominalization.
-On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).\todo{see \textcite{song-kaiser-2024-effects} for looking at the competitors in the sentence hosting \REF.
-}
+On the other hand, \textcite{fukumura-etal-2010-use} found that the competition at the entity level is also effective (see also \cite{fukumura-van-gompel-2010-choosing}).
+\textcite{song-kaiser-2024-effects} looked at the effect of presence of a competitor mention in the sentence hosting \REF on pronoun interpretation and concluded that verb semantics and synatctic paralellism alone cannot account for how listeners resolve pronouns.
 
 We have two main competition categories: mention based and entity based.
 We also vary the span over which we measure competition, resulting the measures of competitiion below.
@@ -338,16 +326,10 @@ We also vary the span over which we measure competition, resulting the measures 
 \label{ex:compfeats}
 \textit{Competition features:}
 \a.
-Mention competition: The number of mentions to other entities in (i) the clause of \REF (\MCompRef), (ii) the clause of \REF and the one preceding it (\MCompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\MCompAnt), and (iv) the stretch of clauses from \ANT to \REF (\MCompAntRef).\todo{Burada REF'in sentence'inda hepsini mi aliyoruz, REF'e kadar olani mi, bakamamiz lazim bir.
-}
+Mention competition: The number of mentions to other entities in (i) the clause of \REF (\MCompRef), (ii) the clause of \REF and the one preceding it (\MCompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\MCompAnt), and (iv) the stretch of clauses from \ANT to \REF (\MCompAntRef).
 \b.
 Entity competition: The number of other entities mentioned at least once in (i) the clause of \REF (\ECompRef), (ii) the clause of the \REF and the one preceding it (\ECompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\ECompAnt), and (iv) the stretch of clauses from \ANT to the \REF (\ECompAntRef).
 \z.
-
-\todo{In competition we do not look at the grammatical salience of competitors, perhaps we can device another metric for this.
-  List the competitor entities, give them a score based on their mentions' grammatical role.
-}
-\todo{Did we look at a competition metric that counts the number of mentions to other entities since the last mention of the referent under discussion?}
 
 \subsection{Contextual interaction}
 
@@ -365,16 +347,11 @@ Values: \fvalue{true} or \fvalue{false}.
 
 We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of \ANT.
 
-\todo{Simdilik word order'a girmedik. \cite[340]{vogels-etal-2019-accessibility} provides references for the salience word-order relation: the more salient an entity is, more likely it is to come early in its host sentence.
-  They also give references for animacy-word-order, information structure-word-order relations.
-}
-
 \subsection{Summary of research questions}
 
 Above we discussed the major features that are thought to influence the choice of referential form.
 We also outlined the metrics we will employ to represent these features in our analyses.
-Apart from investigating the effects of the features discussed, we also like to address some specific research questions.\todo{buradaki sorulara henuz bakmadim, revize etmek gerekecektir.
-}
+Apart from investigating the effects of the features discussed, we also like to address some specific research questions.\todo{revise the RQs}
 
 \ex.
 \a.
@@ -382,6 +359,3 @@ Is it true that sentence topicality of \ANT facilitates the use of the most redu
 \b.
 In recency effects, does the immediately preceding sentence have a special role, as observed by \textcite{clark-sengul-1979-search} in an experimental setting?
 
-\todo{We can perhaps look at the first mention position of an entity and see whether there is any effect on its persistence. \cite[26]{givon-1983-introduction} has some discussion on this.}
-
-\todo{Either here or discussion: Do we support \cite{lam-hwang-2022-topicality}'s claim that null form use shows a cross-linguistic variation?}
