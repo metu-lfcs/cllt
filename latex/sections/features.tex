@@ -140,7 +140,7 @@ Imp\\
 }
 
 There are two mentions of \ENT \enquote{yellow triangle} in (\ref{ex:ytriangle}), the first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc') and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
-A choice of \ANT based on textual proximity would pick the second mention ($m_2$) which will set \feature{ARole} to \fvalue{s-subj}.%
+A choice of \ANT based on textual proximity would pick the second mention ($m_2$) which will set \ARole to \fvalue{s-subj}.%
 \footnote{%
   To be precise, the second mention is the possessor of the subordinate subject.
   We stick to the current coarser categorization for any finer one leaves too few data points to examine for infrequent types of observations.
@@ -149,7 +149,7 @@ A choice of \ANT based on textual proximity would pick the second mention ($m_2$
 This choice, however, apparently runs counter to the main intuition capitalized on theories like Centering, namely that syntactic prominence of a mention, which increases with hiearchical command, has a facilitating effect on the pronominalization of a coreferential mention in the following sentence.
 In (\ref{ex:ytriangle}) there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
 
-In the face of this, we employ the following principle in tracking the feature \feature{ARole}:
+In the face of this, we employ the following principle in tracking the feature \ARole:
 
 \ex.
 \ARole selection:\\
@@ -204,8 +204,7 @@ Thanks to being a flexible word order language where the subject does not always
 % \paragraph{null v. overt}
 Another dimension in distinguishing the effects of grammatical role and topicality is whether these two features have a say on the form of the pronominalization, null or overt.
 
-For instance, \textcite[Exp.
-  \ 1]{hwang-etal-2022-role} found in Mandarin that grammatical role of \ANT had a significant effect on pronominalization, but curiously, \enquote{the rate of null pronouns for subjects was very low compared to that of overt pronouns} in their study, even though null pronouns were generally frequent in the language.
+For instance, \textcite[Exp.\ 1]{hwang-etal-2022-role} found in Mandarin that grammatical role of \ANT had a significant effect on pronominalization, but curiously, \enquote{the rate of null pronouns for subjects was very low compared to that of overt pronouns} in their study, even though null pronouns were generally frequent in the language.
 %
 Further exploring the reason for this, \textcite{lam-hwang-2022-topicality} found that null pronoun use is facilitated by sentence topicality of \ANT.%
 \footnote{
@@ -246,18 +245,18 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 \todo{we need to look at the independence of the accessiblity and sentence position relation from grammatical role. \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
 
 We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the begining and the end of the sentence, respectively.
-We name these word order based topicality features \feature{awo} and \feature{rwo} for \ANT and \REF, respectively.
+We name these word order based topicality features \AWO and \RWO for \ANT and \REF, respectively.
 By this non-binary measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-etal-1986-meaning}, which, we think, would better apply to flexible word order languages like Turkish.
 
-For a mention $m$ in sentence $s$, we define \feature{awo} and \feature{rwo} features as follows:
+For a mention $m$ in sentence $s$, we define \AWO and \RWO features as follows:
 
 \ex.
 \a.
-If \feature{aform} is \fvalue{zero}, then \feature{awo} = 0.0;
+If \AForm is \fvalue{zero}, then \AWO = 0.0;
 \b.
-else, \feature{awo} = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
+else, \AWO = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
 \b.
-Likewise for \feature{rwo}.
+Likewise for \RWO.
 \z.
 
 The logic we argued above to apply for the selection of \ANT in the case of grammatical role appears to apply here, as well.
@@ -299,7 +298,7 @@ Lookback: how far back in the discourse to count;
 Normalization: how to normalize the counts;
 \z.
 
-We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions to the entity v.\ (ii) the number of sentences that host a mention to the entity divided by the lookback.
+We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions to the entity, and \ (ii) the number of sentences that host a mention to the entity divided by the lookback.
 We call such normalized frequencies \term{mention density}.%
 \footnote{%
   To illustrate, let $C(e,i)$ be the number of mentions of entity $e$ in the $i$th sentence, let $P(e,i)$ give 1 if there is at least one mention of $e$ in sentence $i$, and 0 otherwise, let $k$ be the size of lookback (in number of sentences), and $S(e)$ give the index of the sentence that hosts the first mention of $e$.
@@ -307,11 +306,11 @@ We call such normalized frequencies \term{mention density}.%
 
   \begin{align*}
     \begin{aligned}
-      mdensity_m(e,n) = \frac{\sum^{n-1}_{i=n-k}
-                          C(e,i)}{k}                    \\
-      mdensity_a(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)}  \\
-      mdensity_s(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}        \\
-      mdensity_as(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
+      \LocMDen(e,n) = \frac{\sum^{n-1}_{i=n-k}
+                        C(e,i)}{k}                   \\
+      \GloMDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)} \\
+      \LocSDen(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}       \\
+      \GloSDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
     \end{aligned}
   \end{align*}
 }
@@ -319,9 +318,9 @@ We call such normalized frequencies \term{mention density}.%
 \ex.
 \textit{Discourse topicality (density) features:}
 \a.
-Mention-based density: local (\feature{mdensity\_m}) and global (\feature{mdensity\_a});
+Mention-based density: local (\LocMDen) and global (\GloMDen);
 \b.
-Sentence-based density: local (\feature{mdensity\_s}) and global (\feature{mdensity\_as})
+Sentence-based density: local (\LocSDen) and global (\GloSDen)
 \z.
 
 \subsection{Competition}
@@ -339,10 +338,10 @@ We also vary the span over which we measure competition, resulting the measures 
 \label{ex:compfeats}
 \textit{Competition features:}
 \a.
-Mention competition: The number of mentions to other entities in (i) the clause of \REF (\feature{mcomp0}), (ii) the clause of \REF and the one preceding it (\feature{mcomp1}, relevant for claims of Centering Theory), (iii) the clause of \ANT (\feature{mcomp2}), and (iv) the stretch of clauses from \ant to \REF.\todo{Burada REF'in sentence'inda hepsini mi aliyoruz, REF'e kadar olani mi, bakamamiz lazim bir.
+Mention competition: The number of mentions to other entities in (i) the clause of \REF (\MCompRef), (ii) the clause of \REF and the one preceding it (\MCompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\MCompAnt), and (iv) the stretch of clauses from \ANT to \REF (\MCompAntRef).\todo{Burada REF'in sentence'inda hepsini mi aliyoruz, REF'e kadar olani mi, bakamamiz lazim bir.
 }
 \b.
-Entity competition: The number of other entities mentioned at least once in (i) the clause of \REF (\feature{ecomp0}), (ii) the clause of the \REF and the one preceding it (\feature{ecomp1}, relevant for claims of Centering Theory), (iii) the clause of \ANT (\feature{ecomp2}), and (iv) the stretch of clauses from \ant to the \REF.
+Entity competition: The number of other entities mentioned at least once in (i) the clause of \REF (\ECompRef), (ii) the clause of the \REF and the one preceding it (\ECompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\ECompAnt), and (iv) the stretch of clauses from \ANT to the \REF (\ECompAntRef).
 \z.
 
 \todo{In competition we do not look at the grammatical salience of competitors, perhaps we can device another metric for this.
@@ -358,9 +357,11 @@ We distinguish between two types of turn-taking \parencite{sacks-etal-1974-simpl
 \ex.
 \textit{Interactional features:}
 \a.
-Sentence level turn-taking (\feature{tt\_sentence}): the host sentence of the reference and the previous sentence is uttered by different participants.
+Sentence level turn-taking (\TTSen): the sentence of \REF and the one preceding it are uttered by different speakers.
 \b.
-Mention level turn-taking (\feature{tt\_mention}): when the reference and antecedent are uttered by different participants.
+Mention level turn-taking (\TTMen): when the \REF and \ANT are uttered by different speakers.
+\b.
+Values: \fvalue{true} or \fvalue{false}.
 
 We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality and the grammatical role of \ANT.
 

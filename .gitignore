@@ -8,6 +8,8 @@ runs/*
 indent.log
 /bib
 
+*.vim
+
 workflow.egg-info/
 *.bk
 .snakemake/
