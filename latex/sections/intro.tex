@@ -52,14 +52,15 @@ The present study is based on a corpus of natural dialogues elicited from pairs 
 % \paragraph{Why Turkish}
 Although languages draw their content from a fairly universal semantics and their speakers communicate this content via an equally universal pragmatics, the inventory of referential forms and the principles governing the use of their items vary even between languages with quite similar inventories.
 %
-A particular stream of interest in such variation concerns languages that allow items without any phonological realization in their surface forms.\todo{We need some linking discussion to Turkish.
-  Why nulls are important and so on.
-}
+A particular stream of interest in such variation concerns languages that allow items without any phonological realization in their surface forms.
+Languages with phonologically null elements are often referred to as \term{pro-drop} languages.
+in these languages, an entity can be relaized by a null pronoun along with overt pronouns and full noun phrases.
+This rich referential inventory makes it possible to examine how discource context help speakers determine the linguistic form of a reference beyond the binary selecetion in \term{non-pro-drop} languages.
 %
 Turkish, the language we investigate in the present paper, provides a fruitful ground for this research, thanks to its frequent omission of morphologically recoverable (subjects and possessors), as well as not so recoverable (objects), items.
 %
-Furthermore, enjoying a pragmatically governed flexible constituent order, Turkish allows for a clearer view of the distinction between the effects of grammatical role and linear position than in languages like English, where the two categories are largely realized by sentence initial constituents.\todo{check realized vs.
-  manifested}\todo{For Turkish zeroes motivation see \cite{comrie-1988-coreference} \cite[341]{vogels-etal-2019-accessibility} cites such refs for other languages.}
+Furthermore, enjoying a pragmatically governed flexible constituent order, Turkish allows for a clearer view of the distinction between the effects of grammatical role and linear position than in languages like English, where the two categories are largely realized by sentence initial constituents.
+Turkish, however, does not have this correlation and realize them using different strategies (see \cite{comrie-1988-coreference} for Turkish and \cite{vogels-etal-2019-accessibility} for other languages.)
 
 % \paragraph{Research questions}
 The present study investigates the contribution of various predictors in referential form selection in Turkish, in a corpus of natural task-oriented situated dialog data.
@@ -78,9 +79,10 @@ The primary outcome in our study is the form of an anaphoric mention (\term{core
 %
 The analyses consider five broad groups of predictors: grammatical configuration, distance or recency, topicality and discourse density, referential competition, and interactional structure, including speaker role and turn-taking.
 %
-A manually annotated coreference corpus is used to identify discourse entities, their successive mentions, and the linguistic and contextual properties of each mention.\todo{analiz tipleri ve metodolojimize dair diger seyler buraya.
-  Yeteri kadar detay, bir iki cumle belki.
-}
+A manually annotated coreference corpus is used to identify discourse entities, their successive mentions, and the linguistic and contextual properties of each mention.
+To this end, we describe the theoretical motivation and operationalization of the predictor features.
+Then, we present a descriptive analysis of the contributions of these features to referential choice.
+Finally, we estimate the Bayesian hierarchical models of three way of referential choice and assess the predictive power of these features in a supervised machine learning model.
 
 % \paragraph{Contributions}
 The study makes three principal contributions.
@@ -96,8 +98,7 @@ Methodologically, it combines detailed manual coreference annotation, feature-ba
 \medskip\noindent
 The rest of the paper is organized as follows:
 \S\ref{sc:terminology} presents the terminology and notation we employ in the paper.
-\S\ref{sc:features} develops the theoretical motivation and operationalization of the predictor domains;\todo{Predictor domain terimi acik mi?
-  Yaygin bir seyse Ok, degilse Ok degil :)}
+\S\ref{sc:features} develops the theoretical motivation and operationalization of the predictor features;
 \S\ref{sc:corpus} presents the corpus;
 \S\ref{sc:analyses} and \ref{sc:model} present the statistical and predictive analyses;
 \S\ref{sc:disco} discusses the implications and limitations of the findings.

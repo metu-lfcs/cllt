@@ -5,23 +5,15 @@
 The corpus and its original coreference annotation scheme were introduced in \textcite{buyuktekin-ozge-2024-coreference}.\todo{Editor'un fikrine gore burayi anaonimlik icin kaldirabiliriz.
 }
 This section summarizes the experimental context, annotation categories, corpus processing, and analytical restrictions needed for the present multifactorial study of referential-form selection among full noun phrases, overt pronouns, and zero pronouns.
-\todo{State precisely how the current corpus, annotation scheme, sentence
-  segmentation, adjudication, or post-processing differs from the version
-  reported in \textcite{buyuktekin-ozge-2024-coreference}.
-  Distinguish corrections
-  and revised processing from new annotations and analysis-specific exclusions.
-}
 
-\subsection{Corpus provenance and experimental task}
+\subsection{Corpus source and experimental task}
 \label{sc:task}
 The data consist of task-oriented Turkish dialogues elicited in a controlled collaborative experiment \parencite{mance-calisir-2018-genis}.
 The original study recruited 47 participants, including 23 adults diagnosed with Autism
 Spectrum Disorder and 24 typically developing non-clinical controls; the corpus used here includes only sessions involving the non-clinical control group.
-This sampling restriction is reported solely to identify the provenance of the analysed dialogues.\todo{Provenance stadnart terim mi?
-}
+This sampling restriction is reported solely to identify the source of the analysed dialogues.
 
-Participants collaborated to construct a target figure from seven geometric pieces, or \emph{tans}, using a computer-based simulator comparable to those used by Spanger et al.
-(2009) and Tokunaga et al. (2010)\todo{Replace these author--year strings with the corresponding BibTeX citations.}.
+Participants collaborated to construct a target figure from seven geometric pieces, or \emph{tans}, using a computer-based simulator comparable to those used by \textcite{spanger-etal-2009-japanese} and \textcite{tokunaga-2010-construction}.
 The interface contained a target display and a working area in which the pieces could be moved, rotated, and flipped.
 Figure~\ref{fig:goals} presents the eight target figures used in the experiment.
 
@@ -38,10 +30,10 @@ The participants were seated face to face but separated by a screen, and the pie
 A training trial familiarized participants with the task, interface, and role structure before recording began.
 
 Participants attending with a relative or friend completed the first four trials with that partner and the final four with the experimenter; those attending alone completed the final four trials with the experimenter.
+One tangram trial corresponds to one dialogue and 60 trials were selected from the original sessions.
+Unique participants, partners, experimenters, participant pairs, and sessions represented; whether experimenter-participant dialogues are included; and whether target figures and partner types are balanced in the selected corpus.
+
 Speech and eye movements were recorded, but only the transcribed speech and task context are used in this article.
-\todo{State that one tangram trial corresponds to one dialogue and explain how the 60 dialogues were selected from the original sessions.
-  Report the number of unique participants, partners, experimenters, participant pairs, and sessions represented; whether experimenter--participant dialogues are included; and whether target figures and partner types are balanced in the selected corpus.
-}
 
 \subsection{Corpus preparation}
 
@@ -49,8 +41,6 @@ The processed corpus contains 60 tangram-solving dialogues from the non-clinical
 Speech was transcribed as dyadic dialogue, with each utterance attributed to the presenter or operator, and the transcripts were manually punctuated and segmented into sentences.
 At the beginning of each dialogue, anchors were added for the two discourse participants and the seven Tangram pieces so that entities available in the shared task context could enter the coreference representation before their first linguistic mention.
 Table~\ref{tab:anchors} lists these entities and identifiers.
-The prepared and adjudicated dialogues were subsequently encoded in \texttt{JSON} format for analysis.\todo{JSON detayi gerekmeyebilir, appendix'te computation workflow'umuzdan bahsederiz.
-}
 
 \begin{table}
   \centering
@@ -73,9 +63,13 @@ The prepared and adjudicated dialogues were subsequently encoded in \texttt{JSON
   \end{tabular}
 \end{table}
 
-\todo{Explain whether sentence segmentation or other preprocessing was revised after the SIGTURK publication.
-  Reconcile the previously reported sentence, mention, and entity totals with the current workflow and attribute each change to annotation correction, adjudication, changed segmentation, revised inclusion criteria, or post-processing, as applicable.
-}
+The corpus used in the present study comprises 60 dialogues, reported in \textcite{buyuktekin-ozge-2024-coreference}.
+However, the published and current numerical summaries are not directly comparable.
+The published source reports 3,900 sentences, 18,360 words, 6,120 mentions, and 720 entities; the reported word, mention, and entity totals correspond to the rounded per-dialog means in its summary table multiplied by 60.
+For the present study, We implemented a rigorous data cleaning, by corecting sentence tokenization issues and removing repeated mentions.
+It corrects five antecedent links, standardizes referential-form and grammatical-role labels, and collapses 501 annotation-specific records representing overlapping possessive, genitive-possessive, and subordinate-subject structures.
+All counts were recomputed directly from the \texttt{JSON} file supplied to the analysis workflow.
+The resulting processed corpus therefore contains 4,997 linguistic mentions linked to 735 entities.
 
 \subsection{Annotation and analytical categories}
 \label{sc:included-markables}
@@ -125,7 +119,7 @@ Mean mention-level F1 was 0.96 and mean relation-level F1 was 0.90 (Table~\ref{t
   \end{tabular}
 \end{table}
 
-\todo{Verify the precision and recall values and state whether the scores were computed in both annotation directions and averaged, whether averaging was micro or macro, and how a correctly matched coreference relation was defined.}
+\todo{Verify the precision and recall values}
 
 \subsection{Corpus composition and analytical dataset}
 \label{sc:corpus-statistics}
@@ -141,7 +135,7 @@ The complete corpus-level counts are presented in Table~\ref{tab:tokens}.
   \intab{counts.tex}
 \end{table}
 
-\todo{Verify the current totals for tokens, sentences, mentions, entities/coreference chains, speakers, participant pairs, and dialogues, and reconcile them with the published corpus counts.}
+\todo{Verify the current totals for tokens, sentences, mentions, entities/coreference chains}
 
 These corpus-level statistics include initial mentions and all mention types covered by the annotation scheme.
 The referential-choice analyses use the more restricted set of anaphoric observations for which a preceding coreferential mention and the required antecedent-based predictors can be constructed.
