@@ -106,7 +106,12 @@ Word distance is emphasized in the multivariable models, while the complete desc
 \end{table}
 
 \paragraph{Discourse topicality}
-As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).
+As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).%
+\footnote{%
+  Reminder: \LocMDen is the number of mentions to \ENT in the last 4 sentences before the sentence of \REF divided by 4; \LocSDen is the proportion of the sentences that mention \ENT, at least once, in the last 4 sentences before the sentence of \REF.
+  The global variants, \GloMDen and \GloSDen, do the same calculation, but over the total number of sentences from the first mention up to the sentence of \REF.
+}
+
 The global measures (\GloMDen and \GloSDen) showed the same broad pattern: full noun phrases occurred at lower density than overt and zero pronouns, while the two pronominal forms did not differ reliably.
 The local measures (\LocMDen and \LocSDen) produced larger differentiation.
 For \LocMDen, zero pronouns occurred in the densest contexts, overt pronouns were intermediate, and full noun phrases occurred in the least dense contexts.
@@ -124,11 +129,11 @@ The global effect sizes were $\varepsilon^2=\vars[mdensity_a_eps2]$ and $\vareps
 \paragraph{Competition}
 Competition was calculated over four discourse windows corresponding to the number of intervening competitor mentions and unique entities (see \ref{ex:compfeats}, on p.~\ref{ex:compfeats}).
 Mention- based and entity-based competition measures were strongly correlated.
-The multivariable analyses therefore use the mention-based measures rather than entering both representations simultaneously.
+The multivariable analyses of the next section will therefore use only the mention-based measures rather than employing both measures simultaneously.
 The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
 Competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
 Competition in the antecedent sentence (\MCompAnt) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
-By contrast, the number of competitor mentions between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
+By contrast, the number of mentions of competing entities made between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
 
 \begin{table}[htbp]
   \centering
