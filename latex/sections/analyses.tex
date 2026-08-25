@@ -13,9 +13,9 @@ The unit of analysis is a pair of coreferential mentions named \ANT and \REF (se
 The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential mentions across 60 dialogues.
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
-We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
-The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{include or exclude?
-}
+% We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
+% The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{include or exclude?
+% }
 The analytic sample comprised \vars[n_fullnp] full noun phrases (\fvalue{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\fvalue{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\fvalue{zero}; \vars[pct_zero]\%).
 
 \subsection{Bivariate associations with referential form}
@@ -145,7 +145,8 @@ The position of \ANT in its host sentence (\AWO), as a proxy for sentence topica
 Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
 The multivariable models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
-The position of \REF (\RWO) is reported descriptively only.
+The position of \REF (\RWO) is reported descriptively only.\todo{Buna gercekten gerek var mi?
+  Yoksa atalim, kafa karistiriyor.}
 Because null subjects were conventionally assigned sentence-initial position during annotation, \RWO is partly determined by referential form by construction.
 Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that \REF independently predicts form selection, and \RWO is excluded from the multivariable models.
 
