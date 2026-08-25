@@ -35,10 +35,6 @@
       "pct\_overt": 15.9, %
       "pct\_zero": 34.9, %
       "presenter\_fullnp\_pct": 50.88687426093812, %
-      "refsel\_entity\_zero\_sigma": 0.17, %
-      "refsel\_loo\_diff": 37.3, %
-      "refsel\_loo\_dse": 9.3, %
-      "refsel\_prod\_maxrhat": 1.01, %
       "rf\_accuracy": 0.685, %
       "rf\_kappa": 0.47, %
       "rf\_macro\_f1": 0.581, %
@@ -150,63 +146,51 @@
                                                                 \else\ifnum\pdfstrcmp{#1}{presenter_fullnp_pct}=0%%
                                                                     \def\vars@out{%
                                                                       50.88687426093812}%
-                                                                  \else\ifnum\pdfstrcmp{#1}{refsel_entity_zero_sigma}=0%%
+                                                                  \else\ifnum\pdfstrcmp{#1}{rf_accuracy}=0%%
                                                                       \def\vars@out{%
-                                                                        0.17}%
-                                                                    \else\ifnum\pdfstrcmp{#1}{refsel_loo_diff}=0%%
+                                                                        0.685}%
+                                                                    \else\ifnum\pdfstrcmp{#1}{rf_kappa}=0%%
                                                                         \def\vars@out{%
-                                                                          37.3}%
-                                                                      \else\ifnum\pdfstrcmp{#1}{refsel_loo_dse}=0%%
+                                                                          0.47}%
+                                                                      \else\ifnum\pdfstrcmp{#1}{rf_macro_f1}=0%%
                                                                           \def\vars@out{%
-                                                                            9.3}%
-                                                                        \else\ifnum\pdfstrcmp{#1}{refsel_prod_maxrhat}=0%%
+                                                                            0.581}%
+                                                                        \else\ifnum\pdfstrcmp{#1}{rrole_cramers_v}=0%%
                                                                             \def\vars@out{%
-                                                                              1.01}%
-                                                                          \else\ifnum\pdfstrcmp{#1}{rf_accuracy}=0%%
+                                                                              0.121}%
+                                                                          \else\ifnum\pdfstrcmp{#1}{rwo_eps2}=0%%
                                                                               \def\vars@out{%
-                                                                                0.685}%
-                                                                            \else\ifnum\pdfstrcmp{#1}{rf_kappa}=0%%
+                                                                                0.22}%
+                                                                            \else\ifnum\pdfstrcmp{#1}{sdist_eps2}=0%%
                                                                                 \def\vars@out{%
-                                                                                  0.47}%
-                                                                              \else\ifnum\pdfstrcmp{#1}{rf_macro_f1}=0%%
+                                                                                  0.252}%
+                                                                              \else\ifnum\pdfstrcmp{#1}{speaker_cramers_v}=0%%
                                                                                   \def\vars@out{%
-                                                                                    0.581}%
-                                                                                \else\ifnum\pdfstrcmp{#1}{rrole_cramers_v}=0%%
+                                                                                    0.11554682443270577}%
+                                                                                \else\ifnum\pdfstrcmp{#1}{tokens_avg}=0%%
                                                                                     \def\vars@out{%
-                                                                                      0.121}%
-                                                                                  \else\ifnum\pdfstrcmp{#1}{rwo_eps2}=0%%
+                                                                                      306}%
+                                                                                  \else\ifnum\pdfstrcmp{#1}{tt_mention_cramers_v}=0%%
                                                                                       \def\vars@out{%
-                                                                                        0.22}%
-                                                                                    \else\ifnum\pdfstrcmp{#1}{sdist_eps2}=0%%
+                                                                                        0.249}%
+                                                                                    \else\ifnum\pdfstrcmp{#1}{tt_sentence_cramers_v}=0%%
                                                                                         \def\vars@out{%
-                                                                                          0.252}%
-                                                                                      \else\ifnum\pdfstrcmp{#1}{speaker_cramers_v}=0%%
+                                                                                          0.096}%
+                                                                                      \else\ifnum\pdfstrcmp{#1}{wdist_eps2}=0%%
                                                                                           \def\vars@out{%
-                                                                                            0.11554682443270577}%
-                                                                                        \else\ifnum\pdfstrcmp{#1}{tokens_avg}=0%%
+                                                                                            0.235}%
+                                                                                        \else\ifnum\pdfstrcmp{#1}{xgb_accuracy}=0%%
                                                                                             \def\vars@out{%
-                                                                                              306}%
-                                                                                          \else\ifnum\pdfstrcmp{#1}{tt_mention_cramers_v}=0%%
+                                                                                              0.686}%
+                                                                                          \else\ifnum\pdfstrcmp{#1}{xgb_kappa}=0%%
                                                                                               \def\vars@out{%
-                                                                                                0.249}%
-                                                                                            \else\ifnum\pdfstrcmp{#1}{tt_sentence_cramers_v}=0%%
+                                                                                                0.474}%
+                                                                                            \else\ifnum\pdfstrcmp{#1}{xgb_macro_f1}=0%%
                                                                                                 \def\vars@out{%
-                                                                                                  0.096}%
-                                                                                              \else\ifnum\pdfstrcmp{#1}{wdist_eps2}=0%%
-                                                                                                  \def\vars@out{%
-                                                                                                    0.235}%
-                                                                                                \else\ifnum\pdfstrcmp{#1}{xgb_accuracy}=0%%
-                                                                                                    \def\vars@out{%
-                                                                                                      0.686}%
-                                                                                                  \else\ifnum\pdfstrcmp{#1}{xgb_kappa}=0%%
-                                                                                                      \def\vars@out{%
-                                                                                                        0.474}%
-                                                                                                    \else\ifnum\pdfstrcmp{#1}{xgb_macro_f1}=0%%
-                                                                                                        \def\vars@out{%
-                                                                                                          0.581}%
-                                                                                                      \else\def\vars@out{%%
-                                                                                                          ??}%
-                                                                                                      \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+                                                                                                  0.581}%
+                                                                                              \else\def\vars@out{%%
+                                                                                                  ??}%
+                                                                                              \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
   \fi
   \vars@out
 }%
