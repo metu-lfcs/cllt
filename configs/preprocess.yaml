@@ -1,5 +1,0 @@
-# configs/preprocess.yaml
-allow_sentence_mates: true
-include_participants: false
-
-raw_data: "../data/processed/data.xlsx"

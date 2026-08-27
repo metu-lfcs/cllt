@@ -268,17 +268,14 @@ def _diagnose_multi_mention_sents(system: List[nx.DiGraph]) -> None:
 
 
 def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
-    rows = flatten([[g.edges[i,j] for i,j in g.edges
-                                  if (
-                                      (cfg.include_participants
-                                       or
-                                       g.nodes[g.nodes[i]['entity']]['type'] != 'participant')
-                                      and
-                                      (cfg.include_sent_mates
-                                       or
-                                       (g.nodes[i]['sentence_id'] != g.nodes[j]['sentence_id'])))]
-                                 for g in system])
 
+    rows = [ g.edges[i,j]
+            for g in system
+            for i,j in g.edges if (
+                cfg.include_participants
+                or
+                g.nodes[g.nodes[i]['entity']]['type'] != 'participant'
+            )]
     return\
             pd.DataFrame({
                 col: pd.array(
@@ -463,22 +460,6 @@ def compute_form_accuracy(system: List[nx.DiGraph], salience_metrics: pd.DataFra
                     false+=1
 
     return true/pdebug((false+true))
-
-# def to_excel(system: List[nx.DiGraph]):
-#     from pathlib import Path
-#     import shutil
-#
-#     excel_name = Path(f'report-{make_file_tag()}.xlsx')
-#
-#     with pd.ExcelWriter(excel_name, mode='w') as xls:
-#         salience_metrics = report_salience_metrics(system)
-#         report_raw_data(system).to_excel(xls, index=False, sheet_name='data')
-#         report_edges(system,include_sent_mates=True, include_participants=False).to_excel(xls, index=False, sheet_name='refs')
-#         report_chains(system).to_excel(xls, index=False, sheet_name='chains')
-#         report_entity_ranks(system).to_excel(xls, index=False, sheet_name='entities' )
-#         salience_metrics.query('sid != 0').to_excel(xls, index=False, sheet_name='salience_metrics')
-
-#         report_form_rankings(system,salience_metrics).to_excel(xls, index=False, sheet_name='form_ranks')
 
 ## Construction
 
@@ -674,7 +655,8 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'tt_sentence': tt_sentence(ref, g),
                     'tt_mention': tt_mention(ref, ant),
                     'speaker': ref['speaker'],
-                    'dialog': g.graph['dialog']
+                    'dialog': g.graph['dialog'],
+                    'sentmate': ant['sentence']['id'] == ref['sentence']['id']
                    } for i,j in g.edges}
     nx.set_edge_attributes(g,attrs)
     return g
@@ -831,7 +813,6 @@ def to_disk(system, cfg):
     whole = report_raw_data(system, cfg)
     dialogs = report_dialogs(system)
 
-
     refs.to_parquet(Path(cfg.refs_out), index=False)
     whole.to_parquet(Path(cfg.whole_out), index=False)
     Path(cfg.dialogs_out).write_text(
@@ -859,7 +840,6 @@ def make_parser():
     # List-valued options: default comes from YAML as a Python list
 #     p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
     p.add_argument("--refs-cols", dest="refs_cols", nargs="*")
-    p.add_argument("--include-sent-mates", dest="include_sent_mates", action="store_true")
     p.add_argument("--include-participants", dest="include_participants", action="store_true")
 #     p.add_argument("--drop-na", dest="drop_na", action="store_true")
 
@@ -887,9 +867,9 @@ def main(argv=None):
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_disk(system, args)
 
-def debugg():
-    # _diagnose_edges([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
-    _diagnose_intrasent([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
+# def debugg():
+#     # _diagnose_edges([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
+#     _diagnose_intrasent([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
 
 if __name__ == "__main__":
     # debugg()
