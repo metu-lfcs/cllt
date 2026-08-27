@@ -357,7 +357,6 @@ analyses:
       - rf_macro_f1
 
 preprocess:
-  include_sent_mates: false  # same-sentence antecedents excluded (discourse-level sample, N=2796); set true to include (N=3229)
   include_participants: false
   refs_cols:
     - aid
@@ -396,6 +395,7 @@ preprocess:
     - tt_mention
     - speaker
     - dialog
+    - sentmate
 
 
 type_schema:
@@ -451,3 +451,4 @@ type_schema:
     tt_sentence: Int64
     tt_mention: Int64
     speaker: category
+    sentmate: bool
