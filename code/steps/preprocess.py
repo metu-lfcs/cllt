@@ -266,20 +266,35 @@ def _diagnose_multi_mention_sents(system: List[nx.DiGraph]) -> None:
         mention_sents = {sid: [m for m in g.nodes if g.nodes[m]['sentence']['id'] == sid and g.nodes[m]['type'] == 'mention'] for sid in set(sents)}
 
 
+def _get_entity_type(node: int, g: nx.DiGraph) -> str:
+    return g.nodes[g.nodes[node]['entity']]['type']
 
 def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
 
-    rows = [ g.edges[i,j]
-            for g in system
-            for i,j, k in g.edges(data=True) if (
-                (
-                cfg.include_participants
-                or
-                k['atype'] != 'participant'
-                )
-                and
-                k['atype'] != 'shape'
-            )]
+    # rows = [ g.edges[i,j]
+    #         for g in system
+    #         for i,j, k in g.edges(data=True) if (
+    #             (
+    #             cfg.include_participants
+    #             or
+    #             k['atype'] != 'participant'
+    #             )
+    #             and
+    #             k['atype'] != 'shape'
+    #         )]
+
+    rows = []
+    for g in system:
+        for ref, ant, data in g.edges(data=True):
+            assert data['atype'] == g.nodes[ant]['type'], f"Problem in atype"
+            assert data['rtype'] == g.nodes[ref]['type'], f"Problem in rtype"
+            assert data['aentity'] == g.nodes[ant]['entity'], f"Problem in aentity"
+            assert data['rentity'] == g.nodes[ref]['entity'], f"Problem in rentity"
+            assert data['aentity'] == data['rentity']
+            assert data['aentity_type'] == data['rentity_type'], f"Problem in entity types"
+            if data['entity_type'] != 'participant' and data['atype'] != 'shape':
+                rows.append(data)
+
     return\
             pd.DataFrame({
                 col: pd.array(
@@ -467,7 +482,7 @@ def compute_form_accuracy(system: List[nx.DiGraph], salience_metrics: pd.DataFra
 
 ## Construction
 
-def load_data(file_path) ->  List[List[Callable]]:
+def load_data(file_path) ->  list[dict[str,Any]]:
     with open(file_path, 'r') as inf:
         data: List[Dict] = json.load(inf)
     return [{"dialog_text": dialog["text"],
@@ -635,6 +650,9 @@ def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
                     'rtype': ref['type'],
                     'aentity': ant['entity'],
                     'rentity': ref['entity'],
+                    'aentity_type': _get_entity_type(j, g),
+                    'rentity_type': _get_entity_type(i, g),
+                    'entity_type': _get_entity_type(i, g),
                     'mcomp0': len(list(set(mentions_in_sentence(ref['sentence']['id'],g)) - {i})),
                     'ecomp0': len(list(set(entities_in_sentence(ref['sentence']['id'],g)) - {ref['entity']})),
                     'mcomp1': len(list(set(mentions_in_sentence(ref['sentence']['id'],g) + mentions_in_sentence(ref['sentence']['id']-1,g)) - {i})),
