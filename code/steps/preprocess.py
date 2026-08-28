@@ -206,7 +206,7 @@ def mdensity(mention: int,
                         if g.nodes[mention]['entity'] == ref['entity']])\
                     /lookback
         case 'sentences':
-            return len([sentence for sentence in sentences if ref['entity'] in entities_in_sentence(sentence, g)])/lookback 
+            return len([sentence for sentence in sentences if ref['entity'] in entities_in_sentence(sentence, g)])/lookback
 
 #     return (g.nodes[mention]['start'] - sent['start'])/(sent['end']-sent['start'])
 
@@ -272,9 +272,13 @@ def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
     rows = [ g.edges[i,j]
             for g in system
             for i,j in g.edges if (
+                (
                 cfg.include_participants
                 or
                 g.nodes[g.nodes[i]['entity']]['type'] != 'participant'
+                )
+                and
+                g.nodes[g.nodes[j]['entity']]['type'] != 'shape'
             )]
     return\
             pd.DataFrame({
