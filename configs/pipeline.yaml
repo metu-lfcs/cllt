@@ -376,6 +376,7 @@ preprocess:
     - rtype
     - aentity
     - rentity
+    - entity_type
     - mcomp0
     - ecomp0
     - mcomp1
@@ -416,6 +417,7 @@ type_schema:
     sentence_id: Int64
     type: string
     entity: Int64
+    entity_type: string
     aid: Int64
     rid: Int64
     aform: category
