@@ -271,14 +271,14 @@ def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
 
     rows = [ g.edges[i,j]
             for g in system
-            for i,j in g.edges if (
+            for i,j, k in g.edges(data=True) if (
                 (
                 cfg.include_participants
                 or
-                g.nodes[g.nodes[i]['entity']]['type'] != 'participant'
+                k['atype'] != 'participant'
                 )
                 and
-                g.nodes[g.nodes[j]['entity']]['type'] != 'shape'
+                k['atype'] != 'shape'
             )]
     return\
             pd.DataFrame({
