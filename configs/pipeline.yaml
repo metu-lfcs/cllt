@@ -357,6 +357,7 @@ analyses:
       - rf_macro_f1
 
 preprocess:
+  include_sent_mates: false
   include_participants: false
   refs_cols:
     - aid

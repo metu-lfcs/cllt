@@ -164,18 +164,12 @@ def word_order(mention: dict) -> dict:
     return mention
 
 def first_mention(m: int, g: nx.DiGraph) -> int:
-    mention: Dict = g.nodes[m]
-    sent: int = mention['sentence']
-    mentions: List[int] = mentions_in_sentence(sent['id'], g)
-    if len(mentions) > 1:
-        if mention['form'] == 'zero' and mention['role'] != 'poss':
-            # if the mention is zero form, it is a/the first mention
-            return 1
-        else:
-            first = sorted(mentions, key=lambda m: 0 if (g.nodes[m]['role'] == 'zero' and g.nodes[m]['role'] != 'poss') else g.nodes[m]['start'])[0]
-            return 1 if first == mention['id'] else 0
-    else:
-        return -1
+    """Whether m is the first mention in its sentence to its entity"""
+    mention: dict = g.nodes[m]
+    all_mentions: list[int] = mentions_in_sentence(mention['sentence']['id'], g)
+    coref_mentions: list[int] = [m for m in all_mentions if mention['entity'] == g.nodes[m]['entity']]
+    sorted_coref_mentions: list[int] = sorted(coref_mentions, key=lambda m: 0 if (mention['form'] == 'zero' and mention['role'] != 'poss') else mention['start'])
+    return 1 if sorted_coref_mentions[0] == m else 0
 
 def mdensity(mention: int,
              g: nx.DiGraph,
@@ -292,7 +286,16 @@ def report_edges(system: List[nx.DiGraph], cfg) -> pd.DataFrame:
             assert data['rentity'] == g.nodes[ref]['entity'], f"Problem in rentity"
             assert data['aentity'] == data['rentity']
             assert data['aentity_type'] == data['rentity_type'], f"Problem in entity types"
-            if data['entity_type'] != 'participant' and data['atype'] != 'shape':
+            if (
+                # check and apply participant inclusion status
+                (cfg.include_participants or data['entity_type'] != 'participant')
+                and
+                # make sure you have a true coreference rather than first mention
+                data['atype'] != 'shape'
+                and
+                # check and apply sentence mate inclusion status
+                (cfg.include_sentence_mates or not data['sentmate'])
+            ):
                 rows.append(data)
 
     return\
@@ -621,7 +624,7 @@ def add_entities(g: nx.DiGraph) -> nx.DiGraph:
     return g
 
 def _improved_ant_wo(node: int, g: nx.DiGraph) -> Dict:
-    """Replace node id with the dict of a coreferential one earlier in the sentence, if exists."""
+    """Replace node id with the dict of a coreferential one earliest in the sentence, if exists."""
     coref_class: list[int] = coref_sent_mates(node, g)
     return g.nodes[node if not coref_class else sorted(coref_class, key=lambda m: g.nodes[m]['start'])[0]]
 
@@ -630,6 +633,7 @@ def _improved_ant_role(node: int, g: nx.DiGraph) -> Dict:
     coref_class: list[int] = [node] + coref_sent_mates(node, g)
     role_hierarchy = {'subj': 5, 'poss': 2, 'obj': 4, 's_obj': 1, 's_subj': 3}
     return g.nodes[sorted(coref_class, key=lambda m: role_hierarchy.get(g.nodes[m]['role'], 0), reverse=True)[0]]
+
 
 def decorate_edges(g: nx.DiGraph) -> nx.DiGraph:
     attrs = {(i,j):{'aid': j,
@@ -862,6 +866,7 @@ def make_parser():
     # List-valued options: default comes from YAML as a Python list
 #     p.add_argument("--drop-cols", dest="drop_cols", nargs="*", default=[])
     p.add_argument("--refs-cols", dest="refs_cols", nargs="*")
+    p.add_argument("--include-sent-mates", dest="include_sentence_mates", action="store_true")
     p.add_argument("--include-participants", dest="include_participants", action="store_true")
 #     p.add_argument("--drop-na", dest="drop_na", action="store_true")
 
