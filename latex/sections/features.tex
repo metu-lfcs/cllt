@@ -50,14 +50,14 @@ Instead, we focus on determining the relative weights, and gauging interactions,
 }
 
 We now discuss in turn the features we explore.
-In a coreference pair, our prediction target is the form of \REF, denoted by \RForm (see \S\ref{sc:terminology}).
+In what we call a coreference act, our prediction target is the form of \REF, denoted by \RForm (see \S\ref{sc:terminology} on our terminology).
 All the features discussed below will be a parameter in predicting \RForm.
 
 \subsection{Distance/Recency}
 
-It is widely taken for granted that the referential form gets attenuated as the \REF-to-\ANT distance decreases (\cite{givon-1983-introduction,ferreira-yoshita-2003-given, van-gompel-fukumura-2013-clausal,ariel-1990-accessing, arnold-1998-reference}, see also earlier references in \cite[267]{toole-1996-effect}).
+It is a widely attested pattern that the referential form gets attenuated as the \REF-to-\ANT distance decreases (\cite{givon-1983-introduction,ferreira-yoshita-2003-given, van-gompel-fukumura-2013-clausal,ariel-1990-accessing, arnold-1998-reference}, see also earlier references in \cite[267]{toole-1996-effect}).
 Accounts may differ though on the exact nature of this association.
-For instance, \textcite{orita-etal-2021-informativity} take the distance of previous mention (\enquote{recency} in their terms) to be a proxy for referential predictability, which itself is what facilitates the use of attenuated forms.
+For an instance, \textcite{orita-etal-2021-informativity} take the distance of previous mention (\enquote{recency} in their terms) to be a proxy for referential predictability, which itself is what facilitates the use of attenuated forms.
 
 % \paragraph{Different notions of distance}
 There are multiple ways to define the distance between \REF and \ANT \parencite[33]{ariel-2001-accessibility}, including words, sentences, propositions, paragraphs, or other pragmatically defined segments.
@@ -74,7 +74,7 @@ The present study is suitable to test such interactions thanks to being a corpus
 \b.
 Values: integers.
 
-The schema of coreference applicable to distance investigation is (\ref{ex:simp}) on page \pageref{ex:simp}, the first example we discussed in the previous section.
+The schema of coreference applicable to distance investigation is (\ref{ex:simp2}) on page \pageref{ex:simp2}.
 
 \subsection{Grammatical role}
 \label{sc:gramrole}
@@ -110,7 +110,7 @@ Grammatical role, however, is usually thought to interact with some other aspect
 \textcite{lam-hwang-2025-pronoun} showed that subject bias in pronoun production and resolution is under estimated by Bayesian models of pronoun production and interpretation, suggesting additional sources of information contribute to the process.
 
 We also aim to explore these interactions below.
-Taken in isolation the relevant features and their values are,
+Taken in isolation, the relevant features and their values are,
 
 \ex.
 \textit{Grammatical role features}:
@@ -119,31 +119,31 @@ Taken in isolation the relevant features and their values are,
 \b.
 Values: \fvalue{subj}, \fvalue{obj}, \fvalue{s\_subj} (\enquote*{s} for subordinate), \fvalue{s\_obj}.
 
-In picking the \ANT for a coreference instance in the interest of grammatical role, care needs to be taken in the following cases:
+In picking \ANT, namely the mention whose grammatical role will be taken as the effective factor on \RForm, care needs to be taken in the following cases:
 
-\ex.\label{ex:multi} $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone] [\nonezone \REF \anyzone]$ for $n \ge 2$.
+\ex.\label{ex:multi}
+$[\anyzone{}m_n\nonezone]\,[\nonezone]\sentrep\,[\nonezone{}m_1\anyzone]$ for $n \ge 1$
 \z.
-namely those with more than one coreferential mention in the sentence preceding that of \REF.
+with more than one candidate for \ANT.
 
-As a concrete instance of the multi-mention first sentence in (\ref{ex:multi}), take the following sentence from our corpus (Dialog code: \fvalue{burcin4}):
+As a concrete instance of (\ref{ex:multi}), take the following sentence from our corpus (Dialog code: \fvalue{burcin4}):
 
 \exg.\label{ex:ytriangle}%
 Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
 \\
 yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn.
 Imp\\
-\enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.
-}
+\enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.}
 
-There are two mentions of \ENT \enquote{yellow triangle} in (\ref{ex:ytriangle}), the first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc') and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
+There are two mentions of \ENT \enquote{yellow triangle} in (\ref{ex:ytriangle}): The first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc'), and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
 A choice of \ANT based on textual proximity would pick the second mention ($m_2$) which will set \ARole to \fvalue{s-subj}.%
 \footnote{%
   To be precise, the second mention is the possessor of the subordinate subject.
   We stick to the current coarser categorization since going any finer than this leaves too few data points to examine.
 }
 
-This choice, however, runs counter to the main intuition capitalized on by theories like Centering, namely that syntactic prominence of a mention, which increases with hierarchical command, has a facilitating effect on the pronominalization of a coreferential mention in the following sentence.
-In (\ref{ex:ytriangle}) there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
+This choice, however, runs counter to the main intuition capitalized on by theories like Centering, namely that syntactic prominence of a mention, which increases with hierarchical command, has a facilitating effect on the pronominalization of a succeeding coreferential mention.
+In (\ref{ex:ytriangle}), there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
 
 In the face of this, we employ the following principle in tracking the feature \ARole:
 
@@ -151,17 +151,7 @@ In the face of this, we employ the following principle in tracking the feature \
 \ARole selection:\\
 In determining \ARole, pick as \ANT, the mention in coref class with the highest role in the hierarchy \fvalue{subj} $>$ \fvalue{obj} $>$ \fvalue{s\_subj} $>$ \fvalue{s\_obj}.
 
-For grammatical role we exclude data matched by,
-
-\ex.\label{ex:nogrole} $[\anyzone \ANT \nonezone \REF \anyzone]$
-\z.
-since syntactic configuration has a fairly commanding say on the possibility of pronominalization in sentence internal coreference (\cite{chomsky-1981-lectures, buring-2005-binding}).%
-\footnote{%
-  We actually ran our analyses concerning grammatical role with and without including cases like \ref{ex:nograole}.
-  There was no meaningful difference.
-  We are unable to comment on the absence of difference, though, since only a fraction of our data is sentence-internal coreference.
-}
-\todo{BUrayi bir kontrol, sayi da verelim gerekirse.}
+Translated to our pattern notation in (\ref{ex:multi}), $m_1$ in the final square bracket will be \REF, and $m_i$ for $0 < i \le n$ with the highest role will be \ANT.
 
 \subsection{Topicality}
 
@@ -253,24 +243,27 @@ We annotate and analyze naturally occurring dialogical data with long stretches 
 \smallskip\noindent
 We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the beginning and the end of the sentence, respectively.
 This position based topicality feature, named \AWO, applies only for \ANT.
-By this non-binary measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-etal-1986-meaning}, which, we think, would better apply to flexible word order languages like Turkish.
+By this continuous measure, our metric is more akin to the \term{contextual boundedness} notion of \cite{sgall-etal-1986-meaning}, which, we think, would better apply to flexible word order languages like Turkish.
 
-For a mention $m$ in sentence $s$, we define \AWO follows:
+As already discussed rather informally in \S\ref{sc:terminology},
+the logic we argued above to apply for the selection of \ANT in computing the correct \ARole value is valid in \AWO, as well, albeit over linear position rather than grammatical hierarchy.
+The degree of topicality of an \ENT in a given sentence needs to be determined by how close to the beginning its \emph{first} mention is in that sentence.
+Thus, we collect \AWO metrics by the following principle:
+
+\ex.\label{ex:atopsel}
+\AWO selection:\\
+If there are multiple mentions of \ENT in the antecedent sentence, pick the earliest one in computing \AWO.
+
+Having selected \ANT according to (\ref{ex:atopsel}), $S$ being the sentence hosting \ANT, we assign \AWO follows:
 
 \ex.
 \a.
 If \AForm is \fvalue{zero}, then \AWO = 0.0;
 \b.
-else, \AWO = $\frac{\text{start}(s) -\text{start}(m)}{\text{length}(s)}$.
+else, \AWO = $\frac{\text{start}(S) - \text{start}(\ANT)}{\text{length}(S)}$.
 \z.
 
-The logic we argued above to apply for the selection of \ANT in the case of grammatical role is valid here, as well.
-The degree of topicality of an \ENT in a given sentence needs to be determined by how close to the beginning its \emph{first} mention is in that sentence.
-Thus, we collect \AWO metrics by the following principle:
-
-\ex.
-\AWO selection:\\
-If there are multiple mentions of \ENT in the antecedent sentence, pick the earliest one in computing \AWO.
+yielding a value in $[0,1)$, 0 indicating highest topicality.
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
@@ -280,8 +273,8 @@ Discourse topicality, on the other hand, is rather observed to affect frequency 
 \textcite{maat-sanders-2009-grammatical} showed over the analysis of newspaper fragments that subjecthood facilitates pronominalization without any affect on the frequency of re-mention.
 The latter is instead determined by discourse topicality.
 
-In the present study, we will nevertheless explore the effects of discourse topicality on the choice of referential form.\todo{bunu bagliyor muyuz bir yere?
-}
+In this connection, it is worthwhile to observe and compare the effects of the two types of topicality on \RForm.
+\todo{bunu bagliyor muyuz bir yere? }
 
 One proxy proposed for the discourse topicality of an entity is the frequency of mentions targeting it (\cite[140]{gernsbacher-1990-language}; \cite{givon-1983-introduction}).
 We have two parameters in devising a metric for discourse topicality based on mention frequency:%
@@ -299,7 +292,7 @@ Lookback: how far back in the discourse to count;
 Normalization: how to normalize the counts;
 \z.
 
-We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions to the entity, and \ (ii) the number of sentences that host a mention to the entity, both divided by the lookback.
+We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions of \ENT, and \ (ii) the number of sentences that host a mention of \ENT, both divided by the lookback.
 We call such normalized frequencies \term{mention density}.%
 \footnote{%
   To illustrate, let $C(e,i)$ be the number of mentions of entity $e$ in the $i$th sentence, let $P(e,i)$ give 1 if there is at least one mention of $e$ in sentence $i$, and 0 otherwise, let $k$ be the size of lookback (in number of sentences), and $S(e)$ give the index of the sentence that hosts the first mention of $e$.
