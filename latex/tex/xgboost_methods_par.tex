@@ -1,0 +1,4 @@
+We used 5-fold dialogue-stratified cross-validation with seed 0.
+One-hot encoding and numerical standardization were fit in each training fold only.
+XGBoost used 300 trees, depth 4, learning rate 0.1, subsample 0.9, and column subsample 0.9; no dataset-specific hyperparameter search was performed.
+Class-weighted fitting used inverse-frequency weights calculated separately in each training fold.
