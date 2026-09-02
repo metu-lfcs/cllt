@@ -32,7 +32,9 @@ analyses:
       - n_mentions_total
       - n_participant_refs
       - n_after_participants
-      - n_sentmate_refs
+      - n_shape_antecedent_refs
+      - n_sentence_mate_refs
+      - n_obs
       - n_fullnp
       - n_overt
       - n_zero
@@ -40,8 +42,8 @@ analyses:
       - pct_overt
       - pct_zero
 
-  refselect:            # hierarchical multinomial (keep disabled)
-    enabled: false
+  refselect:            # hierarchical multinomial
+    enabled: true
     outputs:
       - type: table
         name: refselect_or
@@ -52,9 +54,21 @@ analyses:
       - type: table
         name: refselect_loo
         suffix: tex
+      - type: table
+        name: refselect_diagnostics
+        suffix: tex
+      - type: table
+        name: refselect_collinearity
+        suffix: tex
+      - type: figure
+        name: comatrix
+        suffix: png
       - type: figure
         name: refselect_pp_fig
         suffix: pdf
+      - type: tex
+        name: refselect_methods_par
+        suffix: tex
       - type: tex
         name: refselect_par
         suffix: tex
@@ -95,10 +109,12 @@ analyses:
         name: speaker_par
         suffix: tex
     vars:
+      - speaker_chi2
       - speaker_cramers_v
+      - speaker_dof
+      - speaker_p
       - presenter_fullnp_pct
       - operator_zero_pct
-      - n_obs
 
   turntaking:
     enabled: true
@@ -336,6 +352,12 @@ analyses:
       - type: table          #  model-comparison metrics + baselines
         name: xgboost_metrics
         suffix: tex
+      - type: table          # fold-level means and SDs for model comparison
+        name: xgboost_cv
+        suffix: tex
+      - type: table          # class-weighted sensitivity: recall by outcome class
+        name: xgboost_class_recall
+        suffix: tex
       - type: figure
         name: xgboost_importance_fig
         suffix: pdf
@@ -344,6 +366,9 @@ analyses:
         suffix: pdf
       - type: tex
         name: xgboost_par
+        suffix: tex
+      - type: tex
+        name: xgboost_methods_par
         suffix: tex
     vars:
       - xgb_accuracy

@@ -1,5 +1,5 @@
-We evaluated an XGBoost classifier under five-fold cross-validation \emph{grouped by dialogue}, so that mentions from the same conversation never appear in both training and test folds.
-On the held-out folds it reached 63\% accuracy (macro-$F_1 = 0.56$, $\kappa = 0.40$), above a majority-class baseline (42\%), a multinomial-logistic baseline (60\%), a single decision tree (61\%, macro-$F_1 = 0.47$), and a random forest (64\%, macro-$F_1 = 0.56$), all evaluated under the identical grouped scheme (Table~\ref{tab:xgboost_metrics}, Figure~\ref{fig:model_comparison}).
-The random forest performed comparably; we retain XGBoost as the primary model for its regularized boosting and native SHAP attribution.
-Per-class performance was uneven: full noun phrases and zero pronouns were recovered well, but overt pronouns --- the minority class --- remained hard to predict (Table~\ref{tab:xgboost}); class weighting improved overt recall at a small cost to overall accuracy.
-Aggregated SHAP values (Figure~\ref{fig:xgboost_importance}) rank \feature{mcomp3}, \feature{aform}, \feature{wdist} highest, placing discourse competition, density, and distance --- rather than antecedent form alone --- at the centre of predictability, consistent with the regression results.
+We evaluated XGBoost under 5-fold dialogue-stratified cross-validation, so mentions from the same conversation never appeared in both training and test folds.
+Its pooled held-out accuracy was 63\% (macro-F1 = 0.56, Cohen's kappa = 0.40; Table~\ref{tab:xgboost_metrics}; Table~\ref{tab:xgboost_cv} gives fold-level uncertainty).
+XGBoost outperformed the comparison models while supplying native SHAP attribution.
+Overt-pronoun recall was 0.25; class weighting changed it to 0.40 while accuracy changed from 0.63 to 0.61 (Table~\ref{tab:xgboost_class_recall}).
+Aggregated full-data SHAP values rank \MCompAntRef, \AForm, \WDist highest (Figure~\ref{fig:xgboost_importance}); these are descriptive feature attributions, not causal effects.

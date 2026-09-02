@@ -9,13 +9,13 @@ The multivariable models in \S\ref{sc:model} complement these analyses by estima
 
 \subsection{Analytic sample and unit of analysis}
 
-The unit of analysis is a pair of coreferential mentions named \ANT and \REF (see \pageref{pg:terminology} for our terminology).
+The unit of analysis is a pair of coreferential mentions named \ANT and \REF (see \pageref{sc:terminology} for our terminology).
 The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential mentions across 60 dialogues.
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
-% We then excluded \vars[n_sentmate_refs] mentions whose antecedent occurred in the same sentence, yielding a final sample of \vars[n_obs] observations.
-% The reason for this exclusion is that intra-sentential coreference is mostly governed by syntactic constraints \parencite{chomsky-1981-lectures} which may confound the exploration of discourse level mechanisms.\todo{include or exclude?
-% }
+We then excluded \vars[n_shape_antecedent_refs] references whose antecedent was a task-context shape and \vars[n_sentence_mate_refs] sentence-mate references.
+The final analytic sample therefore comprised \vars[n_obs] observations.
+The sentence-mate exclusion avoids cases in which syntactic structure strongly constrains form choice, allowing the principal analyses to target discourse-level mechanisms.
 The analytic sample comprised \vars[n_fullnp] full noun phrases (\fvalue{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\fvalue{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\fvalue{zero}; \vars[pct_zero]\%).
 
 \subsection{Bivariate associations with referential form}
@@ -38,6 +38,7 @@ are provided in Appendix~\ref{app:bivariate-details}.
 
 The collaborative Tangram task (\S\ref{sc:task}), the source of our corpus, distinguished between a \term{presenter}, who sees the goal Tangram figure, and an \term{operator}, who manipulates the individual pieces to build the goal figure under the instructions of the presenter \parencite{mance-calisir-2018-genis}.
 Referential form distributions, given in Table~\ref{tab:speaker}, differed across these roles: Presenters produced proportionally more full noun phrases (\fvalue{fullnp}), whereas operators produced proportionally more zero pronouns (\fvalue{zero}).
+The association was statistically reliable but small ($\chi^2(\vars[speaker_dof]) = \vars[speaker_chi2]$, $p = \vars[speaker_p]$, Cram\'er's $V = \vars[speaker_cramers_v]$).
 This association was descriptive of the task-role asymmetry and is evaluated jointly with other predictors in \S\ref{sc:model}.
 
 \begin{table}[htbp]
@@ -48,9 +49,9 @@ This association was descriptive of the task-role asymmetry and is evaluated joi
 \end{table}
 
 Turn-taking was operationalized at the sentence and mention levels \parencite{sacks-etal-1974-simplest}.
-Both measures were associated with referential form, but the mention-level measure showed the larger association (Table~\ref{tab:tt_summary}; Cram\'er's $V=\vars[tt_mention_cramers_v]$, compared with $V=\vars[tt_sentence_cramers_v]$ for the sentence-level measure).
-At the mention level, full noun phrases were more frequent when \ANT and \REF were produced by different speakers (turn taking), whereas overt and zero pronouns were more frequent when both mentions were produced by the same speaker (no turn taking, Table~\ref{tab:tt_mention_rform}).
-The sentence-level distribution was weaker and did not reproduce the mention-level pattern in the same form; its full cross-tabulation is reported in Appendix~\ref{app:bivariate-details}.
+Both measures were associated with referential form, with a slightly larger association at the mention level (Table~\ref{tab:tt_summary}; Cram\'er's $V=\vars[tt_mention_cramers_v]$, compared with $V=\vars[tt_sentence_cramers_v]$ for the sentence-level measure).
+At the mention level, zero pronouns were more frequent when \ANT and \REF were produced by different speakers (turn taking), whereas full noun phrases and overt pronouns were more frequent when both mentions were produced by the same speaker (no turn taking, Table~\ref{tab:tt_mention_rform}).
+The sentence-level association was weaker but showed the same broad pattern; its full cross-tabulation is reported in Appendix~\ref{app:bivariate-details}.
 
 \begin{table}[htbp]
   \centering

@@ -8,3 +8,14 @@ chains: 4
 cores: 1          # sequential chains: no multiprocessing worker, so no EOFError crash
                   # (the 6-model run OOM/worker-crashed at cores=4 even with memory frees)
 target_accept: 0.95
+
+# Explicit weakly regularizing priors on the log-odds scale.
+# These values are applied identically to every model in refselect.ipynb.
+fixed_effect_sd: 1.5
+intercept_sd: 2.5
+group_sd: 1.0
+
+# Convergence criteria reported for every fitted model.
+max_rhat: 1.01
+min_ess_bulk: 400
+min_ess_tail: 400

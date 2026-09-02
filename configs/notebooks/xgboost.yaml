@@ -1,2 +1,12 @@
 # configs/notebooks/xgboost.yaml
+# Fixed predictive-model settings. No dataset-specific hyperparameter search is
+# performed; the held-out dialogue folds remain reserved for evaluation.
 seed: 0
+n_splits: 5
+n_estimators: 300
+max_depth: 4
+learning_rate: 0.1
+subsample: 0.9
+colsample_bytree: 0.9
+tree_max_depth: 4
+n_jobs: 1
