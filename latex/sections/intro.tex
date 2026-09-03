@@ -35,7 +35,7 @@ The empirical evidence concerning these factors remains fragmented across langua
 Studies based on tightly controlled production tasks like, for instance, sentence-completion have provided important evidence about grammatical role, recency, and topicality.
 But the discourse contexts they employ, being limited both in size and variety, make it difficult to examine longer-distance dependencies, repeated reference, evolving competition among entities, and interactional factors like turn-taking.
 %
-Conversely, corpus studies provide extended discourse histories but do not always annotate the morphological, syntactic, and interactional information required to compare competing explanations of referential choice.\todo{Footnote'a istisnalari yazalim.}
+Conversely, corpus studies provide extended discourse histories but do not always annotate the morphological, syntactic, and interactional information required to compare competing explanations of referential choice.\footnote{Some exceptions include OntoNotes 5.0 \cite{weischedel-etal-2013-ontonotes} and ACE 2005 \cite{doddington-etal-2004-automatic}, which include spoken genres and extend coverage beyond English, as well as dialogue-oriented resources such as ARRAU \cite{uryupina-etal-2020-annotating}, GUM \cite{zeldes-2017-gum}, and MuDoCo \cite{martin-etal-2020-mudoco}.}
 %
 A multifactorial analysis of extended dialogue is therefore needed to determine whether these sources of information make independent or interacting contributions to referential choice.
 
@@ -72,7 +72,6 @@ Our main research questions are:
 How are grammatical, discourse, and interactional factors associated with speakers' choice among full noun phrases, overt pronouns, and zero expressions?
 \b.
 Do grammatical role and antecedent sentence position make contributions to referential-form choice, particularly to the use of null expressions?
-\todo{bu ikinci ucuncunun icinde galiba.}
 \b.
 Do antecedent grammatical role and antecedent sentence position make distinguishable contributions to referential-form choice, particularly to the use of zero expressions?
 
@@ -85,9 +84,9 @@ A manually annotated coreference corpus was created and used to identify discour
 %
 We operationalized and computed a set of predictor features of theoretical interest.
 %
-Then, we ran descriptive analyses of the contributions of these features to referential choice.\todo{Buraya sonraki adimi inform etme amaci falan demeli miyiz?
-}
-Finally, we estimated Bayesian hierarchical models of referential choice and assessed the predictive power of these features in a supervised machine learning model.
+Then, we ran descriptive analyses to establish how individual predictors are associated with referential form when considered separately.
+We used multivariable hierarchical models to assess whether these patterns persist when the predictors are considered jointly.
+Finally, we predictive modeling provides a complementary assessment of the extent to which these features jointly discriminate among referential forms and of their relative contributions to prediction.
 
 % \paragraph{Contributions}
 The study makes three principal contributions.

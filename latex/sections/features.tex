@@ -274,7 +274,7 @@ Discourse topicality, on the other hand, is rather observed to affect frequency 
 The latter is instead determined by discourse topicality.
 
 In this connection, it is worthwhile to observe and compare the effects of the two types of topicality on \RForm.
-\todo{bunu bagliyor muyuz bir yere? }
+Accordingly, we distinguish sentence topicality, operationalized by antecedent sentence position (\AWO), from discourse topicality, operationalized by local and global mention-density measures.
 
 One proxy proposed for the discourse topicality of an entity is the frequency of mentions targeting it (\cite[140]{gernsbacher-1990-language}; \cite{givon-1983-introduction}).
 We have two parameters in devising a metric for discourse topicality based on mention frequency:%
@@ -301,7 +301,7 @@ We call such normalized frequencies \term{mention density}.%
   \begin{align*}
     \begin{aligned}
       \LocMDen(e,n) = \frac{\sum^{n-1}_{i=n-k}
-                        C(e,i)}{k}                   \\
+      C(e,i)}{k}                                                \\
       \GloMDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)} \\
       \LocSDen(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}       \\
       \GloSDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
@@ -357,7 +357,7 @@ We not only investigate the effect of turn-taking on referential choice, we also
 
 Above we discussed the major features that are thought to influence the choice of referential form.
 We also outlined the metrics we will employ to represent these features in our analyses.
-Apart from investigating the effects of the features discussed, we also like to address some specific research questions.\todo{revise the RQs}
+Apart from investigating the effects of the features discussed, we also like to address some specific research questions.
 
 \ex.
 \a.

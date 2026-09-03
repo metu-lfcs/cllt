@@ -10,6 +10,84 @@ from icecream import ic
 pipeline_cfg = get_pipeline_config()
 ROOT = repo_root()
 
+# Keep dataset column names internal. Generated paper artifacts should use
+# these LaTeX macros, which are defined in latex/macros/preamble.tex.
+FEATURE_TEX = {
+    "rform": r"\RForm",
+    "aform": r"\AForm",
+    "arole": r"\ARole",
+    "rrole": r"\RRole",
+    "mcomp0": r"\MCompRef",
+    "mcomp1": r"\MCompRefTwo",
+    "mcomp2": r"\MCompAnt",
+    "mcomp3": r"\MCompAntRef",
+    "ecomp0": r"\ECompRef",
+    "ecomp1": r"\ECompRefTwo",
+    "ecomp2": r"\ECompAnt",
+    "ecomp3": r"\ECompAntRef",
+    "mdensity_a": r"\GloMDen",
+    "mdensity_as": r"\GloSDen",
+    "mdensity_m": r"\LocMDen",
+    "mdensity_s": r"\LocSDen",
+    "wdist": r"\WDist",
+    "sdist": r"\SDist",
+    "awo": r"\AWO",
+    "rwo": r"\RWO",
+    "tt_mention": r"\TTMen",
+    "tt_sentence": r"\TTSen",
+    "speaker": r"\Speaker",
+}
+
+# Matplotlib cannot expand the document's custom LaTeX commands, so figures use
+# these matching, paper-facing labels instead.
+FEATURE_LABEL = {
+    "rform": "RForm",
+    "aform": "AForm",
+    "arole": "ARole",
+    "rrole": "RRole",
+    "mcomp0": "MCompRef",
+    "mcomp1": "MCompRef2",
+    "mcomp2": "MCompAnt",
+    "mcomp3": "MCompAntRef",
+    "ecomp0": "ECompRef",
+    "ecomp1": "ECompRef2",
+    "ecomp2": "ECompAnt",
+    "ecomp3": "ECompAntRef",
+    "mdensity_a": "GloMDen",
+    "mdensity_as": "GloSDen",
+    "mdensity_m": "LocMDen",
+    "mdensity_s": "LocSDen",
+    "wdist": "WDist",
+    "sdist": "SDist",
+    "awo": "ATop",
+    "rwo": "RWO",
+    "tt_mention": "TTMen",
+    "tt_sentence": "TTSen",
+    "speaker": "Speaker",
+}
+
+
+def tex_feature(name: str) -> str:
+    """Return the paper-facing LaTeX name for a dataset feature."""
+    key = str(name)
+    return FEATURE_TEX.get(key, r"\feature{" + key.replace("_", r"\_") + "}")
+
+
+def feature_label(name: str) -> str:
+    """Return the matching paper-facing label for a figure."""
+    key = str(name)
+    if key.endswith("_z") and key[:-2] in FEATURE_LABEL:
+        return FEATURE_LABEL[key[:-2]] + "_z"
+    return FEATURE_LABEL.get(key, key)
+
+
+def tex_predictor(name: str) -> str:
+    """Render a feature name, preserving the standardized ``_z`` suffix."""
+    key = str(name)
+    if key.endswith("_z") and key[:-2] in FEATURE_TEX:
+        return tex_feature(key[:-2]) + r"\_z"
+    return tex_feature(key)
+
 def tex_cfg(*, root: Path | None = None, pipeline_path: str = "configs/pipeline.yaml") -> dict:
     root = (root.resolve() if root else repo_root())
     pipeline = load_yaml(root / pipeline_path) or {}
@@ -68,5 +146,3 @@ def write_tex(content: str | bytes, *, name: str,  analysis_key: str):
 
     with open(out_path, "w") as f:
         f.write(content)
-
-
