@@ -1,18 +1,26 @@
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmainfont{TeX Gyre Termes}
-\setmathfont{TeX Gyre Termes Math}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% \usepackage{tgtermes}  % TeX Gyre Termes for pdfLaTeX
+% \usepackage{newtxmath} % Math fonts similar to Times
+
 \usepackage{microtype}
 \usepackage{linguex}
-\renewcommand{\firstrefdash}{}
+\renewcommand{\refdash}{}
 \setlength{\Exlabelsep}{0.5em}
-\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{csquotes}
-\usepackage{bookmark}
+% \usepackage{bookmark}
+
+\usepackage[colorinlistoftodos,
+  prependcaption,
+  textsize=tiny,
+  backgroundcolor=orange!30,
+  textwidth=120pt]{todonotes}
+
+\usepackage[small]{dgruyter}
 
 %% bibliography and citations
 \usepackage[useprefix=true, style=apa, sortcites=false,
@@ -20,24 +28,18 @@
   hyperref=true]{biblatex}
 \addbibresource{bib/references.bib}
 
-\usepackage[left,pagewise]{lineno}
-\linenumbers
+% \usepackage[left,pagewise]{lineno}
+% \linenumbers
 
 %% collaboration
 \usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{
-  colorlinks,
-  linkcolor={blue!80!black},
-  citecolor={blue!80!black},
-  urlcolor={blue!80!black}
-}
-
-\usepackage[colorinlistoftodos,
-  prependcaption,
-  textsize=tiny,
-  backgroundcolor=orange!30,
-  textwidth=120pt]{todonotes}
+% \usepackage{hyperref}
+% \hypersetup{
+%   colorlinks,
+%   linkcolor={blue!80!black},
+%   citecolor={blue!80!black},
+%   urlcolor={blue!80!black}
+% }
 
 % required for jason2tex
 \usepackage{pdftexcmds}
@@ -56,6 +58,8 @@
 
 % Schema stuff
 
+\providecommand{\mathquestion}{\text{?}}
+\providecommand{\unicodeellipsis}{\ldots}
 \newcommand{\REF}{\textsf{\small REF}\xspace}
 \newcommand{\ant}{\textsf{ANT}\xspace}
 \newcommand{\nonezone}{\sim\kern-4pt\times\kern-4pt\sim}
@@ -65,6 +69,9 @@
 \newcommand{\reff}{\textsf{REF}\xspace} % legacy
 \newcommand{\ANT}{\textsf{\small ANT}\xspace} % legacy
 \newcommand{\ENT}{\textsf{\small ENT}\xspace} % legacy
+
+% plusminus sign in tables
+\newcommand{\plusminus}{\ensuremath{\pm}}
 
 %% Features
 \newcommand{\RForm}{\feature{RForm}\xspace}
