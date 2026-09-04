@@ -1,143 +1,113 @@
 %! TeX root = ../cllt.tex
-% Journal-style annotation-scheme section
-% Assumes natbib-style citation commands and standard table support.
-% Replace the provisional ACL bibliography key below if your .bib file uses another key.
 
 \section{Appendix}
 \label{sec:appendix}
 
-The annotation scheme was originally developed for the Turkish situated-dialogue
-coreference corpus described in \citet{buyuktekin-ozge-2024-coreference}.
-The present
-section summarizes the parts of the scheme that are directly relevant to the analysis
-of referential-form selection.
-Its purpose is to identify overt and non-overt mentions,
-group mentions that refer to the same discourse entity into coreference chains, and
-record the grammatical configuration in which each mention occurs.
+The annotation scheme was originally developed for the Turkish situated-dialogue coreference corpus described in \citet{buyuktekin-ozge-2024-coreference}.
+The present section summarizes the parts of the scheme that are directly relevant to the analysis of referential-form selection.
+Its purpose is to identify overt and non-overt mentions, group mentions that refer to the same discourse entity into coreference chains, and record the grammatical configuration in which each mention occurs.
 
-The scheme is designed for Turkish, where referential information may be realized by
-a lexical noun phrase, an overt pronoun, agreement morphology, possessive morphology,
-or a phonologically null argument.
-It therefore distinguishes between the discourse
-entity being referred to, the linguistic or morphological span selected by the
-annotator, and the grammatical relation assigned to the anaphoric link.
+The scheme is designed for Turkish, where referential information may be realized by a lexical noun phrase, an overt pronoun, agreement morphology, possessive morphology, or a phonologically null argument.
+It therefore distinguishes between the discourse entity being referred to, the linguistic or morphological span selected by the annotator, and the grammatical relation assigned to the anaphoric link.
 
 \subsection{Task context}
-\label{sec:annotation-task-context}
 
-The dialogues were collected in a collaborative tangram task
-\citep{mance-calisir-2018-genis}.
-In each dialogue, a \emph{presenter} could see the
-target configuration and instructed an \emph{operator}, who manipulated the seven
-geometric pieces but could not see the target.
-The task generated repeated reference to
-the discourse participants and to a fixed inventory of visually available objects.
-These
-entities were represented in the corpus by manually inserted exophoric anchors; the
-first linguistic mention of an entity could therefore be linked to the corresponding
-task-context anchor.
+The dialogues were collected in a collaborative tangram task \citep{mance-calisir-2018-genis}.
+In each dialogue, a \emph{presenter} could see the target configuration and instructed an \emph{operator}, who manipulated the seven geometric pieces but could not see the target.
+The task generated repeated reference to the discourse participants and to a fixed inventory of visually available objects.
+These entities were represented in the corpus by manually inserted exophoric anchors; the first linguistic mention of an entity could therefore be linked to the corresponding task-context anchor.
 
 \subsection{Annotation units and scope}
-\label{sec:annotation-units}
 
-\paragraph{Discourse entities and mentions.}
+\subsubsection{Discourse entities and mentions.}
 
-A \emph{discourse entity} is an individual, object, or other referential unit represented
-in the dialogue.
-A \emph{mention} is an overt expression, morphological realization,
-or annotated null position associated with such an entity.
-Mentions referring to the
-same entity form a \emph{coreference chain}.
+A \term{discourse entity} is an individual, object, or other referential unit represented in the dialogue.
+A \term{mention} is an overt expression, morphological realization, or annotated null position associated with such an entity.
+Mentions referring to the same entity form a \term{coreference chain}.
 
-A candidate expression is annotated as a \emph{markable} when it satisfies both of the
+A candidate expression is annotated as a \term{markable} when it satisfies both of the
 following conditions:
 
-\begin{enumerate}
-  \item it receives a stable referential interpretation in context; and
-  \item it participates in a coreference chain containing at least one other mention.
-\end{enumerate}
+\pex
+\a it receives a stable referential interpretation in context; and
+\a it participates in a coreference chain containing at least one other mention.
+\xe
 
-Case marking is used as an important diagnostic of referentiality for overt nominals,
-but it is not treated as a necessary condition in every case.
-Bare nouns, pronouns,
-dependent nouns in compounds, possessive suffixes, agreement markers, and
-phonologically null arguments may also be annotated when they refer to an identifiable
-discourse entity and participate in a coreference chain.
+Case marking is used as an important diagnostic of referentiality for overt nominals, but it is not treated as a necessary condition in every case.
+Bare nouns, pronouns, dependent nouns in compounds, possessive suffixes, agreement markers, and phonologically null arguments may also be annotated when they refer to an identifiable discourse entity and participate in a coreference chain.
 
-\paragraph{Included mention types.}
+\subsubsection{Included mention types.}
 
 The scheme includes the following realizations:
 
-\begin{itemize}
-  \item lexical noun phrases, including definite descriptions, indefinite
-        descriptions, bare nouns, proper names, demonstrative noun phrases, and other
-        modified nominals;
-  \item overt personal and demonstrative pronouns;
-  \item agreement morphology realizing a null subject;
-  \item possessive morphology realizing a null possessor or a subordinate-clause
-        subject;
-  \item empty spans inserted to represent null objects; and
-  \item other overt or non-overt forms that can be assigned to a coreference chain
-        under the criteria above.
-\end{itemize}
+\pex
+\a lexical noun phrases, including definite descriptions, indefinite
+descriptions, bare nouns, proper names, demonstrative noun phrases, and other
+modified nominals;
+\a overt personal and demonstrative pronouns;
+\a agreement morphology realizing a null subject;
+\a possessive morphology realizing a null possessor or a subordinate-clause
+subject;
+\a empty spans inserted to represent null objects; and
+\a other overt or non-overt forms that can be assigned to a coreference chain
+under the criteria above.
+\xe
 
-\paragraph{Excluded categories.}
+\subsubsection{Excluded categories.}
 
 The following categories are not annotated:
 
-\begin{description}
-  \item[Singletons.] Referential expressions that occur only once and therefore do
-        not participate in a coreference chain.
+\pex
+\a \textbf{ Singletons.
+}
+Referential expressions that occur only once and therefore do
+not participate in a coreference chain.
 
-  \item[Idiomatic expressions.] Nominal material that forms part of a fixed
-        expression but does not independently introduce or maintain a discourse entity.
+\a \textbf{Idiomatic expressions.}
+Nominal material that forms part of a fixed
+expression but does not independently introduce or maintain a discourse entity.
 
-  \item[Predicative nominals.] Expressions that attribute a property or category to
-        another entity rather than functioning as independently referential mentions.
+\a \textbf{Predicative nominals.}
+Expressions that attribute a property or category to
+another entity rather than functioning as independently referential mentions.
 
-  \item[Abstract discourse entities.] References to propositions, events, facts, or
-        larger discourse segments.
+\a \textbf{Abstract discourse entities.}
+References to propositions, events, facts, or
+larger discourse segments.
 
-  \item[Syntactically controlled arguments.] Unexpressed arguments whose
-        interpretation is obligatorily determined by the syntax or lexical requirements of
-        the matrix construction rather than by discourse coreference.
-\end{description}
+\a \textbf{Syntactically controlled arguments.}
+Unexpressed arguments whose
+interpretation is obligatorily determined by the syntax or lexical requirements of
+the matrix construction rather than by discourse coreference.
+\xe
 
 \subsection{Span selection}
-\label{sec:span-selection}
 
 The selected span depends on the surface realization of the mention.
 
-\paragraph{Overt nominal and pronominal mentions.}
+\subsubsection{Overt nominal and pronominal mentions.}
 
-For an overt nominal or pronominal expression, the complete lexical and phrasal
-material constituting the referring expression is selected.
-Inflectional case morphology
-at the right edge of the expression is excluded where the annotation interface permits
-morpheme-level selection.
-This convention separates identity-bearing nominal material
-from morphology that primarily encodes grammatical function.
-The grammatical role of
-the mention is represented independently through the link labels described below.
+For an overt nominal or pronominal expression, the complete lexical and phrasal material constituting the referring expression is selected.
+Inflectional case morphology at the right edge of the expression is excluded where the annotation interface permits morpheme-level selection.
+This convention separates identity-bearing nominal material from morphology that primarily encodes grammatical function.
+The grammatical role of the mention is represented independently through the link labels described below.
 
-For example, in the accusative pronoun \emph{onu}, the pronominal stem \emph{o} is
-selected as the nominal span, while its object function is recorded with the
-\texttt{OBJ} or \texttt{SOBJ} link label.
+For example, in the accusative pronoun \emph{onu}, the pronominal stem \emph{o} is selected as the nominal span, while its object function is recorded with the \texttt{OBJ} or \texttt{SOBJ} link label.
 
-\paragraph{Null subjects.}
+\subsubsection{Null subjects.}
 
 When a null subject is recoverable from agreement on a verbal, copular, or other
 predicative head, the agreement-bearing predicate is selected and assigned the span
 label \texttt{PRED}.
 
-\paragraph{Null objects.}
+\subsubsection{Null objects.}
 
 Turkish null objects do not have a dedicated overt agreement correlate.
 An empty
 character position immediately preceding the governing predicate is therefore selected
 and assigned the span label \texttt{NOM}.
 
-\paragraph{Possessive and subordinate agreement morphology.}
+\subsubsection{Possessive and subordinate agreement morphology.}
 
 A possessive or agreement suffix is selected when it constitutes the observable
 morphological realization of a null possessor or subordinate-clause subject.
@@ -146,7 +116,6 @@ between \texttt{NOM} and \texttt{PRED} depends on the morphosyntactic host of th
 selected material, as described in Section~\ref{sec:nom-pred-distinction}.
 
 \subsection{Annotation labels}
-\label{sec:annotation-labels}
 
 The scheme distinguishes between \emph{span labels}, which describe the selected
 textual or morphological material, and \emph{link labels}, which record the grammatical
@@ -155,7 +124,6 @@ configuration of the anaphoric mention.
 \begin{table}[t]
   \centering
   \caption{Span labels used in the annotation scheme.}
-  \label{tab:span-labels}
   \begin{tabular}{p{0.13\linewidth} p{0.75\linewidth}}
     \hline
     \textbf{Label} & \textbf{Definition}                               \\
@@ -179,7 +147,6 @@ configuration of the anaphoric mention.
 \begin{table}[t]
   \centering
   \caption{Link labels used to encode the grammatical configuration of mentions.}
-  \label{tab:link-labels}
   \begin{tabular}{p{0.13\linewidth} p{0.75\linewidth}}
     \hline
     \textbf{Label} & \textbf{Definition}                                               \\
@@ -194,90 +161,63 @@ configuration of the anaphoric mention.
   \end{tabular}
 \end{table}
 
-The \texttt{EXO} label is assigned only to the manually inserted task-context anchors,
-not to ordinary linguistic expressions in the dialogue.
-The first linguistic mention of
-a visually available entity is linked to the relevant \texttt{EXO} anchor.
-The link
-receives the grammatical label appropriate to the linguistic mention; \texttt{COREF}
-is used only when none of the designated grammatical relations applies.
+The \texttt{EXO} label is assigned only to the manually inserted task-context anchors, not to ordinary linguistic expressions in the dialogue.
+The first linguistic mention of a visually available entity is linked to the relevant \texttt{EXO} anchor.
+The link receives the grammatical label appropriate to the linguistic mention; \texttt{COREF} is used only when none of the designated grammatical relations applies.
 
 \subsection{Annotation workflow}
-\label{sec:annotation-workflow}
 
 Annotators apply the following procedure to each candidate expression:
 
-\begin{enumerate}
-  \item identify candidate noun phrases, pronouns, possessive suffixes, agreement
-        morphology, and potentially null arguments;
-  \item determine whether the candidate has an independently identifiable discourse
-        referent;
-  \item determine whether the candidate participates in a coreference chain;
-  \item identify whether the mention occurs in a matrix or subordinate clause;
-  \item assign its grammatical role;
-  \item select the appropriate overt, morphological, or empty span;
-  \item assign the relevant span label; and
-  \item link the mention to the most recent compatible mention in the same
-        coreference chain, applying the exceptional procedures described in
-        Section~\ref{sec:antecedent-selection} where necessary.
-\end{enumerate}
+\pex
+\a identify candidate noun phrases, pronouns, possessive suffixes, agreement
+morphology, and potentially null arguments;
+\a determine whether the candidate has an independently identifiable discourse
+referent;
+\a determine whether the candidate participates in a coreference chain;
+\a identify whether the mention occurs in a matrix or subordinate clause;
+\a assign its grammatical role;
+\a select the appropriate overt, morphological, or empty span;
+\a assign the relevant span label; and
+\a link the mention to the most recent compatible mention in the same coreference chain, applying the exceptional procedures described in Section~\ref{sec:antecedent-selection} where necessary.
+\xe
 
 \subsection{Controlled and discourse-dependent subordinate subjects}
-\label{sec:control-distinction}
 
-The scheme distinguishes between syntactically controlled null arguments and
-discourse-dependent null arguments.
+The scheme distinguishes between syntactically controlled null arguments and discourse-dependent null arguments.
 
-A subordinate-clause subject is treated as \emph{controlled} when its interpretation is
-obligatorily determined by an argument of the matrix predicate as part of the syntactic
-construction.
-Because this dependency is grammatically licensed rather than established
-through discourse coreference, controlled arguments are not annotated as independent
-coreference links.
+A subordinate-clause subject is treated as \emph{controlled} when its interpretation is obligatorily determined by an argument of the matrix predicate as part of the syntactic construction.
+Because this dependency is grammatically licensed rather than established through discourse coreference, controlled arguments are not annotated as independent coreference links.
 
-A subordinate-clause subject is treated as \emph{discourse-dependent} when its
-interpretation is not obligatorily fixed by matrix syntax and must instead be recovered
-from the discourse context.
-Such subjects are annotated when they refer to an entity
-represented elsewhere in the coreference chain.
-Annotators determine control status by
-considering the lexical requirements of the matrix predicate, the subordinate-clause
-construction, and whether an independently referential interpretation is available.
+A subordinate-clause subject is treated as \emph{discourse-dependent} when its interpretation is not obligatorily fixed by matrix syntax and must instead be recovered from the discourse context.
+Such subjects are annotated when they refer to an entity represented elsewhere in the coreference chain.
+Annotators determine control status by considering the lexical requirements of the matrix predicate, the subordinate-clause construction, and whether an independently referential interpretation is available.
 Ambiguous cases are resolved through adjudication.
 
 \subsection{Distinguishing \texttt{NOM} and \texttt{PRED}}
 \label{sec:nom-pred-distinction}
 
-The distinction between \texttt{NOM} and \texttt{PRED} concerns the morphosyntactic
-host selected in the annotation rather than the semantic type of the referent.
+The distinction between \texttt{NOM} and \texttt{PRED} concerns the morphosyntactic host selected in the annotation rather than the semantic type of the referent.
 
-\texttt{PRED} is used when the selected material is part of a verbal, copular, or
-predicative head and its agreement morphology serves as the observable realization of a
-null argument.
+\texttt{PRED} is used when the selected material is part of a verbal, copular, or predicative head and its agreement morphology serves as the observable realization of a nulc> argument.
 This includes finite predicates and nominalized subordinate predicates.
 
 \texttt{NOM} is used when the selected material belongs to the nominal domain.
-It
-therefore applies to overt noun phrases, pronouns, possessive suffixes attached to nouns,
-and empty spans representing null objects.
-Agreement morphology on a relative-clause
-participle is also assigned \texttt{NOM} because the participial expression functions as
-a modifier inside a larger noun phrase rather than as the independent predicate of a
-complement clause.
+It therefore applies to overt noun phrases, pronouns, possessive suffixes attached to nouns, and empty spans representing null objects.
+Agreement morphology on a relative-clause participle is also assigned \texttt{NOM} because the participial expression functions as a modifier inside a larger noun phrase rather than as the independent predicate of a complement clause.
 
 The convention can be summarized as follows:
 
-\begin{itemize}
-  \item agreement hosted by an independent verbal or subordinate predicate:
-        \texttt{PRED};
-  \item agreement or possessive morphology hosted inside a nominal or relative-clause
-        constituent: \texttt{NOM}.
-\end{itemize}
+\pex
+\a agreement hosted by an independent verbal or subordinate predicate:
+\texttt{PRED};
+\a agreement or possessive morphology hosted inside a nominal or relative-clause
+constituent: \texttt{NOM}.
+\xe
 
 \subsection{Annotation of overt mentions}
-\label{sec:overt-mentions}
 
-\paragraph{Matrix-clause subjects.}
+\subsubsection{Matrix-clause subjects.}
 
 An overt matrix subject is annotated as \texttt{NOM} and linked to its antecedent with
 \texttt{SUBJ}.
@@ -287,7 +227,7 @@ An overt matrix subject is annotated as \texttt{NOM} and linked to its anteceden
   \texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{NOM}
 \end{quote}
 
-\paragraph{Matrix-clause objects.}
+\subsubsection{Matrix-clause objects.}
 
 An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent with
 \texttt{OBJ}.
@@ -297,7 +237,7 @@ An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent
   \texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
 \end{quote}
 
-\paragraph{Subjects of subordinate clauses.}
+\subsubsection{Subjects of subordinate clauses.}
 
 An overt subject of a discourse-dependent subordinate clause is annotated as
 \texttt{NOM} and linked with \texttt{SSUBJ}.
@@ -328,7 +268,7 @@ agreement morphology on the relative-clause participle is also annotated as
   \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
 \end{quote}
 
-\paragraph{Objects of subordinate clauses.}
+\subsubsection{Objects of subordinate clauses.}
 
 An overt object of a subordinate clause is annotated as \texttt{NOM} and linked to its
 antecedent with \texttt{SOBJ}.
@@ -339,7 +279,7 @@ antecedent with \texttt{SOBJ}.
   \texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
 \end{quote}
 
-\paragraph{Possessors.
+\subsubsection{Possessors.
 }
 
 In a genitive--possessive nominal construction, the overt possessor and the possessive
@@ -352,7 +292,6 @@ suffix on the possessed noun are annotated as \texttt{NOM} and linked with
 \end{quote}
 
 \subsubsection{Annotation of null mentions}
-\label{sec:null-mentions}
 
 \paragraph{Null matrix subjects.}
 
@@ -455,34 +394,38 @@ developing discourse model are considered when assigning mentions to chains.
 
 The following cases depart from the ordinary backward-linking procedure:
 
-\begin{description}
-  \item[Exophoric reference.] If an entity has not previously been mentioned but is
-        available in the task context, its first linguistic mention is linked to the
-        corresponding \texttt{EXO} anchor.
+\pex
+\a\textbf{Exophoric reference.} If an entity has not previously been mentioned but is
+available in the task context, its first linguistic mention is linked to the
+corresponding \texttt{EXO} anchor.
 
-  \item[Cataphora.] If a referring expression precedes the fuller expression that
-        identifies its referent, a forward link is created to the subsequent coreferential
-        mention.
+\a\textbf{Cataphora.}
+If a referring expression precedes the fuller expression that
+identifies its referent, a forward link is created to the subsequent coreferential
+mention.
 
-  \item[Split anaphora.] If a plural expression refers jointly to two or more
-        previously introduced entities, the contributing antecedents are represented as an
-        aggregate discourse entity.
-        The plural mention is linked to the aggregate node with
-        \texttt{COREF} rather than being assigned to only one antecedent.
+\a\textbf{Split anaphora.}
+If a plural expression refers jointly to two or more
+previously introduced entities, the contributing antecedents are represented as an
+aggregate discourse entity.
+The plural mention is linked to the aggregate node with
+\texttt{COREF} rather than being assigned to only one antecedent.
 
-  \item[Syntactically controlled arguments.] Arguments whose interpretation is
-        obligatorily determined by syntactic control are excluded from discourse
-        coreference annotation.
+\a\textbf{Syntactically controlled arguments.}
+Arguments whose interpretation is
+obligatorily determined by syntactic control are excluded from discourse
+coreference annotation.
 
-  \item[Residual coreference.] If the relation cannot be characterized as subject,
-        object, subordinate subject, subordinate object, or possessor, the mention is linked
-        with \texttt{COREF}.
+\a\textbf{Residual coreference.}
+If the relation cannot be characterized as subject,
+object, subordinate subject, subordinate object, or possessor, the mention is linked
+with \texttt{COREF}.
 
-  \item[Ambiguous cases.] If more than one antecedent remains plausible after the
-        compatibility criteria are applied, the case is flagged for adjudication rather than
-        resolved solely by linear proximity.
-\end{description}
-
+\a\textbf{Ambiguous cases.}
+If more than one antecedent remains plausible after the
+compatibility criteria are applied, the case is flagged for adjudication rather than
+resolved solely by linear proximity.
+\xe
 \begin{quote}
   [Ali] gelecek. Bize [o]nun kitabı lazım.\\
   \texttt{NOM} $\leftarrow_{\texttt{COREF}}$ \texttt{NOM}
