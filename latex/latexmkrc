@@ -1,0 +1,9 @@
+$pdf_mode = 1;
+$out_dir  = '.build';
+$aux_dir  = '.build';
+$ENV{'TEXINPUTS'} = "texmf//:" . ($ENV{'TEXINPUTS'} // '');
+$do_cd    = 1;
+
+$interaction = 'nonstopmode';
+$file_line_error = 1;
+$synctex = 1;
