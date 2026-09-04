@@ -1,48 +1,46 @@
 \documentclass[USenglish]{article}
 
-% \usepackage[utf8]{inputenc}%(only for the pdftex engine)
-% \RequirePackage[no-math]{fontspec}[2017/03/31]%(only for the luatex or the xetex engine)
-% \usepackage[small]{dgruyter}
-
-
 
 \input{macros/preamble}
 
+
+
 \begin{document}
 
-\listoftodos
+\input{.build/cllt-tags.tex}
 
-%   \articletype{...}
-%
-%   \author*[1]{...}
-%   \author[2]{...}
-%   \author[1]{...}
-%   \runningauthor{...}
-%   \affil[1]{...}
-%   \affil[2]{...}
-\title{Referential form selection in situated dialogs: A multifactorial analysis}
-\author{\emph{by} William Shakespeare}
-%   \runningtitle{...}
-%   \subtitle{...}
-%   \abstract{
-%
-%   This research explores how speakers choose among various referring expressions—such as definite/indefinite descriptions, demonstratives, overt pronouns, and null pronouns—by examining the interplay of linguistic, cognitive, and contextual factors. Existing theories (Givón's topicality hierarchy, Gundel et al.'s Givenness Hierarchy, Ariel's Accessibility Scale, Centering Theory) are shown to have notable gaps, including an overemphasis on sentence-internal analysis and limited applicability in dialogic and cross-linguistic contexts. Focusing on Turkish, a pro-drop language with rich morphology and flexible word order, the study develops a specialized annotation scheme and a coreference dataset from real puzzle-solving dialogs. Statistical and machine learning analyses (particularly XGBoost) reveal that grammatical accessibility, competition among referents, and discourse-level factors significantly shape reference selection. The Mental Salience Framework further integrates these findings, offering a theoretical and computational lens that underscores the importance of both linguistic and pragmatic dimensions in reference choice.
-%
-%   }
-%   \keywords{...}
-%   \classification[PACS]{...}
-%   \communicated{...}
-%   \dedication{...}
-%   \received{...}
-%   \accepted{...}
-%   \journalname{...}
-%   \journalyear{...}
-%   \journalvolume{..}
-%   \journalissue{..}
-%   \startpage{1}
-%   \aop
-%   \DOI{...}
-%
+\articletype{}
+
+\author*[1]{...}
+% \author[2]{...}
+% \author[1]{...}
+\runningauthor{...}
+\affil[1]{...}
+% \affil[2]{...}
+\title{Referential form selection in situated dialogs}
+\runningtitle{Referential form in dialogs}
+\subtitle{A maltifactorial analysis}
+\abstract{
+  This research explores how speakers choose among various referring expressions—such as definite/indefinite descriptions, demonstratives, overt pronouns, and null pronouns—by examining the interplay of linguistic, cognitive, and contextual factors.
+  Existing theories (Givón's topicality hierarchy, Gundel et al.
+  's Givenness Hierarchy, Ariel's Accessibility Scale, Centering Theory) are shown to have notable gaps, including an overemphasis on sentence-internal analysis and limited applicability in dialogic and cross-linguistic contexts.
+  Focusing on Turkish, a pro-drop language with rich morphology and flexible word order, the study develops a specialized annotation scheme and a coreference dataset from real puzzle-solving dialogs.
+  Statistical and machine learning analyses (particularly XGBoost) reveal that grammatical accessibility, competition among referents, and discourse-level factors significantly shape reference selection.
+  The Mental Salience Framework further integrates these findings, offering a theoretical and computational lens that underscores the importance of both linguistic and pragmatic dimensions in reference choice.
+}
+\keywords{corpus, referential form, coreference, machine learning, Turkish, pro-drop}
+% \classification[PACS]{...}
+% \communicated{...}
+% \dedication{...}
+\received{...}
+\accepted{...}
+\journalname{...}
+\journalyear{...}
+\journalvolume{..}
+\journalissue{..}
+\startpage{1}
+\aop
+\DOI{...}
 
 \maketitle
 
@@ -56,9 +54,9 @@
 \input{sections/disco.tex}
 \input{sections/appendix.tex}
 
-% \begin{acknowledgement}
-%   ...
-% \end{acknowledgement}
+\begin{acknowledgement}
+
+\end{acknowledgement}
 
 \printbibliography
 \end{document}

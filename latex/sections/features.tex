@@ -67,14 +67,14 @@ In this study we look at two simple measures of distance: \term{word distance} a
 The majority of the literature on the topic consists of sentence completion studies where the effects of recency beyond the immediately preceding sentence cannot be explored.
 The present study is suitable to test such interactions thanks to being a corpus study over relatively long dialogs.
 
-\ex.
+\pex
 \textit{Distance/recency features} ($s(m)$ and $w(m)$ give the sentence and word indices of mention $m$, respectively):
-\a. \WDist: $w(\text{\REF}) - w(\text{\ANT})$;
-\b. \SDist: $s(\text{\REF}) - s(\text{\ANT})$;
-\b.
+\a \WDist: $w(\text{\REF}) - w(\text{\ANT})$;
+\a \SDist: $s(\text{\REF}) - s(\text{\ANT})$;
+\xe
 Values: integers.
 
-The schema of coreference applicable to distance investigation is (\ref{ex:simp2}) on page \pageref{ex:simp2}.
+The schema of coreference applicable to distance investigation is (\getfullref{simple.2}) on page \pageref{simple.2}.
 
 \subsection{Grammatical role}
 \label{sc:gramrole}
@@ -112,30 +112,32 @@ Grammatical role, however, is usually thought to interact with some other aspect
 We also aim to explore these interactions below.
 Taken in isolation, the relevant features and their values are,
 
-\ex.
+\pex
 \textit{Grammatical role features}:
-\a. \ARole: grammatical role of \ANT.
-\b. \RRole: grammatical role of \REF.
-\b.
+\a \ARole: grammatical role of \ANT.
+\a \RRole: grammatical role of \REF.
+\a
 Values: \fvalue{subj}, \fvalue{obj}, \fvalue{s\_subj} (\enquote*{s} for subordinate), \fvalue{s\_obj}.
+\xe
 
 In picking \ANT, namely the mention whose grammatical role will be taken as the effective factor on \RForm, care needs to be taken in the following cases:
 
-\ex.\label{ex:multi}
+\ex<multi>
 $[\anyzone{}m_n\nonezone]\,[\nonezone]\sentrep\,[\nonezone{}m_1\anyzone]$ for $n \ge 1$
-\z.
+\xe
 with more than one candidate for \ANT.
 
-As a concrete instance of (\ref{ex:multi}), take the following sentence from our corpus (Dialog code: \fvalue{burcin4}):
+As a concrete instance of (\getfullref{multi}), take the following sentence from our corpus (Dialog code: \fvalue{burcin4}):
 
-\exg.\label{ex:ytriangle}%
-Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
-\\
-yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn.
-Imp\\
-\enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.}
+\ex<ytriangle>
+\begingl
+\gla Sarı üçgeni \textit{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir. //
+\glb yellow triangle-Acc \textit{pro} hypotenuse-Agr downward-facing turn. //
+\glft \enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.} //
+\endgl
+\xe
 
-There are two mentions of \ENT \enquote{yellow triangle} in (\ref{ex:ytriangle}): The first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc'), and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
+There are two mentions of \ENT \enquote{yellow triangle} in (\getfullref{ytriangle}): The first is the accusative marked NP \textit{sarı üçgen-i} (`yellow triangle-Acc'), and the second is the null pronoun \textit{pro} licensed by the possessive agreement on \textit{hipotenüsü} (`hypotenuse-Agr').
 A choice of \ANT based on textual proximity would pick the second mention ($m_2$) which will set \ARole to \fvalue{s-subj}.%
 \footnote{%
   To be precise, the second mention is the possessor of the subordinate subject.
@@ -143,15 +145,16 @@ A choice of \ANT based on textual proximity would pick the second mention ($m_2$
 }
 
 This choice, however, runs counter to the main intuition capitalized on by theories like Centering, namely that syntactic prominence of a mention, which increases with hierarchical command, has a facilitating effect on the pronominalization of a succeeding coreferential mention.
-In (\ref{ex:ytriangle}), there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
+In (\getfullref{ytriangle}), there already is a more prominent mention of \ENT (the accusative direct object), which should win over the less prominent role enjoyed by the later one (null pronoun).
 
 In the face of this, we employ the following principle in tracking the feature \ARole:
 
-\ex.
+\ex
 \ARole selection:\\
 In determining \ARole, pick as \ANT, the mention in coref class with the highest role in the hierarchy \fvalue{subj} $>$ \fvalue{obj} $>$ \fvalue{s\_subj} $>$ \fvalue{s\_obj}.
+\xe
 
-Translated to our pattern notation in (\ref{ex:multi}), $m_1$ in the final square bracket will be \REF, and $m_i$ for $0 < i \le n$ with the highest role will be \ANT.
+Translated to our pattern notation in (\getfullref{multi}), $m_1$ in the final square bracket will be \REF, and $m_i$ for $0 < i \le n$ with the highest role will be \ANT.
 
 \subsection{Topicality}
 
@@ -233,12 +236,12 @@ Being an overt/null language with rich agreement morphology, Turkish provides a 
 
 In sum, our study is apt for studying null versus overt pronouns in two respects:
 
-\ex.
-\a.
+\pex
+\a
 Our case language Turkish has both overt and null pronouns.
-\b.
+\a
 We annotate and analyze naturally occurring dialogical data with long stretches of discourse centered around a collaborative task.
-\z.
+\xe
 
 \smallskip\noindent
 We quantize sentence topicality as a float between 0 and 1, representing the textual position scale between the beginning and the end of the sentence, respectively.
@@ -250,20 +253,22 @@ the logic we argued above to apply for the selection of \ANT in computing the co
 The degree of topicality of an \ENT in a given sentence needs to be determined by how close to the beginning its \emph{first} mention is in that sentence.
 Thus, we collect \AWO metrics by the following principle:
 
-\ex.\label{ex:atopsel}
+\ex<atopsel>
 \AWO selection:\\
 If there are multiple mentions of \ENT in the antecedent sentence, pick the earliest one in computing \AWO.
+\xe
 
-Having selected \ANT according to (\ref{ex:atopsel}), $S$ being the sentence hosting \ANT, we assign \AWO follows:
+Having selected \ANT according to (\getfullref{atopsel}), $S$ being the sentence hosting \ANT, we assign \AWO follows:
 
-\ex.
-\a.
+\pex
+\a
 If \AForm is \fvalue{zero}, then \AWO = 0.0;
-\b.
+\a
 else, \AWO = $\frac{\text{start}(S) - \text{start}(\ANT)}{\text{length}(S)}$.
-\z.
-
+\xe
 yielding a value in $[0,1)$, 0 indicating highest topicality.
+
+We also calculate the same position-based metric for \REF, named \RWO, to be used only for descriptive purposes (see \S\ref{sec:bivariate-position} below).
 
 \subsubsection{Discourse Topicality}
 \label{sc:disctop}
@@ -285,12 +290,12 @@ We have two parameters in devising a metric for discourse topicality based on me
   \cite[14-5]{givon-1983-introduction}, talks about a similar \enquote{forward looking} metric of persistence  (or decay) as the frequency of mention in the subsequent discourse, operationlized as the number of clauses that the entity is mentioned continuously as a semantic argument.
 }
 
-\ex.
-\a.
+\pex
+\a
 Lookback: how far back in the discourse to count;
-\b.
+\a
 Normalization: how to normalize the counts;
-\z.
+\xe
 
 We compare the cases of a local lookback (4 sentences, \cite{toole-1996-effect}) and a global lookback (since the first mention), and we employ two types of normalization with a common denominator: (i) the total number of mentions of \ENT, and \ (ii) the number of sentences that host a mention of \ENT, both divided by the lookback.
 We call such normalized frequencies \term{mention density}.%
@@ -309,13 +314,13 @@ We call such normalized frequencies \term{mention density}.%
   \end{align*}
 }
 
-\ex.
+\pex
 \textit{Discourse topicality (density) features:}
-\a.
+\a
 Mention-based density: local (\LocMDen) and global (\GloMDen);
-\b.
+\a
 Sentence-based density: local (\LocSDen) and global (\GloSDen)
-\z.
+\xe
 
 \subsection{Competition}
 
@@ -328,27 +333,26 @@ On the other hand, \textcite{fukumura-etal-2010-use} found that the competition 
 
 We have two main competition categories: mention based and entity based.
 We also vary the span over which we measure competition, resulting in the measures of competition below.
-\ex.
-\label{ex:compfeats}
+\pex<compfeats> \label{compfeats}
 \textit{Competition features:}
-\a.
+\a
 Mention competition: The number of mentions to other entities in (i) the clause of \REF (\MCompRef), (ii) the clause of \REF and the one preceding it (\MCompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\MCompAnt), and (iv) the stretch of clauses from \ANT to \REF (\MCompAntRef).
-\b.
+\a
 Entity competition: The number of other entities mentioned at least once in (i) the clause of \REF (\ECompRef), (ii) the clause of the \REF and the one preceding it (\ECompRefTwo, relevant for claims of Centering Theory), (iii) the clause of \ANT (\ECompAnt), and (iv) the stretch of clauses from \ANT to the \REF (\ECompAntRef).
-\z.
+\xe
 
 \subsection{Contextual interaction}
 
 The dialogical nature of our data allows us to explore the effects of asymmetric speaker roles (e.g.\ one participant instructing the other) and turn-taking on referential choice.
 We distinguish between two types of turn-taking \parencite{sacks-etal-1974-simplest}:
 
-\ex.
+\pex
 \textit{Interactional features:}
-\a.
+\a
 Sentence level turn-taking (\TTSen): the sentence of \REF and the one preceding it are uttered by different speakers.
-\b.
+\a
 Mention level turn-taking (\TTMen): when the \REF and \ANT are uttered by different speakers.
-\b.
+\xe
 Values: \fvalue{true} or \fvalue{false}.
 
 We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality, and the grammatical role of \ANT.
@@ -359,9 +363,10 @@ Above we discussed the major features that are thought to influence the choice o
 We also outlined the metrics we will employ to represent these features in our analyses.
 Apart from investigating the effects of the features discussed, we also like to address some specific research questions.
 
-\ex.
-\a.
+\pex
+\a
 Is it true that sentence topicality of \ANT facilitates the use of the most reduced form, as conjectured by \textcite{lam-hwang-2022-topicality}.
-\b.
+\a
 In recency effects, does the immediately preceding sentence have a special role, as observed by \textcite{clark-sengul-1979-search} in an experimental setting?
+\xe
 
