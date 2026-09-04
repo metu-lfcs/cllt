@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from workflow.yamlio import load_yaml
 from workflow.repo import repo_root, get_pipeline_config
 from workflow.paths import as_path
-from workflow.tex import write_tex
+from workflow.tex import feature_label, tex_feature, tex_predictor, write_tex
 
 from icecream import ic
 
@@ -166,6 +166,11 @@ def set_globals(cfg: Dict, ns) -> None:
 
     for k, v in params.items():
         ns[k] = v
+
+    # Paper-facing feature renderers for notebook-generated prose and tables.
+    ns["feature_label"] = feature_label
+    ns["tex_feature"] = tex_feature
+    ns["tex_predictor"] = tex_predictor
 
 
     vars_mgr, var_setters = make_var_setters(cfg, strict_keys=False)
