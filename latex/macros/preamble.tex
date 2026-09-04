@@ -1,18 +1,25 @@
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmainfont{TeX Gyre Termes}
-\setmathfont{TeX Gyre Termes Math}
+\usepackage[utf8]{inputenc}
+
 \usepackage{microtype}
-\usepackage{linguex}
-\renewcommand{\firstrefdash}{}
-\setlength{\Exlabelsep}{0.5em}
-\usepackage{amsmath}
+
+\usepackage{expex}
+\gathertags
+
+\usepackage{epltxfn}
 \usepackage{graphicx}
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{csquotes}
-\usepackage{bookmark}
+\usepackage{xspace}
+
+\usepackage[colorinlistoftodos,
+  prependcaption,
+  textsize=tiny,
+  backgroundcolor=orange!30,
+  textwidth=120pt]{todonotes}
+
+\usepackage[small]{dgruyter}
 
 %% bibliography and citations
 \usepackage[useprefix=true, style=apa, sortcites=false,
@@ -20,24 +27,18 @@
   hyperref=true]{biblatex}
 \addbibresource{bib/references.bib}
 
-\usepackage[left,pagewise]{lineno}
-\linenumbers
+% \usepackage[left,pagewise]{lineno}
+% \linenumbers
 
 %% collaboration
 \usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{
-  colorlinks,
-  linkcolor={blue!80!black},
-  citecolor={blue!80!black},
-  urlcolor={blue!80!black}
-}
-
-\usepackage[colorinlistoftodos,
-  prependcaption,
-  textsize=tiny,
-  backgroundcolor=orange!30,
-  textwidth=120pt]{todonotes}
+% \usepackage{hyperref}
+% \hypersetup{
+%   colorlinks,
+%   linkcolor={blue!80!black},
+%   citecolor={blue!80!black},
+%   urlcolor={blue!80!black}
+% }
 
 % required for jason2tex
 \usepackage{pdftexcmds}
@@ -56,15 +57,19 @@
 
 % Schema stuff
 
+\providecommand{\unicodeellipsis}{\ldots}
 \newcommand{\REF}{\textsf{\small REF}\xspace}
 \newcommand{\ant}{\textsf{ANT}\xspace}
 \newcommand{\nonezone}{\sim\kern-4pt\times\kern-4pt\sim}
-\newcommand{\anyzone}{\sim\kern-4pt\mathquestion\kern-4pt\sim}
+\newcommand{\anyzone}{\sim\kern-4pt\text{?}\kern-4pt\sim}
 \newcommand{\sentrep}{\kern-2pt*}
 
 \newcommand{\reff}{\textsf{REF}\xspace} % legacy
-\newcommand{\ANT}{\textsf{\small ANT}\xspace} % legacy
-\newcommand{\ENT}{\textsf{\small ENT}\xspace} % legacy
+\newcommand{\ANT}{\textsf{\small ANT}\xspace}
+\newcommand{\ENT}{\textsf{\small ENT}\xspace}
+
+% plusminus sign in tables
+\newcommand{\plusminus}{\ensuremath{\pm}}
 
 %% Features
 \newcommand{\RForm}{\feature{RForm}\xspace}
@@ -90,7 +95,7 @@
 \newcommand{\SDist}{\feature{SDist}\xspace}
 
 \newcommand{\AWO}{\feature{ATop}\xspace}
-\newcommand{\RWO}{\feature{RWO}\xspace}
+\newcommand{\RWO}{\feature{RTop}\xspace}
 
 \newcommand{\TTMen}{\feature{TTMen}\xspace}
 \newcommand{\TTSen}{\feature{TTSen}\xspace}

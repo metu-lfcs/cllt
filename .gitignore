@@ -7,8 +7,9 @@ tmp/*
 runs/*
 indent.log
 /bib
-
+.font_cache_updated
 *.vim
+scripts/bootstrap_tex.sh
 
 workflow.egg-info/
 *.bk
