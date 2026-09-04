@@ -1,97 +1,62 @@
 %! TeX root = ../cllt.tex
 \section{Introduction}
 
-% \paragraph{General intro}
 Speakers can refer to a discourse entity using linguistic forms of a varying degree of explicitness.
-%
 An entity may be realized through a lexical noun phrase, an overt pronoun, or, in languages that permit argument omission, a null pronoun.
-%
 Explaining how speakers select among these alternatives is a central problem in research on discourse, language production, and computational models of reference.
-%
 Although different theoretical traditions assign different roles to accessibility, salience, expectation, and communicative inference, they generally agree that referential form choice depends on the discourse status of the intended referent and on the linguistic and interactional context in which the expression is produced \parencite{gundel-etal-1993-cognitive,ariel-1990-accessing,grosz-etal-1995-centering,kehler-rohde-2013-probabilistic, arnold-zerkle-2019-why}.
 
-% \paragraph{General intro 2}
 The act of referring involves a speaker, an entity (\term{referent}), and a referential expression (\term{reference} or \term{mention}) that is linked to the entity in some way.%
 \footnote{Although model examples of reference involves concrete objects in the utterance context, the notion of entity can be fairly abstract.
   See, \cite{vogels-etal-2019-accessibility}, for discussion.
 }
-%
 Speakers' choice of a particular form for the reference (\term{referential choice}) is unlikely to be governed by a single measure.
-%
 The most crucial distinction is whether the reference is a first mention or targets an entity already mentioned in the discourse (\term{coreference}).
-%
 In coreference, certain properties of the \term{antecedent} (the previous reference to the same entity), such as its grammatical role or position, recency, frequency of mention, and the presence of other entities competing for reference may all affect the probability that a speaker will use a certain form.
 
-% \paragraph{Why dialog}
 In dialogue, these factors may further interact with speaker roles and turn transitions.
-%
 For example, a referent that has recently been mentioned by the current speaker may not have the same discourse status as one introduced by the addressee, even when the two mentions are equally recent.
-%
 The influence of these factors may also depend on the communicative task, the speaker's goals, and the information the speaker believes to be available to the addressee.
 
-% \paragraph{Why situated dialogs, why corpus}
 The empirical evidence concerning these factors remains fragmented across languages, experimental paradigms, and individual predictor variables.
-%
 Studies based on tightly controlled production tasks like, for instance, sentence-completion have provided important evidence about grammatical role, recency, and topicality.
 But the discourse contexts they employ, being limited both in size and variety, make it difficult to examine longer-distance dependencies, repeated reference, evolving competition among entities, and interactional factors like turn-taking.
-%
 Conversely, corpus studies provide extended discourse histories but do not always annotate the morphological, syntactic, and interactional information required to compare competing explanations of referential choice.\footnote{Some exceptions include OntoNotes 5.0 \cite{weischedel-etal-2013-ontonotes} and ACE 2005 \cite{doddington-etal-2004-automatic}, which include spoken genres and extend coverage beyond English, as well as dialogue-oriented resources such as ARRAU \cite{uryupina-etal-2020-annotating}, GUM \cite{zeldes-2017-gum}, and MuDoCo \cite{martin-etal-2020-mudoco}.}
-%
 A multifactorial analysis of extended dialogue is therefore needed to determine whether these sources of information make independent or interacting contributions to referential choice.
 
-% \paragraph{Why situated dialogs 2}
 Situated dialogues are particularly informative for such an exploration.
-%
 In a collaborative task, participants repeatedly refer to entities in a shared physical or visual environment while coordinating task related goals and roles.
-%
 The resulting discourse contains chains of repeated mentions of the same entity, in varying distances, forms, and roles, in addition to changes of speaker and fluctuations in the number and salience of referential competitors.
-%
 Unlike scripted experimental items, task-oriented dialogues allow these patterns to emerge in a less planned production, while the controlled task environment makes the relevant entities and participant roles comparatively well defined.
-%
 The present study is based on a corpus of natural dialogues elicited from pairs of participants collaboratively solving Tangram puzzles, adopting asymmetric roles (one describes, the other implements) in the task.
 
-% \paragraph{Why Turkish}
 Although languages draw their content from a fairly universal semantics and their speakers communicate this content via an equally universal pragmatics, the inventory of referential forms and the principles governing the use of their items vary even between languages with formally quite similar inventories.
-%
 A particular stream of interest in such variation concerns languages that allow items without any phonological surface realization.
 Languages with phonologically null elements are often referred to as \term{pro-drop} languages.
 In these languages, an entity can be realized by a null pronoun along with overt pronouns and full noun phrases.
 This rich referential inventory makes it possible to examine how discourse context help speakers determine the linguistic form of a reference beyond the binary selection in \term{non-pro-drop} languages.
 
 Turkish, the language we investigate in the present paper, provides a fruitful ground for this research, thanks to its frequent omission of morphologically recoverable (subjects and possessors), as well as not so recoverable (objects), items.
-%
 Furthermore, enjoying a pragmatically governed flexible constituent order, Turkish allows for a clearer view of the distinction between the effects of grammatical role and linear position than in languages like English, where the two categories are largely realized by sentence initial constituents.
 In Turkish grammatical role is not bound to word order, which is largely governed by discourse pragmatic constraints (see \cite{comrie-1988-coreference}, which puts Turkish into a comparative perspective and \cite{vogels-etal-2019-accessibility} for other languages.)
 
-% \paragraph{Research questions}
 The present study investigates the contribution of various predictors in referential form selection in Turkish, in a corpus of natural task-oriented situated dialog data.
-%
 Our main research questions are:
 \pex
 \a
 How are grammatical, discourse, and interactional factors associated with speakers' choice among full noun phrases, overt pronouns, and zero expressions?
 \a
-Do grammatical role and antecedent sentence position make contributions to referential-form choice, particularly to the use of null expressions?
-\b.
-\todo{bu ikinci ucuncunun icinde galiba.}
-\a
 Do antecedent grammatical role and antecedent sentence position make distinguishable contributions to referential-form choice, particularly to the use of zero expressions?
 \xe
 
-% \paragraph{Methods}
 The primary outcome we aim to model is the form of a mention used to refer to an entity that was already mentioned at least once in the preceding discourse (\term{coreference}).
-%
 The analyses are based on five theoretically motivated groups of predictors: (i) grammatical configuration (or role), (ii) distance or recency, (iii) topicality and discourse density, (iv) referential competition, and (v) interactional structure, including speaker role and turn-taking.
-%
 A manually annotated coreference corpus was created and used to identify discourse entities, their successive mentions, and the linguistic and contextual properties of each coreferential mention.
-%
 We operationalized and computed a set of predictor features of theoretical interest.
-%
 Then, we ran descriptive analyses to establish how individual predictors are associated with referential form when considered separately.
 We used multivariable hierarchical models to assess whether these patterns persist when the predictors are considered jointly.
 Finally, we predictive modeling provides a complementary assessment of the extent to which these features jointly discriminate among referential forms and of their relative contributions to prediction.
 
-% \paragraph{Contributions}
 The study makes three principal contributions.
 \pex
 \a
@@ -102,7 +67,6 @@ Linguistically, it examines a three-way contrast among full noun phrases, overt 
 Methodologically, it combines detailed manual coreference annotation, feature-based statistical analysis, and supervised predictive modeling to compare the contributions of multiple sources of discourse information.
 \xe
 
-% \paragraph{Organization}
 \medskip\noindent
 The paper is organized as follows:
 \S\ref{sc:terminology} presents the terminology and notation we employ in the paper.
