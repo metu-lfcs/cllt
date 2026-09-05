@@ -43,7 +43,7 @@ analyses:
       - pct_zero
 
   refselect:            # hierarchical multinomial
-    enabled: true
+    enabled: false
     outputs:
       - type: table
         name: refselect_or
