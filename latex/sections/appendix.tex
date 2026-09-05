@@ -222,30 +222,30 @@ constituent: \texttt{NOM}.
 An overt matrix subject is annotated as \texttt{NOM} and linked to its antecedent with
 \texttt{SUBJ}.
 
-\begin{quote}
-  [Ali] geldi. [O] burada.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$ geldi. $[$O$]$ burada.\\
+\texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{NOM}
+\xe
 
 \subsubsection{Matrix-clause objects.}
 
 An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent with
 \texttt{OBJ}.
 
-\begin{quote}
-  [Ali] geldi. [O]nu gördüm.\\
-  \texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$ geldi. $[$O$]$nu gördüm.\\
+\texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
+\xe
 
 \subsubsection{Subjects of subordinate clauses.}
 
 An overt subject of a discourse-dependent subordinate clause is annotated as
 \texttt{NOM} and linked with \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali] gelmiş. [O] gidince çıkarız.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$ gelmiş. $[$O$]$ gidince çıkarız.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\xe
 
 In a nominalized subordinate clause with genitive--possessive agreement, the overt
 genitive-marked subject is annotated as \texttt{NOM}.
@@ -253,31 +253,31 @@ The agreement-bearing
 subordinate predicate is annotated as \texttt{PRED}, and the two are linked with
 \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali]'nin gelme[si]ni bekliyor.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
-\end{quote}
+\ex
+$[$Ali$]$'nin gelme$[$si$]$ni bekliyor.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\xe
 
 In a relative clause, the genitive-marked subject is annotated as \texttt{NOM}.
 The
 agreement morphology on the relative-clause participle is also annotated as
 \texttt{NOM}, and the two are linked with \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali]'nin okuduğ[u] kitap eski.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$'nin okuduğ$[$u$]$ kitap eski.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\xe
 
 \subsubsection{Objects of subordinate clauses.}
 
 An overt object of a subordinate clause is annotated as \texttt{NOM} and linked to its
 antecedent with \texttt{SOBJ}.
 
-\begin{quote}
-  [Kitap] güzel.
-  Ali'nin [o]nu okuduğunu biliyorum.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Kitap$]$ güzel.
+Ali'nin $[$o$]$nu okuduğunu biliyorum.\\
+\texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
+\xe
 
 \subsubsection{Possessors.
 }
@@ -286,10 +286,10 @@ In a genitive--possessive nominal construction, the overt possessor and the poss
 suffix on the possessed noun are annotated as \texttt{NOM} and linked with
 \texttt{POSS}.
 
-\begin{quote}
-  [Ali]'nin kitab[ı]\\
-  \texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$'nin kitab$[$ı$]$\\
+\texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
+\xe
 
 \subsubsection{Annotation of null mentions}
 
@@ -299,11 +299,11 @@ When the subject of a matrix clause is phonologically null, the agreement-bearin
 predicate or predicative element is annotated as \texttt{PRED} and linked to the most
 recent compatible antecedent with \texttt{SUBJ}.
 
-\begin{quote}
-  [Ali] geldi.
-  Kitabı [getirdi].\\
-  \texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{PRED}
-\end{quote}
+\ex
+$[$Ali$]$ geldi.
+Kitabı $[$getirdi$]$.\\
+\texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{PRED}
+\xe
 
 The same procedure applies to verbal, nominal, negative, existential, and interrogative
 predicates.
@@ -320,11 +320,11 @@ predicates.
 A null matrix object is represented by an empty \texttt{NOM} span immediately before
 the predicate and linked with \texttt{OBJ}.
 
-\begin{quote}
-  Ali [kitab]ı getirdi.
-  Kütüphaneye [\ ] bıraktı.\\
-  \texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+Ali $[$kitab$]$ı getirdi.
+Kütüphaneye $[$\ $]$ bıraktı.\\
+\texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
+\xe
 
 \paragraph{Null subjects of subordinate clauses.
 }
@@ -333,29 +333,29 @@ When a discourse-dependent subordinate subject is null and recoverable from the
 subordinate predicate, the predicate is annotated as \texttt{PRED} and linked with
 \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali] geldi.
-  Kitabı [bırakınca] çıktık.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
-\end{quote}
+\ex
+$[$Ali$]$ geldi.
+Kitabı $[$bırakınca$]$ çıktık.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\xe
 
 In a nominalized subordinate clause, the agreement-bearing suffix is annotated as
 \texttt{PRED} and linked with \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali] geldi.
-  Kitabı getirme[si]ni bekliyorduk.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
-\end{quote}
+\ex
+$[$Ali$]$ geldi.
+Kitabı getirme$[$si$]$ni bekliyorduk.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\xe
 
 In a relative clause, the agreement morphology on the participle is annotated as
 \texttt{NOM} and linked with \texttt{SSUBJ}.
 
-\begin{quote}
-  [Ali] geldi.
-  Getirdiğ[i] kitabı bekliyorduk.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$ geldi.
+Getirdiğ$[$i$]$ kitabı bekliyorduk.\\
+\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\xe
 
 \paragraph{Null objects of subordinate clauses.
 }
@@ -363,11 +363,11 @@ In a relative clause, the agreement morphology on the participle is annotated as
 A null subordinate object is represented by an empty \texttt{NOM} span immediately
 before the subordinate predicate and linked with \texttt{SOBJ}.
 
-\begin{quote}
-  Ali [kitab]ı getirdi.
-  Kütüphaneye [\ ] bırakmasını bekliyorduk.\\
-  \texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
-\end{quote}
+\ex
+Ali $[$kitab$]$ı getirdi.
+Kütüphaneye $[$\ $]$ bırakmasını bekliyorduk.\\
+\texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
+\xe
 
 \paragraph{Null possessors.
 }
@@ -375,11 +375,11 @@ before the subordinate predicate and linked with \texttt{SOBJ}.
 When a possessor is phonologically null, the possessive suffix on the possessed noun is
 annotated as \texttt{NOM} and linked to its antecedent with \texttt{POSS}.
 
-\begin{quote}
-  [Ali] geldi.
-  Kitab[ı] güzel.\\
-  \texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
-\end{quote}
+\ex
+$[$Ali$]$ geldi.
+Kitab$[$ı$]$ güzel.\\
+\texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
+\xe
 
 \subsection{Antecedent selection and exceptional cases}
 \label{sec:antecedent-selection}
@@ -425,11 +425,20 @@ with \texttt{COREF}.
 If more than one antecedent remains plausible after the
 compatibility criteria are applied, the case is flagged for adjudication rather than
 resolved solely by linear proximity.
+\ex
+\begingl
+\gla $[$Ali$]$ gelecek.
+Bize $[$o$]$nun kitabı lazım.
+//
+\glb A. will-come we.
+Dat he.Gen book needed//
+\glc \texttt{NOM} {} $\leftarrow_{\texttt{COREF}}$ {} \texttt{NOM} //
+\glft \enquote*{Ali will come.
+  We need his book.}//
+\endgl
 \xe
-\begin{quote}
-  [Ali] gelecek. Bize [o]nun kitabı lazım.\\
-  \texttt{NOM} $\leftarrow_{\texttt{COREF}}$ \texttt{NOM}
-\end{quote}
+
+\xe
 
 \subsection{Details of Bivariate Analyses}
 \label{app:bivariate-details}
