@@ -1,11 +1,11 @@
 \usepackage[utf8]{inputenc}
-
+\usepackage[american]{babel}
 \usepackage{microtype}
 
 \usepackage{expex}
 \gathertags
-
 \usepackage{epltxfn}
+
 \usepackage{graphicx}
 \usepackage{longtable}
 \usepackage{array}
@@ -13,18 +13,24 @@
 \usepackage{csquotes}
 \usepackage{xspace}
 
-\usepackage[colorinlistoftodos,
-  prependcaption,
-  textsize=tiny,
-  backgroundcolor=orange!30,
-  textwidth=120pt]{todonotes}
+% \usepackage[colorinlistoftodos,
+%   prependcaption,
+%   textsize=tiny,
+%   backgroundcolor=orange!30,
+%   textwidth=120pt]{todonotes}
 
 \usepackage[small]{dgruyter}
 
 %% bibliography and citations
-\usepackage[useprefix=true, style=apa, sortcites=false,
-  sorting=nyt, uniquename=false, uniquelist=false, backend=biber,
-  hyperref=true]{biblatex}
+\usepackage[useprefix=true,
+  style=apa,
+  sortcites=false,
+  sorting=nyt,
+  uniquename=false,
+  uniquelist=false,
+  backend=biber,
+  hyperref=true,
+  language=american]{biblatex}
 \addbibresource{bib/references.bib}
 
 % \usepackage[left,pagewise]{lineno}

@@ -209,63 +209,80 @@ Agreement morphology on a relative-clause participle is also assigned \texttt{NO
 The convention can be summarized as follows:
 
 \pex
-\a agreement hosted by an independent verbal or subordinate predicate:
-\texttt{PRED};
-\a agreement or possessive morphology hosted inside a nominal or relative-clause
-constituent: \texttt{NOM}.
+\a agreement hosted by an independent verbal or subordinate predicate: \texttt{PRED};
+\a agreement or possessive morphology hosted inside a nominal or relative-clause constituent: \texttt{NOM}.
 \xe
 
 \subsection{Annotation of overt mentions}
 
 \subsubsection{Matrix-clause subjects.}
 
-An overt matrix subject is annotated as \texttt{NOM} and linked to its antecedent with
-\texttt{SUBJ}.
+An overt matrix subject is annotated as \texttt{NOM} and linked to its antecedent with \texttt{SUBJ}.
 
 \ex
-$[$Ali$]$ geldi. $[$O$]$ burada.\\
-\texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$ geldi. $[$O$]$ burada.//
+\glb A. came.3sg he here.
+Cop.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{NOM}//
+\glft \enquote*{Ali came.
+  He is here.}//
+\endgl
 \xe
 
 \subsubsection{Matrix-clause objects.}
 
-An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent with
-\texttt{OBJ}.
+An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent with \texttt{OBJ}.
 
 \ex
-$[$Ali$]$ geldi. $[$O$]$nu gördüm.\\
-\texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$ geldi. $[$O$]$nu gördüm.//
+\glb A. came.3sg he.
+Acc saw.1sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}//
+\glft \enquote*{Ali came.
+  I saw him.}//
+\endgl
 \xe
 
 \subsubsection{Subjects of subordinate clauses.}
 
-An overt subject of a discourse-dependent subordinate clause is annotated as
-\texttt{NOM} and linked with \texttt{SSUBJ}.
+An overt subject of a discourse-dependent subordinate clause is annotated as \texttt{NOM} and linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$ gelmiş. $[$O$]$ gidince çıkarız.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$ gelmiş. $[$O$]$ gidince çıkarız.//
+\glb A. came.3sg he when-gone leave.1pl//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}//
+\glft \enquote*{Ali came.
+  We go out when he leaves.}//
+\endgl
 \xe
 
-In a nominalized subordinate clause with genitive--possessive agreement, the overt
-genitive-marked subject is annotated as \texttt{NOM}.
-The agreement-bearing
-subordinate predicate is annotated as \texttt{PRED}, and the two are linked with
-\texttt{SSUBJ}.
+In a nominalized subordinate clause with genitive--possessive agreement, the overt genitive-marked subject is annotated as \texttt{NOM}.
+The agreement-bearing subordinate predicate is annotated as \texttt{PRED}, and the two are linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$'nin gelme$[$si$]$ni bekliyor.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\begingl
+\gla $[$Ali$]$'nin gelme$[$si$]$ni bekliyorum.//
+\glb A.
+Gen came.Nom.Acc wait.1sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}//
+\glft \enquote*{I'm waiting for Ali to come.}//
+\endgl
 \xe
 
 In a relative clause, the genitive-marked subject is annotated as \texttt{NOM}.
-The
-agreement morphology on the relative-clause participle is also annotated as
-\texttt{NOM}, and the two are linked with \texttt{SSUBJ}.
+The agreement morphology on the relative-clause participle is also annotated as \texttt{NOM}, and the two are linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$'nin okuduğ$[$u$]$ kitap eski.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$'nin okuduğ$[$u$]$ kitap eski.//
+\glb  A.
+Gen read.Rel book old.Cop.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}//
+\glft \enquote*{The book Ali read is old.}//
+\endgl
 \xe
 
 \subsubsection{Objects of subordinate clauses.}
@@ -274,39 +291,52 @@ An overt object of a subordinate clause is annotated as \texttt{NOM} and linked 
 antecedent with \texttt{SOBJ}.
 
 \ex
-$[$Kitap$]$ güzel.
-Ali'nin $[$o$]$nu okuduğunu biliyorum.\\
-\texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Kitap$]$ güzel.
+Ali'nin $[$o$]$nu okuduğunu biliyorum.
+//
+\glb book nice.
+Cop.3sg A.Gen it.Acc read.Rel know.1sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ {} \texttt{NOM}//
+\glft \enquote*{The book is nice.
+  I know that Ali read it.}//
+\endgl
 \xe
 
-\subsubsection{Possessors.
-}
+\subsubsection{Possessors}
 
-In a genitive--possessive nominal construction, the overt possessor and the possessive
-suffix on the possessed noun are annotated as \texttt{NOM} and linked with
-\texttt{POSS}.
+In a genitive--possessive nominal construction, the overt possessor and the possessive suffix on the possessed noun are annotated as \texttt{NOM} and linked with \texttt{POSS}.
 
 \ex
-$[$Ali$]$'nin kitab$[$ı$]$\\
-\texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$'nin kitab$[$ı$]$//
+\glb A.
+Gen book.Poss.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}//
+\glft \enquote*{Ali's book}//
+\endgl
 \xe
 
 \subsubsection{Annotation of null mentions}
 
 \paragraph{Null matrix subjects.}
 
-When the subject of a matrix clause is phonologically null, the agreement-bearing
-predicate or predicative element is annotated as \texttt{PRED} and linked to the most
-recent compatible antecedent with \texttt{SUBJ}.
+When the subject of a matrix clause is phonologically null, the agreement-bearing predicate or predicative element is annotated as \texttt{PRED} and linked to the most recent compatible antecedent with \texttt{SUBJ}.
 
 \ex
-$[$Ali$]$ geldi.
-Kitabı $[$getirdi$]$.\\
-\texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{PRED}
+\begingl
+\gla $[$Ali$]$ geldi.
+Kitabı $[$getirdi$]$.
+//
+\glb A. came.3sg  book.
+Acc brought.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SUBJ}}$ \texttt{PRED}//
+\glft \enquote*{Ali came.
+  He brought the book.}//
+\endgl
 \xe
 
-The same procedure applies to verbal, nominal, negative, existential, and interrogative
-predicates.
+The same procedure applies to verbal, nominal, negative, existential, and interrogative predicates.
 
 % \begin{quote}
 % 	[Ali] geldi. İyi [çocuk].\\
@@ -321,124 +351,142 @@ A null matrix object is represented by an empty \texttt{NOM} span immediately be
 the predicate and linked with \texttt{OBJ}.
 
 \ex
-Ali $[$kitab$]$ı getirdi.
-Kütüphaneye $[$\ $]$ bıraktı.\\
-\texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}
+\begingl
+\gla Ali $[$kitab$]$ı getirdi.
+Kütüphaneye $[$\ $]$ bıraktı.
+//
+\glb A. book.
+Acc brought.3sg library.Dat {} left.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{OBJ}}$ \texttt{NOM}//
+\glft \enquote*{}//
+\endgl
 \xe
 
-\paragraph{Null subjects of subordinate clauses.
-}
+\paragraph{Null subjects of subordinate clauses.}
 
-When a discourse-dependent subordinate subject is null and recoverable from the
-subordinate predicate, the predicate is annotated as \texttt{PRED} and linked with
-\texttt{SSUBJ}.
+When a discourse-dependent subordinate subject is null and recoverable from the subordinate predicate, the predicate is annotated as \texttt{PRED} and linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$ geldi.
-Kitabı $[$bırakınca$]$ çıktık.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\begingl
+\gla $[$Ali$]$ geldi.
+Kitabı $[$alınca$]$ çıktık.
+//
+\glb A. came.3sg book.
+Acc take.when left.1pl//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}//
+\glft \enquote*{Ali came.
+  We left when he took the book.}//
+\endgl
 \xe
 
-In a nominalized subordinate clause, the agreement-bearing suffix is annotated as
-\texttt{PRED} and linked with \texttt{SSUBJ}.
+In a nominalized subordinate clause, the agreement-bearing suffix is annotated as \texttt{PRED} and linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$ geldi.
-Kitabı getirme$[$si$]$ni bekliyorduk.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}
+\begingl
+\gla $[$Ali$]$ geldi.
+Kitabı getirme$[$si$]$ni bekliyorduk.
+//
+\glb A. came.3sg book.
+Acc bring.Nml.Acc were-waiting.1pl//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{PRED}//
+\glft \enquote*{Ali came.
+  We were waiting for him to bring the book.}//
+\endgl
 \xe
 
-In a relative clause, the agreement morphology on the participle is annotated as
-\texttt{NOM} and linked with \texttt{SSUBJ}.
+In a relative clause, the agreement morphology on the participle is annotated as \texttt{NOM} and linked with \texttt{SSUBJ}.
 
 \ex
-$[$Ali$]$ geldi.
-Getirdiğ$[$i$]$ kitabı bekliyorduk.\\
-\texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$ geldi.
+Getirdiğ$[$i$]$ kitabı bekliyorduk.
+//
+\glb A. came.3sg brought.
+Rel book.Acc were-waiting.1pl//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SSUBJ}}$ \texttt{NOM}//
+\glft \enquote*{Ali came.
+  We were waiting for the book he brought.}//
+\endgl
 \xe
 
-\paragraph{Null objects of subordinate clauses.
-}
+\paragraph{Null objects of subordinate clauses}
 
 A null subordinate object is represented by an empty \texttt{NOM} span immediately
 before the subordinate predicate and linked with \texttt{SOBJ}.
 
 \ex
-Ali $[$kitab$]$ı getirdi.
-Kütüphaneye $[$\ $]$ bırakmasını bekliyorduk.\\
-\texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}
+\begingl
+\gla Ali $[$kitab$]$ı getirdi.
+Kütüphaneye $[$\ $]$ bırakmasını bekliyorduk.
+//
+\glb A. book.
+Acc brought.3sg library.Dat {} leave.Nml.Acc were-waiting.1pl//
+\glb \texttt{NOM} $\leftarrow_{\texttt{SOBJ}}$ \texttt{NOM}//
+\glft \enquote*{Ali brought the book.
+  We were waiting for him to return it to the library}//
+\endgl
 \xe
 
-\paragraph{Null possessors.
-}
+\paragraph{Null possessors}
 
 When a possessor is phonologically null, the possessive suffix on the possessed noun is
 annotated as \texttt{NOM} and linked to its antecedent with \texttt{POSS}.
 
 \ex
-$[$Ali$]$ geldi.
-Kitab$[$ı$]$ güzel.\\
-\texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}
+\begingl
+\gla $[$Ali$]$ geldi.
+Kitab$[$ı$]$ güzel.
+//
+\glb A. came.3sg book.
+Poss.3sg nice.Cop.3sg//
+\glb \texttt{NOM} $\leftarrow_{\texttt{POSS}}$ \texttt{NOM}//
+\glft \enquote*{Ali came.
+  His book is nice.}//
+\endgl
 \xe
 
 \subsection{Antecedent selection and exceptional cases}
 \label{sec:antecedent-selection}
 
-The default antecedent of an anaphoric mention is the most recent preceding mention
-that refers to the same discourse entity.
-``Most recent'' therefore means the nearest
-\emph{coreferentially compatible} mention, not simply the nearest preceding noun phrase
-in linear order.
-Person, number, morphosyntactic compatibility, visual context, and the
-developing discourse model are considered when assigning mentions to chains.
+The default antecedent of an anaphoric mention is the most recent preceding mention that refers to the same discourse entity.
+``Most recent'' therefore means the nearest \emph{coreferentially compatible} mention, not simply the nearest preceding noun phrase in linear order.
+Person, number, morphosyntactic compatibility, visual context, and the developing discourse model are considered when assigning mentions to chains.
 
 The following cases depart from the ordinary backward-linking procedure:
 
 \pex
-\a\textbf{Exophoric reference.} If an entity has not previously been mentioned but is
-available in the task context, its first linguistic mention is linked to the
-corresponding \texttt{EXO} anchor.
+\a\textbf{Exophoric reference} If an entity has not previously been mentioned but is available in the task context, its first linguistic mention is linked to the corresponding \texttt{EXO} anchor.
 
-\a\textbf{Cataphora.}
-If a referring expression precedes the fuller expression that
-identifies its referent, a forward link is created to the subsequent coreferential
-mention.
+\a\textbf{Cataphora}
+If a referring expression precedes the fuller expression that identifies its referent, a forward link is created to the subsequent coreferential mention.
 
-\a\textbf{Split anaphora.}
-If a plural expression refers jointly to two or more
-previously introduced entities, the contributing antecedents are represented as an
-aggregate discourse entity.
-The plural mention is linked to the aggregate node with
-\texttt{COREF} rather than being assigned to only one antecedent.
+\a\textbf{Split anaphora}
+If a plural expression refers jointly to two or more previously introduced entities, the contributing antecedents are represented as an aggregate discourse entity.
+The plural mention is linked to the aggregate node with \texttt{COREF} rather than being assigned to only one antecedent.
 
-\a\textbf{Syntactically controlled arguments.}
-Arguments whose interpretation is
-obligatorily determined by syntactic control are excluded from discourse
-coreference annotation.
+\a\textbf{Syntactically controlled arguments}
+Arguments whose interpretation is obligatorily determined by syntactic control are excluded from discourse coreference annotation.
 
-\a\textbf{Residual coreference.}
-If the relation cannot be characterized as subject,
-object, subordinate subject, subordinate object, or possessor, the mention is linked
-with \texttt{COREF}.
+\a\textbf{Residual coreference}
+If the relation cannot be characterized as subject, object, subordinate subject, subordinate object, or possessor, the mention is linked with \texttt{COREF}.
 
 \a\textbf{Ambiguous cases.}
-If more than one antecedent remains plausible after the
-compatibility criteria are applied, the case is flagged for adjudication rather than
-resolved solely by linear proximity.
-\ex
-\begingl
-\gla $[$Ali$]$ gelecek.
-Bize $[$o$]$nun kitabı lazım.
-//
-\glb A. will-come we.
-Dat he.Gen book needed//
-\glc \texttt{NOM} {} $\leftarrow_{\texttt{COREF}}$ {} \texttt{NOM} //
-\glft \enquote*{Ali will come.
-  We need his book.}//
-\endgl
+If more than one antecedent remains plausible after the compatibility criteria are applied, the case is flagged for adjudication rather than resolved solely by linear proximity.
 \xe
 
-\xe
+% \ex
+% \begingl
+% \gla $[$Ali$]$ gelecek.
+% Bize $[$o$]$nun kitabı lazım.
+% //
+% \glb A. will-come we.
+% Dat he.Gen book needed//
+% \glc \texttt{NOM} {} $\leftarrow_{\texttt{COREF}}$ {} \texttt{NOM} //
+% \glft \enquote*{Ali will come.
+%   We need his book.}//
+% \endgl
+% \xe
+%
 
 \subsection{Details of Bivariate Analyses}
 \label{app:bivariate-details}
