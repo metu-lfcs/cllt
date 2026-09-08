@@ -3,6 +3,8 @@
 \section{Appendix}
 \label{sec:appendix}
 
+\subsection{Annotation}
+
 The annotation scheme was originally developed for the Turkish situated-dialogue coreference corpus described in \citet{buyuktekin-ozge-2024-coreference}.
 The present section summarizes the parts of the scheme that are directly relevant to the analysis of referential-form selection.
 Its purpose is to identify overt and non-overt mentions, group mentions that refer to the same discourse entity into coreference chains, and record the grammatical configuration in which each mention occurs.
@@ -10,16 +12,16 @@ Its purpose is to identify overt and non-overt mentions, group mentions that ref
 The scheme is designed for Turkish, where referential information may be realized by a lexical noun phrase, an overt pronoun, agreement morphology, possessive morphology, or a phonologically null argument.
 It therefore distinguishes between the discourse entity being referred to, the linguistic or morphological span selected by the annotator, and the grammatical relation assigned to the anaphoric link.
 
-\subsection{Task context}
+\subsubsection{Task context}
 
 The dialogues were collected in a collaborative tangram task \citep{mance-calisir-2018-genis}.
 In each dialogue, a \emph{presenter} could see the target configuration and instructed an \emph{operator}, who manipulated the seven geometric pieces but could not see the target.
 The task generated repeated reference to the discourse participants and to a fixed inventory of visually available objects.
 These entities were represented in the corpus by manually inserted exophoric anchors; the first linguistic mention of an entity could therefore be linked to the corresponding task-context anchor.
 
-\subsection{Annotation units and scope}
+\subsubsection{Annotation units and scope}
 
-\subsubsection{Discourse entities and mentions.}
+\paragraph{Discourse entities and mentions.}
 
 A \term{discourse entity} is an individual, object, or other referential unit represented in the dialogue.
 A \term{mention} is an overt expression, morphological realization, or annotated null position associated with such an entity.
@@ -36,7 +38,7 @@ following conditions:
 Case marking is used as an important diagnostic of referentiality for overt nominals, but it is not treated as a necessary condition in every case.
 Bare nouns, pronouns, dependent nouns in compounds, possessive suffixes, agreement markers, and phonologically null arguments may also be annotated when they refer to an identifiable discourse entity and participate in a coreference chain.
 
-\subsubsection{Included mention types.}
+\paragraph{Included mention types}
 
 The scheme includes the following realizations:
 
@@ -53,39 +55,35 @@ subject;
 under the criteria above.
 \xe
 
-\subsubsection{Excluded categories.}
+\paragraph{Excluded categories}
 
 The following categories are not annotated:
 
 \pex
-\a \textbf{ Singletons.
-}
+\a \textbf{Singletons:}
 Referential expressions that occur only once and therefore do
 not participate in a coreference chain.
 
-\a \textbf{Idiomatic expressions.}
+\a \textbf{Idiomatic expressions:}
 Nominal material that forms part of a fixed
 expression but does not independently introduce or maintain a discourse entity.
 
-\a \textbf{Predicative nominals.}
+\a \textbf{Predicative nominals:}
 Expressions that attribute a property or category to
 another entity rather than functioning as independently referential mentions.
 
-\a \textbf{Abstract discourse entities.}
-References to propositions, events, facts, or
-larger discourse segments.
+\a \textbf{Abstract discourse entities:}
+References to propositions, events, facts, or larger discourse segments.
 
-\a \textbf{Syntactically controlled arguments.}
-Unexpressed arguments whose
-interpretation is obligatorily determined by the syntax or lexical requirements of
-the matrix construction rather than by discourse coreference.
+\a \textbf{Syntactically controlled arguments:}
+Unexpressed arguments whose interpretation is obligatorily determined by the syntax or lexical requirements of the matrix construction rather than by discourse coreference.
 \xe
 
-\subsection{Span selection}
+\subsubsection{Span selection}
 
 The selected span depends on the surface realization of the mention.
 
-\subsubsection{Overt nominal and pronominal mentions.}
+\paragraph{Overt nominal and pronominal mentions.}
 
 For an overt nominal or pronominal expression, the complete lexical and phrasal material constituting the referring expression is selected.
 Inflectional case morphology at the right edge of the expression is excluded where the annotation interface permits morpheme-level selection.
@@ -94,20 +92,20 @@ The grammatical role of the mention is represented independently through the lin
 
 For example, in the accusative pronoun \emph{onu}, the pronominal stem \emph{o} is selected as the nominal span, while its object function is recorded with the \texttt{OBJ} or \texttt{SOBJ} link label.
 
-\subsubsection{Null subjects.}
+\paragraph{Null subjects.}
 
 When a null subject is recoverable from agreement on a verbal, copular, or other
 predicative head, the agreement-bearing predicate is selected and assigned the span
 label \texttt{PRED}.
 
-\subsubsection{Null objects.}
+\paragraph{Null objects.}
 
 Turkish null objects do not have a dedicated overt agreement correlate.
 An empty
 character position immediately preceding the governing predicate is therefore selected
 and assigned the span label \texttt{NOM}.
 
-\subsubsection{Possessive and subordinate agreement morphology.}
+\paragraph{Possessive and subordinate agreement morphology.}
 
 A possessive or agreement suffix is selected when it constitutes the observable
 morphological realization of a null possessor or subordinate-clause subject.
@@ -115,7 +113,7 @@ The choice
 between \texttt{NOM} and \texttt{PRED} depends on the morphosyntactic host of the
 selected material, as described in Section~\ref{sec:nom-pred-distinction}.
 
-\subsection{Annotation labels}
+\subsubsection{Annotation labels}
 
 The scheme distinguishes between \emph{span labels}, which describe the selected
 textual or morphological material, and \emph{link labels}, which record the grammatical
@@ -165,7 +163,7 @@ The \texttt{EXO} label is assigned only to the manually inserted task-context an
 The first linguistic mention of a visually available entity is linked to the relevant \texttt{EXO} anchor.
 The link receives the grammatical label appropriate to the linguistic mention; \texttt{COREF} is used only when none of the designated grammatical relations applies.
 
-\subsection{Annotation workflow}
+\subsubsection{Annotation workflow}
 
 Annotators apply the following procedure to each candidate expression:
 
@@ -182,7 +180,7 @@ referent;
 \a link the mention to the most recent compatible mention in the same coreference chain, applying the exceptional procedures described in Section~\ref{sec:antecedent-selection} where necessary.
 \xe
 
-\subsection{Controlled and discourse-dependent subordinate subjects}
+\subsubsection{Controlled and discourse-dependent subordinate subjects}
 
 The scheme distinguishes between syntactically controlled null arguments and discourse-dependent null arguments.
 
@@ -194,7 +192,7 @@ Such subjects are annotated when they refer to an entity represented elsewhere i
 Annotators determine control status by considering the lexical requirements of the matrix predicate, the subordinate-clause construction, and whether an independently referential interpretation is available.
 Ambiguous cases are resolved through adjudication.
 
-\subsection{Distinguishing \texttt{NOM} and \texttt{PRED}}
+\subsubsection{Distinguishing \texttt{NOM} and \texttt{PRED}}
 \label{sec:nom-pred-distinction}
 
 The distinction between \texttt{NOM} and \texttt{PRED} concerns the morphosyntactic host selected in the annotation rather than the semantic type of the referent.
@@ -213,9 +211,9 @@ The convention can be summarized as follows:
 \a agreement or possessive morphology hosted inside a nominal or relative-clause constituent: \texttt{NOM}.
 \xe
 
-\subsection{Annotation of overt mentions}
+\subsubsection{Annotation of overt mentions}
 
-\subsubsection{Matrix-clause subjects.}
+\paragraph{Matrix-clause subjects.}
 
 An overt matrix subject is annotated as \texttt{NOM} and linked to its antecedent with \texttt{SUBJ}.
 
@@ -230,7 +228,7 @@ Cop.3sg//
 \endgl
 \xe
 
-\subsubsection{Matrix-clause objects.}
+\paragraph{Matrix-clause objects.}
 
 An overt matrix object is annotated as \texttt{NOM} and linked to its antecedent with \texttt{OBJ}.
 
@@ -245,7 +243,7 @@ Acc saw.1sg//
 \endgl
 \xe
 
-\subsubsection{Subjects of subordinate clauses.}
+\paragraph{Subjects of subordinate clauses.}
 
 An overt subject of a discourse-dependent subordinate clause is annotated as \texttt{NOM} and linked with \texttt{SSUBJ}.
 
@@ -285,7 +283,7 @@ Gen read.Rel book old.Cop.3sg//
 \endgl
 \xe
 
-\subsubsection{Objects of subordinate clauses.}
+\paragraph{Objects of subordinate clauses.}
 
 An overt object of a subordinate clause is annotated as \texttt{NOM} and linked to its
 antecedent with \texttt{SOBJ}.
@@ -303,7 +301,7 @@ Cop.3sg A.Gen it.Acc read.Rel know.1sg//
 \endgl
 \xe
 
-\subsubsection{Possessors}
+\paragraph{Possessors}
 
 In a genitive--possessive nominal construction, the overt possessor and the possessive suffix on the possessed noun are annotated as \texttt{NOM} and linked with \texttt{POSS}.
 
@@ -445,7 +443,7 @@ Poss.3sg nice.Cop.3sg//
 \endgl
 \xe
 
-\subsection{Antecedent selection and exceptional cases}
+\subsubsection{Antecedent selection and exceptional cases}
 \label{sec:antecedent-selection}
 
 The default antecedent of an anaphoric mention is the most recent preceding mention that refers to the same discourse entity.
