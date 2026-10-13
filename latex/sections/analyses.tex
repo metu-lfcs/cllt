@@ -9,7 +9,7 @@ The multivariable models in \S\ref{sc:model} complement these analyses by estima
 
 \subsection{Analytic sample and unit of analysis}
 
-The unit of analysis is a pair of coreferential mentions named \ANT and \REF (see \S\ref{sc:terminology} for our terminology).
+The unit of analysis is a coreference act as described in \S\ref{sc:terminology}.
 The annotation (\S\ref{sc:corpus}) yielded \vars[n_mentions_total] referential mentions across 60 dialogues.
 We excluded \vars[n_participant_refs] mentions referring to discourse participants because these referents occupy a distinct role in the task and were not part of the object-reference system examined in the principal analyses.
 This left \vars[n_after_participants] observations.
@@ -77,6 +77,11 @@ Table~\ref{tab:grammrole_summary} summarizes the associations of \ANT's grammati
 \RRole  showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
 Because \RRole is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model (Table~\ref{tab:refselect_loo}).
 
+TODO: RRole out of the blue ortaya cikiyor, features'da hic bahsetmedik, burada bahsedeceksek neden bahsettigimizi ya buraya ya features'a yazmak lazim.
+Bu saniyorum tam RTop gibi degil.
+RForm'u belirlerken baska bir seylerle interact etme olasiligi olan bir sey.
+Ama yine de daha kolay olacaksa ve bu interaction ile ilgili bir hikayemiz yoksa, buna da RTop gibi descriptive diyip gecelim.
+
 \AForm produced the clearest categorical differentiation.
 The cross-tabulation showed form continuity across successive mentions: full noun phrases, overt pronouns, and zero pronouns were each overrepresented following antecedents of the same form.
 This marginal pattern is also retained in the production-context model (Table~\ref{tab:refselect_or}): relative to full-NP antecedents, overt and zero antecedents were each associated with higher odds of both pronominal outcomes, with all 95\% credible intervals excluding~1.
@@ -89,8 +94,7 @@ This marginal pattern is also retained in the production-context model (Table~\r
   \intab{grammrole_summary.tex}
 \end{table}
 
-\subsubsection{Distance, discourse topicality, and competition}
-\label{sec:bivariate-discourse}
+\subsubsection{Distance}
 
 Referential form (\RForm) differed across both sentence distance (\SDist) and word distance (\WDist) between \REF and \ANT (Table~\ref{tab:distance_kw}).
 Full noun phrases occurred at greater \ANT--\REF distances than the pronominal forms.
@@ -106,7 +110,7 @@ Word distance is emphasized in the multivariable models, while the complete desc
   \intab{distance_kw.tex}
 \end{table}
 
-\paragraph{Discourse topicality}
+\subsubsection{Discourse topicality}
 As discussed in \S\ref{sc:disctop} (p.~\pageref{sc:disctop}) we use four mention density measures to capture the concept of discourse topicality (Table~\ref{tab:density_kw}).%
 \footnote{%
   Reminder: \LocMDen is the number of mentions to \ENT in the last 4 sentences before the sentence of \REF divided by 4; \LocSDen is the proportion of the sentences that mention \ENT, at least once, in the last 4 sentences before the sentence of \REF.
@@ -127,14 +131,17 @@ The global effect sizes were $\varepsilon^2=\vars[mdensity_a_eps2]$ and $\vareps
   \intab{density_kw.tex}
 \end{table}
 
-\paragraph{Competition}
-Competition was calculated over four discourse windows corresponding to the number of intervening competitor mentions and unique entities (see \getref{compfeats}, on p.~\pageref{compfeats}).
+\subsubsection{Competition}
+Competition was calculated over four discourse windows in terms of the number of competitor mentions and unique entities in each window (see \getref{compfeats}, on p.~\pageref{compfeats}).
 Mention- based and entity-based competition measures were strongly correlated.
 The multivariable analyses of the next section will therefore use only the mention-based measures rather than employing both measures simultaneously.
 The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
 Competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
 Competition in the antecedent sentence (\MCompAnt) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
 By contrast, the number of mentions of competing entities made between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
+
+TODO: burada Competition was weak yerine the effect of competition, ya da effect size of mi demek gerek?
+Competition'in kendisi de weak olabildigi icin hizli okumada kafa karistirabilir.
 
 \begin{table}[htbp]
   \centering
@@ -147,13 +154,13 @@ By contrast, the number of mentions of competing entities made between \ANT and 
 \subsubsection{Sentence topicality}
 \label{sec:bivariate-position}
 
-The position of \ANT in its host sentence (\AWO), as a proxy for sentence topicality (\S\ref{sc:senttop}), was encoded so that lower scores indicated earlier sentence positions.
+The relative position of \ANT in its host sentence (\AWO), where lower values indicate earlier sentence position, was used as a proxy for sentence topicality (\S\ref{sc:senttop}).
 Referential forms differed on this measure (Table~\ref{tab:wordorder_kw}; $\varepsilon^2=\vars[awo_eps2]$): antecedents of zero pronouns occurred earliest, antecedents of overt pronouns were intermediate, and antecedents of full noun phrases occurred latest.
 The multivariable models test whether antecedent position contributes after antecedent grammatical role and the other predictors are taken into account.
 
-The position of \REF (\RWO) is examined descriptively to characterize where different referential forms occur within the sentence.
+The position of \REF (\RWO) is examined descriptively to see where different referential forms occur within the sentence.
 Unlike \AWO, \RWO is not treated as a predictor of referential-form selection, because it pertains to the same production event as the \RForm itself.
-Because null subjects were conventionally assigned sentence-initial position during annotation, \RWO is partly determined by referential form by construction.
+Because null subjects were taken to be at sentence-initial position during annotation, \RWO is partly determined by referential form by construction.
 Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefore not be interpreted as evidence that \REF independently predicts form selection, and \RWO is excluded from the multivariable models.
 
 \begin{table}[htbp]
@@ -166,9 +173,15 @@ Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefo
 \end{table}
 
 \subsubsection{Summary}
-\label{sec:bivariate-summary}
-The largest marginal differences were associated with antecedent form, local discourse density, intervening competition, mention-level speaker transition, and antecedent-mention distance.
+
+The largest marginal differences were associated with antecedent form (\AForm), local discourse density, intervening competition (\MCompAntRef), mention-level speaker transition (\TTMen), and distance to antecedent (\Sdist).
 Speaker role (\Speaker) and \RRole showed smaller associations, whereas \ARole and \AWO showed comparatively limited marginal differentiation.
 These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction.
 As distance increases, the number of intervening mentions and entities also increases.
 The following section evaluates their conditional contributions using multivariable models.
+
+TODO: daha acik yazalim bence, en azindan ilk cumleyi.
+Associated ne anlamda, RForm ve diger feature assoc'u degil heralde burada, observed mu demek istiyoruz?
+Association ile marginal differentiation true synonym mi?
+Ya da soyle desek daha temiz degil mi?
+Speaker role (\Speaker) and \RRole had smaller associations with the outcome, while the outcome varied comparatively little across \ARole and \AWO.
