@@ -75,12 +75,12 @@ Table~\ref{tab:grammrole_summary} summarizes the associations of \ANT's grammati
 
 \ARole showed a very weak association (Cram\'er's $V=\vars[arole_cramers_v]$).
 \RRole  showed a larger, though still weak, association ($V=\vars[rrole_cramers_v]$).
-Because \RRole is a property of the expression being produced rather than of the preceding discourse, its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model (Table~\ref{tab:refselect_loo}).
 
-TODO: RRole out of the blue ortaya cikiyor, features'da hic bahsetmedik, burada bahsedeceksek neden bahsettigimizi ya buraya ya features'a yazmak lazim.
-Bu saniyorum tam RTop gibi degil.
-RForm'u belirlerken baska bir seylerle interact etme olasiligi olan bir sey.
-Ama yine de daha kolay olacaksa ve bu interaction ile ilgili bir hikayemiz yoksa, buna da RTop gibi descriptive diyip gecelim.
+We also examine the grammatical role of the current referring expression, \RRole.
+Unlike most of our features, \RRole is the direct property of the expression being produced.
+Its inclusion therefore addresses a separate question: whether the grammatical environment of the current expression provides information about referential form beyond the preceding discourse.
+We distinguish these sources of information by comparing models with and without \RRole.
+Its additional contribution is assessed in \S\ref{sc:model} by comparing a prior-context model with a full production-context model (Table~\ref{tab:refselect_loo}).
 
 \AForm produced the clearest categorical differentiation.
 The cross-tabulation showed form continuity across successive mentions: full noun phrases, overt pronouns, and zero pronouns were each overrepresented following antecedents of the same form.
@@ -136,12 +136,9 @@ Competition was calculated over four discourse windows in terms of the number of
 Mention- based and entity-based competition measures were strongly correlated.
 The multivariable analyses of the next section will therefore use only the mention-based measures rather than employing both measures simultaneously.
 The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
-Competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
-Competition in the antecedent sentence (\MCompAnt) also showed a small association ($\varepsilon^2=\vars[mcomp2_eps2]$).
+The association between referential form and competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
+Competition in the antecedent sentence (\MCompAnt) also showed a small association with referential form ($\varepsilon^2=\vars[mcomp2_eps2]$).
 By contrast, the number of mentions of competing entities made between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
-
-TODO: burada Competition was weak yerine the effect of competition, ya da effect size of mi demek gerek?
-Competition'in kendisi de weak olabildigi icin hizli okumada kafa karistirabilir.
 
 \begin{table}[htbp]
   \centering
@@ -175,13 +172,8 @@ Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefo
 \subsubsection{Summary}
 
 The largest marginal differences were associated with antecedent form (\AForm), local discourse density, intervening competition (\MCompAntRef), mention-level speaker transition (\TTMen), and distance to antecedent (\SDist).
-Speaker role (\Speaker) and \RRole showed smaller associations, whereas \ARole and \AWO showed comparatively limited marginal differentiation.
+Speaker role (\Speaker) and \RRole had smaller associations with the outcome, while the outcome varied comparatively little across \ARole and \AWO.
 These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction.
 As distance increases, the number of intervening mentions and entities also increases.
 The following section evaluates their conditional contributions using multivariable models.
 
-TODO: daha acik yazalim bence, en azindan ilk cumleyi.
-Associated ne anlamda, RForm ve diger feature assoc'u degil heralde burada, observed mu demek istiyoruz?
-Association ile marginal differentiation true synonym mi?
-Ya da soyle desek daha temiz degil mi?
-Speaker role (\Speaker) and \RRole had smaller associations with the outcome, while the outcome varied comparatively little across \ARole and \AWO.

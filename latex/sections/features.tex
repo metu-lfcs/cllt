@@ -97,10 +97,7 @@ Overt pronominal reference, on the other hand, is associated with certain discou
 Additionally, they found that null pronouns are more flexible in this division of labor than overt pronouns.
 
 Grammatical role, however, is usually thought to interact with some other features, like \ANT's recency or relative linear position in its sentence, \ENT's topicality both locally in the sentence and globally in the discourse, and possibly others.
-\textcite{lam-hwang-2025-pronoun} showed that subject bias in pronoun production and resolution is underestimated by Bayesian models of pronoun production and interpretation, suggesting that additional sources of information contribute to the process.
 We aim to explore these interactions below.
-
-TODO: Bu lam-hwang'la ilgii cumle anlasilmiyor, yukarisindaki cumleye baglanmiyor gibi.
 
 Taken in isolation, the relevant features concerning grammatical role and their values are,
 
@@ -123,7 +120,8 @@ As a concrete instance of (\getfullref{multi}), take the following sentence from
 
 \ex<ytriangle>
 \begingl
-\gla Sarı üçgen-i \emph{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir. //
+\gla Sarı üçgen-i \emph{pro} hipotenüs-ü {aşağıya bakacak şekilde} çevir.
+//
 \glb yellow triangle-Acc \emph{pro} hypotenuse-Agr downward-facing turn. //
 \glft \enquote*{Turn the yellow triangle so that its hypotenuse faces downwards.} //
 \endgl
@@ -190,13 +188,7 @@ In another study on Finnish, \textcite{kaiser-trueswell-2008-interpreting} demon
 
 Although \textcite{rohde-kehler-2014-grammatical} showed over text completion tasks in English and by manipulating the active/passive status of the antecedent sentence \textquote[p.\ 913][.]{that topicality influences pronoun production beyond what can be accounted for by grammatical role}, they also observe that (p.\ 924) English is not very suitable for distinguishing the effects of these factors, and even in more flexible languages like Japanese, there are confounding issues (like \emph{wa-} topic marking carrying a contrastive meaning).
 
-Thanks to being a flexible word order language where the subject does not always have to be sentence initial, and where sentence-initial object topics do not have to be contrastive \parencite{erguvanli-1979-function,issever-2003-information}, Turkish is a suitable test bed to differentiate the effects of subjecthood from the sentence topicality of \ANT.%
-\footnote{%
-  See \cite[341]{vogels-etal-2019-accessibility}, for a discussion of languages that exhibit the independence of the accessiblity and sentence position relation from grammatical role.
-  TODO: bunu anlamadim.
-}
-
-% \paragraph{null v. overt}
+Thanks to being a flexible word order language where the subject does not always have to be sentence initial, and where sentence-initial object topics do not have to be contrastive \parencite{erguvanli-1979-function,issever-2003-information}, Turkish is a suitable test bed to differentiate the effects of subjecthood from the sentence topicality of \ANT.
 
 \smallskip\noindent
 Another dimension in distinguishing the effects of grammatical role and topicality is whether these two features have a say on the form of the pronominalization: null or overt.
@@ -302,7 +294,7 @@ We call such normalized frequencies \term{mention density}.%
   \begin{align*}
     \begin{aligned}
       \LocMDen(e,n) = \frac{\sum^{n-1}_{i=n-k}
-                        C(e,i)}{k}                   \\
+      C(e,i)}{k}                                                \\
       \GloMDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} C(e,i)}{n-S(e)} \\
       \LocSDen(e,n) = \frac{\sum^{n-1}_{i=n-k} P(e,i)}{k}       \\
       \GloSDen(e,n) = \frac{\sum^{n-1}_{i=S(e)} P(e,i)}{n-S(e)} \\
@@ -353,19 +345,5 @@ Mention level turn-taking (\TTMen): when the \REF and \ANT are uttered by differ
 
 We not only investigate the effect of turn-taking on referential choice, we also look at its interaction with other features, like recency, topicality, and the grammatical role of \ANT.
 
-\subsection{Summary of research questions}
-
 Above we discussed the major features that are thought to influence the choice of referential form.
 We also outlined the metrics we will employ to represent these features in our analyses.
-
-TODO: Revise, or perhaps delete the following.
-
-Apart from investigating the effects of the features discussed, we also like to address some specific research questions.
-
-\pex
-\a
-Is it true that sentence topicality of \ANT facilitates the use of the most reduced form, as conjectured by \textcite{lam-hwang-2022-topicality}.
-\a
-In recency effects, does the immediately preceding sentence have a special role, as observed by \textcite{clark-sengul-1979-search} in an experimental setting?
-\xe
-

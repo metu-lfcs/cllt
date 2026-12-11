@@ -2,11 +2,9 @@
 \section{Multivariable and Predictive Analyses}
 \label{sc:model}
 The unadjusted analyses in the previous section describe the marginal associations between individual predictors and referential form.
-This section evaluates their conditional contributions while accounting for predictor redundancy and the clustered structure of the data.
+These analyses account for the fact that observations from the same dialogue, session cluster, or referent chain may resemble one another.
+The hierarchical models represent these dependencies through group-specific intercepts.
 We first specify a parsimonious predictor set, then report Bayesian hierarchical analyses of the three-way referential choice and its component decisions, and finally assess out-of-sample prediction using dialogue-grouped machine-learning models.
-
-TODO: clustered structure of the data'dan kastimiz ne?
-Data'miz homojen degil, belli yerlerde kumelenmis mi demek istiyoruz?
 
 \subsection{Predictor specification and preparation}
 
@@ -21,7 +19,8 @@ Collinearity is also assessed on the fitted production-model design matrix: ordi
   \label{fig:comatrix}
 \end{figure}
 
-TODO: tablo 12 diye gorunen tabloya referens yok gibi.
+Table~\ref{tab:refselect_collinearity} reports collinearity
+diagnostics for the production-context model's predictor matrix.
 
 \begin{table}[htbp]
   \centering
@@ -127,26 +126,24 @@ These conditional predictions are more informative than either coefficient consi
 \begin{figure}[htbp]
   \centering
   \infig[width=\linewidth]{refselect_pp_fig.pdf}{Predicted referential-form probabilities}
-  \caption{Posterior mean predicted referential-form probabilities and 95\% credible ribbons from the production-context model as word distance and intervening competition vary, with the other predictors held at typical values.}
+  \caption{Posterior mean predicted referential-form probabilities and 95\% credible ribbons from the production-context model as word distance and intervening competition vary, with the other predictors held at typical values.
+    The suffix `\_z` denotes a z-scored predictor.
+    Word distance and intervening competition were log-transformed using \(\log(1+x)\) before z-scoring.}
   \label{fig:refselect_pp}
 \end{figure}
-
-TODO: Bu tablolardaki underscore z notasyonu established bir sey mi?
-Aciklamaya gerek var mi?
 
 \subsection{Two-stage and interaction analyses}
 
 \subsubsection{Two-stage decomposition}
-
-The multinomial model treats the three forms (\fvalue{fullnp}, \fvalue{overt}, \fvalue{zero}) as alternatives within a single choice set.
-To test whether predictors operate differently at distinct points in the production decision, we decomposed the outcome into two complementary binary hierarchical models with the same fixed- and random-effect structure.
-Stage~1 contrasted full noun phrases with pronominal forms, collapsing overt and zero mentions.
-Stage~2 examined the overt-zero contrast among pronominal mentions only.
-This decomposition distinguishes predictors associated with lexical explicitness from those associated specifically with overt versus null realization.
-
-TODO: bunu acabilir misin biraz, lexical expliciteness tam anlasilmiyor, ancak asagida netlik kazaniyor; yani ilki 3'u arasinda ikincisi 2'si arasinda karsilastirma yapiyor gibi mi?
-Bir de bu saniyorum, features'daki null vs overt pronoun ayrimiyla ilgili discussion'imiza baglaniyor, onu da buraya eklemek gerek; bir see the discussion on blah blah gibi bir seyle.
-.
+The multinomial model compares the three forms (\fvalue{fullnp}, \fvalue{overt}, \fvalue{zero}) within a single outcome.
+We additionally fitted two binary models to examine different contrasts within that outcome.
+Stage 1 compared full noun phrases with pronominal forms, combining overt and zero pronouns.
+Stage 2 compared overt with zero pronouns within the pronominal subset.
+Thus, the first stage examines the use of a lexical noun phrase rather than a pronoun, while the second examines whether a pronoun is overtly realized.
+The second contrast connects to the earlier discussion of potentially different influences on overt and null pronoun use.
+These models provide complementary contrasts; they do not establish that speakers make the two decisions sequentially.
+See Section~\ref{sc:disco} for discussion of the interpretation
+of these contrasts.
 
 \intex{refselect_stages_par.tex}
 
@@ -261,12 +258,24 @@ Similar performance across nonlinear models should be interpreted as evidence th
 
 \subsubsection{Feature attribution}
 
-TODO: Feature attribution contribution karmasasi yok dimi burda?
+Feature attribution in the fitted XGBoost model was assessed using
+SHAP (Shapley additive explanation) values.
+We summarized each
+predictor's contribution using its mean absolute SHAP value across
+observations and outcome classes.
+For categorical predictors,
+these values were summed across their one-hot-encoded variables,
+allowing predictors such as \AForm and \RRole to be reported at
+the parent-feature level.
 
-Feature contributions in the XGBoost model were assessed using SHAP (Shapley additive explanation) values.
-After one-hot encoding, contributions from dummy variables belonging to the same categorical predictor were aggregated at the parent-feature level, allowing predictors such as \AForm and \RRole to be compared as single theoretical variables.
-The rank order is reported from the refitted full-data XGBoost model in the generated results below.
-It is descriptive feature attribution, rather than an additional held-out performance estimate or a causal effect measure.
+The resulting ranking describes how the model fitted to the
+complete dataset uses the predictors.
+It is a descriptive
+attribution of model predictions, rather than a measure of
+held-out predictive performance or a causal effect.
+Correlated
+predictors may share attribution, so the ranking should not be
+interpreted as a direct ordering of theoretical importance.
 
 \begin{figure}[htbp]
   \centering
