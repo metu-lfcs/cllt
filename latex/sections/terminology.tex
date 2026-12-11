@@ -1,7 +1,7 @@
 \section{Conceptual framework and terminology}
 \label{sc:terminology}
 
-In this section we lay our assumptions and terminological conventions regarding the basic units of analysis in the study.
+This section presents our assumptions and terminological conventions regarding the basic units of analysis in the study.
 
 A linguistic expression used by a speaker to refer to a physical or abstract object is a \term{mention}.
 We use \term{entity} and \term{referent} interchangeably to talk about the object targeted by a mention.
@@ -9,13 +9,13 @@ Mentions include not only overt referring expressions but also phonologically nu
 The \term{referential form} of a mention denotes the realization of a mention as a full noun phrase (\fvalue{fullnp}), an overt pronoun (\fvalue{overt}), or a null expression (\fvalue{zero}).
 
 Two mentions are \term{coreferential} when they target the same referent.
-The study focuses on mentions that are coreferential with at least one other mention that textually (and therefore temporally) precedes it.
+The study focuses on mentions that are coreferential with at least one other mention that textually (and temporally) precedes it.
 Singleton mentions, which do not enter into at least one coreference relation, are excluded from our investigation.
 In this regard, our basic unit of analysis will be a \term{coreference act} (or \term{coreference} for short), rather than an individual mention.
 
 Every coreference act involves a single target entity, which we will name \ENT.%
 \footnote{%
-  I.e.\ our notion of coreference is strict, excluding \enquote{quasi-coreference} cases like associative, aka.\ bridging, anaphora.
+  I.e.\ our notion of coreference is strict, excluding \enquote{quasi-coreference} cases like associative, or bridging, anaphora.
 }
 The mention of \ENT by which a speaker commits a coreference act will be named \REF.%
 \footnote{%
@@ -30,7 +30,7 @@ The set of mentions of a particular \ENT is its \term{coref(erence) class}, form
 %
 We collect our data points, i.e.\ individual coreference acts, from such chains.
 
-A coreference chain of length $n$ provides $n - 1$ coreference acts by definition.
+A coreference chain of length $n$ provides $n - 1$ coreference acts relating two consecutive mentions.
 %
 From a theoretical perspective, however, not all of these acts are on equal footing, as we will discuss shortly.
 %
@@ -47,7 +47,7 @@ Exclusive stretch: `$\nonezone$' indicates possibly empty sentence-internal cont
 \a
 Non-exclusive stretch: `$\anyzone$' indicates possibly empty sentence-internal content that \emph{may} include mention(s) of \ENT.
 \a
-Repetition: `$*$' indicates a repetition of zero or more.
+Repetition: `$*$' indicates zero or more repetitions.
 \a
 Some mentions of \ENT will appear as \REF and \ANT (see below).
 \xe
@@ -58,14 +58,12 @@ To illustrate, take the following configurations:%
 }%
 $^,\!$
 \footnote{%
-  A more verbose rendering of \getfullref{ex:confns} would be,
+  A more verbose rendering of \getfullref{conf.s} would be,
 
   \ex[exno=i, exnotype=roman]
-  $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone]\,[\nonezone]\sentrep\, [\nonezone \REF \anyzone]$ for $n >=1$.
+  $[\nonezone m_1 \nonezone m_2 \nonezone\unicodeellipsis\nonezone m_n \nonezone]\,[\nonezone]\sentrep\, [\nonezone \REF \anyzone]$ for $n \ge 1$.
   \xe
 }
-
-(\getfullref{conf.s}) and (\getfullref{conf.ns}) represent two different configurations of coreference chains.
 
 \pex<conf>
 \a<s> $[\anyzone{}m_{n}\nonezone{}m_{n+1}\anyzone]$
@@ -74,19 +72,19 @@ $^,\!$
 
 In their present form, these configurations are \emph{not} specifications of coreference acts.
 They just represent some abstract facts about reference, order, and sentence boundaries.
-We put them into the following form, when we mean them to be descriptions of coreference acts:
+We put them into the following forms, when we mean them to be descriptions (or abstract patterns) of coreference acts:
 
 \pex<simple>
 \a<1> $[\anyzone\ANT\nonezone\REF\anyzone]$
-\a<2>\label{simple.2} $[\anyzone\ANT\nonezone]\,[\nonezone]\sentrep\,[\nonezone\REF\anyzone]$
+\a<2>\label{distance-schema} $[\anyzone\ANT\nonezone]\,[\nonezone]\sentrep\,[\nonezone\REF\anyzone]$
 \xe
 
 In words, (\getfullref{simple.1}) represents sentence-internal coreference (or \enquote{immediate} coreference, in the sense that there is no intervening mentions from the coref class) while (\getfullref{simple.2}) pictures cross-sentential immediate coreference, keeping the number of intervening sentences unspecified.
 
-In the present study, we exclude sentence-internal coreference depicted in (\getfullref{simple.1}).
+In the present study, we exclude the cases of sentence-internal coreference depicted in (\getfullref{simple.1}).
 The reason is syntactic structure's fairly commanding say on the possibility of pronominalization in sentence-internal coreference \parencite{chomsky-1981-lectures}, even when care has been taken to distinguish between coreference and binding \parencite[Ch.~4]{buring-2005-binding}.%
 \footnote{%
-  It would have been an interesting research question to look at the interaction of syntactic and semantico-pragmatic factors in sentence-internal coreference, but we need to leave this to a later occasion since we have too few data on sentence-internal coreference.
+  It would have been an interesting research question to look at the interaction of syntactic and semantico-pragmatic factors in sentence-internal coreference, but we need to leave this to a later occasion as we have too few data on sentence-internal coreference.
 }
 
 The cross-sentential schema in (\getfullref{simple.2}), on the other hand, represents some, but not all, of our data of interest.
@@ -94,7 +92,7 @@ The cross-sentential schema in (\getfullref{simple.2}), on the other hand, repre
 It is applicable when, for instance, investigating how the textual distance between the two successive mentions of an entity affects the form of the second one.
 But it proves inadequate in a more intricate context of investigation, where, say, one is interested in how the form of \REF depends on whether or not the closest of preceding sentences that include a mention of \ENT was \emph{about} \ENT.
 %
-As it is possible to have multiple mentions of \ENT in a sentence, the schema of situations we will find ourselves in is,%
+As it is possible to have multiple mentions of \ENT in a sentence, the schema of situations we expect to find ourselves in is,%
 \footnote{%
   Note that our exlusion of cases where there are multiple mentions of \ENT in a sentence, namely sentence-internal coreference, applies only to how we select \REF.
   As we discuss at various occasions in due course, multiple mentions on the side of \ANT call for theoretically motivated special attention.
@@ -126,8 +124,8 @@ $[\nonezone\ANT\anyzone]\,[\nonezone]\sentrep\, [\nonezone\REF\anyzone]$
 \xe
 which would boil down to (\getfullref{simple.2}) for $n=1$.
 
-Apart from the constants \REF, \ANT, and \ENT, we employ the typographic convention of \feature{FeatureName} and \fvalue{feature\_value} to talk about our analytic categories and the values they get.
-We use the prefixes \feature{A-} and \feature{R-} in feature names to signify which component of the coreference relation they belong to (e.g.\ \AForm and \RForm denote the referential forms of \ANT and \REF, respectively).
+Apart from the constants \REF, \ANT, and \ENT, we employ the typographic conventiones of \feature{FeatureName} and \fvalue{feature\_value} to talk about our analytic categories and the values they get.
+We use the prefixes \feature{A-} and \feature{R-} in feature names to signify which component of the coreference relation they belong to (e.g.\ \AForm and \RForm denote the forms of \ANT and \REF, respectively).
 
 In summary, we use pattern matching schemata to describe what counts as a relevant observation given a particular type of inquiry.
 %

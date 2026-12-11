@@ -2,11 +2,12 @@
 \section{Multivariable and Predictive Analyses}
 \label{sc:model}
 The unadjusted analyses in the previous section describe the marginal associations between individual predictors and referential form.
-This section evaluates their conditional contributions while accounting for predictor redundancy and the clustered structure of the data.
+These analyses account for the fact that observations from the same dialogue, session cluster, or referent chain may resemble one another.
+The hierarchical models represent these dependencies through group-specific intercepts.
 We first specify a parsimonious predictor set, then report Bayesian hierarchical analyses of the three-way referential choice and its component decisions, and finally assess out-of-sample prediction using dialogue-grouped machine-learning models.
 
 \subsection{Predictor specification and preparation}
-\label{sc:predictor_specification}
+
 We examine dependence among the continuous candidate predictors using Spearman's rank correlations, which are appropriate for the ordinal and non-normally distributed discourse measures.
 The final-data correlation matrix in Figure~\ref{fig:comatrix} is used to identify alternative operationalizations of the same construct rather than to determine inclusion through bivariate significance.
 Collinearity is also assessed on the fitted production-model design matrix: ordinary VIFs are reported for one-degree-of-freedom continuous predictors, while multi-level categorical predictors are summarized with adjusted generalized VIFs, $\mathrm{GVIF}^{1/(2\,df)}$.
@@ -17,6 +18,9 @@ Collinearity is also assessed on the fitted production-model design matrix: ordi
   \caption{Correlation analysis of the continuous candidate predictors.}
   \label{fig:comatrix}
 \end{figure}
+
+Table~\ref{tab:refselect_collinearity} reports collinearity
+diagnostics for the production-context model's predictor matrix.
 
 \begin{table}[htbp]
   \centering
@@ -35,7 +39,7 @@ Conversely, redundant measures were excluded to improve interpretability.
 Word distance (\WDist) was retained instead of sentence distance and absolute sentence indexes; mention-based intervening competition (\MCompAntRef) was retained instead of the highly correlated entity-based measures and alternative competition windows; and mention-level turn transition (\TTMen) was retained instead of the weaker, overlapping sentence-level measure.
 The dialogue identifier was not entered as a fixed predictor because dialogue-level heterogeneity was represented in the hierarchical models and dialogue was used as the grouping unit in predictive evaluation.
 
-The final feature set comprised antecedent form (\AForm), antecedent and current grammatical role (\ARole, \RRole), mention-level turn transition (\TTMen), speaker role (\Speaker), word distance (\WDist), intervening competition (\MCompAntRef), global and local discourse density (\GloMDen, \LocMDen), and antecedent sentence position (\AWO).
+The final feature set comprised antecedent form (\AForm), antecedent and reference grammatical role (\ARole, \RRole), mention-level turn transition (\TTMen), speaker role (\Speaker), word distance (\WDist), intervening competition (\MCompAntRef), global and local discourse density (\GloMDen, \LocMDen), and antecedent sentence topicality (\AWO).
 Table~\ref{tab:included_features} summarizes their theoretical organization.
 The same substantive feature set was used in the adjusted and predictive analyses, with estimation-specific preprocessing described below.
 
@@ -115,26 +119,31 @@ The comparison therefore tests whether production-internal grammatical planning 
   \intab{refselect_loo.tex}
 \end{table}
 
-Because word distance and intervening competition are conceptually and statistically related, their coefficients are interpreted jointly rather than as pure estimates of independent cognitive processes.
+Because word distance and intervening competition are conceptually and statistically related, their coefficients are interpreted jointly rather than as pure estimates of independent cognitive factors.
 Figure~\ref{fig:refselect_pp} therefore presents predicted form probabilities across both dimensions while holding the remaining predictors at typical values.
 These conditional predictions are more informative than either coefficient considered in isolation.
 
 \begin{figure}[htbp]
   \centering
   \infig[width=\linewidth]{refselect_pp_fig.pdf}{Predicted referential-form probabilities}
-  \caption{Posterior mean predicted referential-form probabilities and 95\% credible ribbons from the production-context model as word distance and intervening competition vary, with the other predictors held at typical values.}
+  \caption{Posterior mean predicted referential-form probabilities and 95\% credible ribbons from the production-context model as word distance and intervening competition vary, with the other predictors held at typical values.
+    The suffix `\_z` denotes a z-scored predictor.
+    Word distance and intervening competition were log-transformed using \(\log(1+x)\) before z-scoring.}
   \label{fig:refselect_pp}
 \end{figure}
 
 \subsection{Two-stage and interaction analyses}
 
 \subsubsection{Two-stage decomposition}
-\label{sc:refselect_stages}
-The multinomial model treats the three forms as alternatives within a single choice set.
-To test whether predictors operate differently at distinct points in the production decision, we decomposed the outcome into two complementary binary hierarchical models with the same fixed- and random-effect structure.
-Stage~1 contrasted full noun phrases with pronominal forms, collapsing overt and zero mentions.
-Stage~2 examined the overt-zero contrast among pronominal mentions only.
-This decomposition distinguishes predictors associated with lexical explicitness from those associated specifically with overt versus null realization.
+The multinomial model compares the three forms (\fvalue{fullnp}, \fvalue{overt}, \fvalue{zero}) within a single outcome.
+We additionally fitted two binary models to examine different contrasts within that outcome.
+Stage 1 compared full noun phrases with pronominal forms, combining overt and zero pronouns.
+Stage 2 compared overt with zero pronouns within the pronominal subset.
+Thus, the first stage examines the use of a lexical noun phrase rather than a pronoun, while the second examines whether a pronoun is overtly realized.
+The second contrast connects to the earlier discussion of potentially different influences on overt and null pronoun use.
+These models provide complementary contrasts; they do not establish that speakers make the two decisions sequentially.
+See Section~\ref{sc:disco} for discussion of the interpretation
+of these contrasts.
 
 \intex{refselect_stages_par.tex}
 
@@ -158,7 +167,7 @@ The two-stage results should be interpreted as a diagnostic decomposition rather
 Their principal value is to identify predictors whose associations differ between the full-NP/pronominal distinction and the overt/zero distinction.
 
 \subsubsection{Theory-driven interactions}
-\label{sc:refselect_inter}
+
 We next tested a small, pre-specified set of interactions motivated by the research questions: antecedent grammatical role $\times$ antecedent position, distance $\times$ competition, and distance $\times$ mention-level turn transition.
 These terms were added jointly to the production-context model and compared with the main-effects specification using leave-one-out cross-validation.
 We did not search exhaustively over possible interactions because the sample contains only \vars[n_overt] overt-pronoun observations across 60 dialogues, making a broad exploratory interaction search weakly identified.
@@ -248,10 +257,25 @@ Table~\ref{tab:xgboost_class_recall} documents the class-weighted sensitivity an
 Similar performance across nonlinear models should be interpreted as evidence that XGBoost is useful for feature attribution, not necessarily that it is decisively more accurate than the alternatives.
 
 \subsubsection{Feature attribution}
-Feature contributions in the XGBoost model were assessed using SHAP (Shapley additive explanation) values.
-After one-hot encoding, contributions from dummy variables belonging to the same categorical predictor were aggregated at the parent-feature level, allowing predictors such as \AForm and \RRole to be compared as single theoretical variables.
-The rank order is reported from the refitted full-data XGBoost model in the generated results below.
-It is descriptive feature attribution, rather than an additional held-out performance estimate or a causal effect measure.
+
+Feature attribution in the fitted XGBoost model was assessed using
+SHAP (Shapley additive explanation) values.
+We summarized each
+predictor's contribution using its mean absolute SHAP value across
+observations and outcome classes.
+For categorical predictors,
+these values were summed across their one-hot-encoded variables,
+allowing predictors such as \AForm and \RRole to be reported at
+the parent-feature level.
+
+The resulting ranking describes how the model fitted to the
+complete dataset uses the predictors.
+It is a descriptive
+attribution of model predictions, rather than a measure of
+held-out predictive performance or a causal effect.
+Correlated
+predictors may share attribution, so the ranking should not be
+interpreted as a direct ordering of theoretical importance.
 
 \begin{figure}[htbp]
   \centering
@@ -263,7 +287,7 @@ It is descriptive feature attribution, rather than an additional held-out perfor
 \end{figure}
 
 \subsection{Analytical synthesis}
-\label{sc:model_summary}
+
 The hierarchical and predictive analyses address different evidential questions.
-The hierarchical models estimate conditional associations while accounting for repeated observations, whereas the machine-learning models assess generalization to held-out dialogues and describe which variables the nonlinear classifier uses most.
+The hierarchical models estimate conditional associations while accounting for repeated observations, whereas the machine-learning models assess generalization to unseen dialogues and describe which variables the nonlinear classifier uses most.
 Their results are therefore compared for convergence in \S\ref{sc:disco} rather than treated as interchangeable measures of theoretical importance.
