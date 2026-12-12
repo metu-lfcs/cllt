@@ -1,25 +1,23 @@
 %! TeX root = ../cllt.tex
-\section{Corpus}
+\section{The corpus}
 \label{sc:corpus}
 
-The corpus and its original coreference annotation scheme were introduced in \textcite{buyuktekin-ozge-2024-coreference}.
-This section summarizes the experimental context, annotation categories, corpus processing, and analytical restrictions needed for the present multifactorial study of referential-form selection among full noun phrases, overt pronouns, and zero pronouns.
+% The corpus and its original coreference annotation scheme were introduced in \textcite{buyuktekin-ozge-2024-coreference}.
+This section summarizes the experimental setting that provided the corpus of the paper, annotation categories, corpus processing, and analytical restrictions needed for the present multifactorial study of referential-form selection among full noun phrases, overt pronouns, and zero pronouns.
 
 \subsection{Corpus source and experimental task}
 \label{sc:task}
 The data consist of task-oriented Turkish dialogues elicited in a controlled collaborative experiment \parencite{mance-calisir-2018-genis}.
-The original study recruited 47 participants, including 23 adults diagnosed with Autism
-Spectrum Disorder and 24 typically developing non-clinical controls; the corpus used here includes only sessions involving the non-clinical control group.
-This sampling restriction is reported solely to identify the source of the analysed dialogues.
+The original study recruited 47 participants, including 23 adults diagnosed with Autism Spectrum Disorder and 24 typically developing non-clinical controls; the corpus used here includes only sessions involving the non-clinical control group.
 
-Participants collaborated to construct a target figure from seven geometric pieces, or \emph{tans}, using a computer-based simulator comparable to those used by \textcite{spanger-etal-2009-japanese} and \textcite{tokunaga-2010-construction}.
+Participants collaborated to construct a target figure from seven geometric pieces, or \emph{tans}, using a computer-based simulator similar to those used by \textcite{spanger-etal-2009-japanese} and \textcite{tokunaga-2010-construction}.
 The interface contained a target display and a working area in which the pieces could be moved, rotated, and flipped.
 Figure~\ref{fig:goals} presents the eight target figures used in the experiment.
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\columnwidth]{figures/goals.jpg}
-  \caption{Target shapes used in the tangram task.}
+  \caption{Target shapes used in the Tangram task.}
   \label{fig:goals}
 \end{figure}
 
@@ -29,14 +27,14 @@ The participants were seated face to face but separated by a screen, and the pie
 A training trial familiarized participants with the task, interface, and role structure before recording began.
 
 Participants attending with a relative or friend completed the first four trials with that partner and the final four with the experimenter; those attending alone completed the final four trials with the experimenter.
-One tangram trial corresponds to one dialogue and 60 trials were selected from the original sessions.
+One Tangram trial corresponds to one dialogue and 60 trials were selected from the original sessions.
 Unique participants, partners, experimenters, participant pairs, and sessions represented; whether experimenter-participant dialogues are included; and whether target figures and partner types are balanced in the selected corpus.
 
-Speech and eye movements were recorded, but only the transcribed speech and task context are used in this article.
+Speech and eye movements were recorded, but only the transcribed speech and task context are used in the present paper.
 
 \subsection{Corpus preparation}
 
-The processed corpus contains 60 tangram-solving dialogues from the non-clinical control sessions.
+The processed corpus contains 60 Tangram-solving dialogues from the non-clinical control sessions.
 Speech was transcribed as dyadic dialogue, with each utterance attributed to the presenter or operator, and the transcripts were manually punctuated and segmented into sentences.
 At the beginning of each dialogue, anchors were added for the two discourse participants and the seven Tangram pieces so that entities available in the shared task context could enter the coreference representation before their first linguistic mention.
 Table~\ref{tab:anchors} lists these entities and identifiers.
@@ -47,53 +45,50 @@ Table~\ref{tab:anchors} lists these entities and identifiers.
   \label{tab:anchors}
   \begin{tabular}{lc}
     \hline
-    \textbf{Entities} & \textbf{Anchors} \\
+    \textbf{Entities}  & \textbf{Anchors} \\
     \hline
-    Presenter         & presenter        \\
-    Operator          & operator         \\
-    Pink triangle     & pinktr           \\
-    Green triangle    & greentr          \\
-    Yellow triangle   & yellowtr         \\
-    Red triangle      & redtr            \\
-    Blue triangle     & bluetr           \\
-    Black square      & blacksq          \\
-    Grey parallelgram & greyp            \\
+    Presenter          & presenter        \\
+    Operator           & operator         \\
+    Pink triangle      & pinktr           \\
+    Green triangle     & greentr          \\
+    Yellow triangle    & yellowtr         \\
+    Red triangle       & redtr            \\
+    Blue triangle      & bluetr           \\
+    Black square       & blacksq          \\
+    Grey parallelogram & greyp            \\
     \hline
   \end{tabular}
 \end{table}
 
-The corpus used in the present study comprises 60 dialogues, reported in \textcite{buyuktekin-ozge-2024-coreference}.
-However, the published and current numerical summaries are not directly comparable.
-The published source reports 3,900 sentences, 18,360 words, 6,120 mentions, and 720 entities; the reported word, mention, and entity totals correspond to the rounded per-dialog means in its summary table multiplied by 60.
-For the present study, We implemented a rigorous data cleaning, by corecting sentence tokenization issues and removing repeated mentions.
-It corrects five antecedent links, standardizes referential-form and grammatical-role labels, and collapses 501 annotation-specific records representing overlapping possessive, genitive-possessive, and subordinate-subject structures.
-All counts were recomputed directly from the \texttt{JSON} file supplied to the analysis workflow.
-The resulting processed corpus therefore contains 4,997 linguistic mentions linked to 735 entities.
+% The corpus used in the present study comprises 60 dialogues, reported in \textcite{buyuktekin-ozge-2024-coreference}.
+% However, the published and current numerical summaries are not directly comparable.
+% The published source reports 3,900 sentences, 18,360 words, 6,120 mentions, and 720 entities; the reported word, mention, and entity totals correspond to the rounded per-dialog means in its summary table multiplied by 60.
+% For the present study, We implemented a rigorous data cleaning, by correcting sentence tokenization issues and removing repeated mentions.
+% It corrects five antecedent links, standardizes referential-form and grammatical-role labels, and collapses 501 annotation-specific records representing overlapping possessive, genitive-possessive, and subordinate-subject structures.
+% All counts were recomputed directly from the \texttt{JSON} file supplied to the analysis workflow.
+% The resulting processed corpus therefore contains 4,997 linguistic mentions linked to 735 entities.
 
 \subsection{Annotation and analytical categories}
-\label{sc:included-markables}
-\label{sc:excluded-markables}
 
-The full annotation guidelines are provided in \textcite{buyuktekin-ozge-2024-coreference}.
-The scheme represents strict identity coreference, defined as holding when two expressions have the same referent \parencite{van-deemter-kibble-2000-coreferring}.
+% The full annotation guidelines are provided in \textcite{buyuktekin-ozge-2024-coreference}.
+The annotation scheme represents strict identity coreference, defined as holding when two expressions have the same referent \parencite{van-deemter-kibble-2000-coreferring}.
 Bridging anaphora and discourse deixis were excluded because they do not establish strict identity between nominal discourse referents \parencite{webber-1988-discourse,clark-1975-bridging,hawkins-1978-definiteness}.
 An annotated \emph{mention} is an overt or non-overt realization associated with a discourse entity; mentions referring to the same entity form a coreference chain.
 Initial mentions introduce entities into a chain, whereas subsequent mentions are anaphoric.
 For each anaphoric observation, the most recent preceding mention in the same chain was selected as the operational antecedent.
 
-Case marking was used as a diagnostic for identifying referential nominals \parencite{ozturk-2005-case}, but not as an exceptionless markability criterion.
+% Case marking was used as a diagnostic for identifying referential nominals \parencite{ozturk-2005-case}, but not as an exceptionless markability criterion.
 The scheme includes full noun phrases and overt pronouns as well as morphologically licensed or contextually recoverable null subjects, objects, and possessors.
-Overt spans were annotated at the maximal projection, and each mention was assigned grammatical and clause-embedding information.
+Overt spans were annotated at the maximal projection, and each mention was assigned grammatical and level of clausal embedding information.
 Null arguments recoverable from verbal agreement or possessive morphology were linked to the corresponding morpheme; because null objects lack an overt agreement correlate, the position immediately preceding the head predicate was used as a conventional annotation site.
 Related insertion conventions are used in other coreference resources \parencite{pradhan-etal-2012-conll}.
 During post-processing, these annotation-specific representations were converted into a common mention format for the statistical analyses.
 
 The annotation excluded singleton mentions, predicative nominals, abstract discourse entities, and non-nominal demonstratives.
 These decisions follow the chain-oriented scope of the resource and the concrete task ontology, while acknowledging that alternative corpora may include singletons, predicative nominals, abstract objects, or broader demonstrative categories \parencite{zhu-etal-2023-incorporating,zeldes-2017-gum,asher-1993-reference, zeyrek-etal-2010-annotation,zeyrek-etal-2013-turkish,dixon-2003-demonstratives}.
-The published scheme additionally documents embedded mentions, compounds, appositives, genitive--possessive constructions, syntactically controlled dependencies, and split anaphora \parencite{weischedel-etal-2011-ontonotes,hirschman-etal-1997-automating, yu-etal-2021-stay}; these edge cases are not repeated here because the present study uses their adjudicated, post-processed representations rather than re-evaluating the annotation scheme itself.
+% The published scheme additionally documents embedded mentions, compounds, appositives, genitive--possessive constructions, syntactically controlled dependencies, and split anaphora \parencite{weischedel-etal-2011-ontonotes,hirschman-etal-1997-automating, yu-etal-2021-stay}; these edge cases are not repeated here because the present study uses their adjudicated, post-processed representations rather than re-evaluating the annotation scheme itself.
 
 \subsection{Annotation procedure and reliability}
-\label{sc:annotation-procedure}
 
 The dialogues were annotated in \textcite{labelbox-2024}, which supports character- and morpheme-level span selection.
 Three graduate annotators, all native speakers of Turkish with linguistic training, participated in scheme development and annotation.
@@ -119,7 +114,6 @@ Mean mention-level F1 was 0.96 and mean relation-level F1 was 0.90 (Table~\ref{t
 \end{table}
 
 \subsection{Corpus composition and analytical dataset}
-\label{sc:corpus-statistics}
 
 The current processed corpus contains 60 situated dialogues and \vars[n_mentions_total] referential mentions.
 Dialogues contain an average of \vars[tokens_avg] tokens, \vars[entities_avg] discourse entities, and \vars[mentions_avg] mentions, corresponding to approximately \vars[mention_per_entity] mentions per entity within a dialogue.
@@ -127,7 +121,7 @@ The complete corpus-level counts are presented in Table~\ref{tab:tokens}.
 
 \begin{table}[ht]
   \centering
-  \caption{Counts of the current processed corpus.}
+  \caption{Counts of the corpus}
   \label{tab:tokens}
   \intab{counts.tex}
 \end{table}
