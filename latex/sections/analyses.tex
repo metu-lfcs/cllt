@@ -2,8 +2,8 @@
 \section{Analyses}
 \label{sc:analyses}
 
-This section reports the bivariate relationships between referential form and the interactional, grammatical, and discourse-level predictors introduced in \S\ref{sc:features}.
-The analyses presented in this section describe marginal patterns by examining one predictor at a time.
+This section reports the bivariate relationships between referential form and the interactional, grammatical, and discourse-level predictors discussed in \S\ref{sc:features}.
+The analyses in this section describe marginal patterns by examining one predictor at a time.
 They do not estimate independent contributions and do not account for repeated observations within dialogues, speakers, and coreference chains.
 The multivariable models in \S\ref{sc:model} complement these analyses by estimating the conditional contributions of each predictor while controlling for the hierarchical structure of the data.
 
@@ -19,22 +19,14 @@ The sentence-mate exclusion avoids cases in which syntactic structure strongly c
 The analytic sample comprised \vars[n_fullnp] full noun phrases (\fvalue{fullnp}; \vars[pct_fullnp]\%), \vars[n_overt] overt pronouns (\fvalue{overt}; \vars[pct_overt]\%), and \vars[n_zero] zero pronouns (\fvalue{zero}; \vars[pct_zero]\%).
 
 \subsection{Bivariate associations with referential form}
-\label{sec:bivariate-results}
 
 Associations involving categorical predictors were evaluated using Pearson's
 $\chi^2$ tests and Cram\'er's $V$.
-Continuous predictors were compared across
-referential forms using Kruskal-Wallis tests, with $\varepsilon^2$ as the effect-size
-measure and Bonferroni-adjusted Dunn tests for pairwise comparisons.
-Because the
-sample is large and most omnibus tests were statistically significant, the overview
-below emphasizes the direction and magnitude of the associations.
-Full contingency
-tables, descriptive statistics, distribution plots, and alternative operationalizations
-are provided in Appendix~\ref{app:bivariate-details}.
+Continuous predictors were compared across referential forms using Kruskal-Wallis tests, with $\varepsilon^2$ as the effect-size measure and Bonferroni-adjusted Dunn tests for pairwise comparisons.
+Because the sample is large and most omnibus tests were statistically significant, the overview below emphasizes the direction and magnitude of the associations.
+Full contingency tables, descriptive statistics, distribution plots, and alternative operationalizations are provided in Appendix~\ref{app:bivariate-details}.
 
 \subsubsection{Interactional context}
-\label{sec:bivariate-interaction}
 
 The collaborative Tangram task (\S\ref{sc:task}), the source of our corpus, distinguished between a \term{presenter}, who sees the goal Tangram figure, and an \term{operator}, who manipulates the individual pieces to build the goal figure under the instructions of the presenter \parencite{mance-calisir-2018-genis}.
 Referential form distributions, given in Table~\ref{tab:speaker}, differed across these roles: Presenters produced proportionally more full noun phrases (\fvalue{fullnp}), whereas operators produced proportionally more zero pronouns (\fvalue{zero}).
@@ -131,23 +123,6 @@ The global effect sizes were $\varepsilon^2=\vars[mdensity_a_eps2]$ and $\vareps
   \intab{density_kw.tex}
 \end{table}
 
-\subsubsection{Competition}
-Competition was calculated over four discourse windows in terms of the number of competitor mentions and unique entities in each window (see \getref{compfeats}, on p.~\pageref{compfeats}).
-Mention- based and entity-based competition measures were strongly correlated.
-The multivariable analyses of the next section will therefore use only the mention-based measures rather than employing both measures simultaneously.
-The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
-The association between referential form and competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
-Competition in the antecedent sentence (\MCompAnt) also showed a small association with referential form ($\varepsilon^2=\vars[mcomp2_eps2]$).
-By contrast, the number of mentions of competing entities made between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Kruskal-Wallis tests of the four competition windows across referential
-    forms, with $\varepsilon^2$ effect sizes.}
-  \label{tab:competition_kw}
-  \intab{competition_kw.tex}
-\end{table}
-
 \subsubsection{Sentence topicality}
 \label{sec:bivariate-position}
 
@@ -169,6 +144,23 @@ Its large bivariate association ($\varepsilon^2=\vars[rwo_eps2]$) should therefo
   \intab{wordorder_kw.tex}
 \end{table}
 
+\subsubsection{Competition}
+Competition was calculated over four discourse windows in terms of the number of competitor mentions and unique entities in each window (see \getref{compfeats}, on p.~\pageref{compfeats}).
+Mention- based and entity-based competition measures were strongly correlated.
+The multivariable analyses of the next section will therefore use only the mention-based measures rather than employing both measures simultaneously.
+The four windows differed considerably in their ability to distinguish the forms (Table~\ref{tab:competition_kw}).
+The association between referential form and competition in the immediately local windows was weak: \MCompRef yielded $\varepsilon^2=\vars[mcomp0_eps2]$, and the Centering-aligned two-sentence window \MCompRefTwo yielded $\varepsilon^2=\vars[mcomp1_eps2]$.
+Competition in the antecedent sentence (\MCompAnt) also showed a small association with referential form ($\varepsilon^2=\vars[mcomp2_eps2]$).
+By contrast, the number of mentions of competing entities made between \ANT and \REF (\MCompAntRef) produced the largest competition effect ($\varepsilon^2=\vars[mcomp3_eps2]$): full noun phrases occurred with more intervening competitor mentions than overt and zero pronouns, which did not differ reliably from each other.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kruskal-Wallis tests of the four competition windows across referential
+    forms, with $\varepsilon^2$ effect sizes.}
+  \label{tab:competition_kw}
+  \intab{competition_kw.tex}
+\end{table}
+
 \subsubsection{Summary}
 
 The largest marginal differences were associated with antecedent form (\AForm), local discourse density, intervening competition (\MCompAntRef), mention-level speaker transition (\TTMen), and distance to antecedent (\SDist).
@@ -176,4 +168,3 @@ Speaker role (\Speaker) and \RRole had smaller associations with the outcome, wh
 These rankings are descriptive rather than explanatory: several predictors are correlated, distance and intervening competition are related by construction.
 As distance increases, the number of intervening mentions and entities also increases.
 The following section evaluates their conditional contributions using multivariable models.
-
