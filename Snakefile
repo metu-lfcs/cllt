@@ -1,5 +1,7 @@
 import glob
 import json
+import os
+import platform
 from pathlib import Path
 from typing import Dict
 
@@ -15,6 +17,12 @@ configfile: "configs/pipeline.yaml"
 REPO_ROOT = str(Path(workflow.basedir).resolve())
 NOTEBOOK_CONFIGS_DIR = str(Path(REPO_ROOT, "configs/notebooks").resolve())
 NOTEBOOKS_DIR = str(Path(REPO_ROOT, "notebooks").resolve())
+
+# macOS: pytensor (PyMC backend) passes `-ld64` to clang++, which recent Xcode
+# linkers reject. Route compilation through a wrapper that drops that flag.
+# Inherited by the notebook kernels. Respects a user-set PYTENSOR_FLAGS.
+if platform.system() == "Darwin" and "PYTENSOR_FLAGS" not in os.environ:
+    os.environ["PYTENSOR_FLAGS"] = f"cxx={REPO_ROOT}/scripts/clangxx-no-ld64"
 
 INPUTS = config["inputs"]
 RAW = INPUTS["raw_data"]
