@@ -1,16 +1,23 @@
-ENV_NAME ?= cllt
-ENV_FILE ?= environment.yaml
-
-.PHONY: help setup brew
+.PHONY: help setup run dry clean supplement
 
 help:
-	@echo "make setup   # brew deps + create/update env + pip install -e . (installs wf-* commands)"
-	@echo "Then:"
-	@echo "  conda activate $(ENV_NAME)"
-	@echo "  wf-run / wf-dry / wf-watch / wf-jupyter / wf-open-nb / wf-new-nb / wf-clean"
+	@echo "make setup   # create .venv from uv.lock (installs wf-* commands)"
+	@echo "make run     # reproduce everything and build latex/cllt.pdf"
+	@echo "make dry     # show what would run"
+	@echo "make clean   # remove auxiliary latex files"
+	@echo "make supplement # anonymous supplement.zip (no git history)"
 
-brew:
-	HOMEBREW_NO_AUTO_UPDATE=1 brew bundle install --file Brewfile --no-upgrade
+setup:
+	uv sync --locked
 
-setup: brew
-	ENV_NAME=$(ENV_NAME) ENV_FILE=$(ENV_FILE) ./scripts/bootstrap.sh
+run:
+	uv run wf-run
+
+dry:
+	uv run wf-dry
+
+clean:
+	uv run wf-clean
+
+supplement:
+	./scripts/export_supplement.sh supplement.zip

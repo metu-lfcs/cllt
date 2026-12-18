@@ -1,3 +1,2 @@
+# Optional: only needed for `wf-watch`
 brew "entr"
-# cask "mactex"
-cask "miniforge"

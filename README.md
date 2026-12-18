@@ -1,74 +1,82 @@
 ### CLLT Workflow
 
-A workflow that brings together preprocessing, analyses and latex'ing for the
-paper "Title not fixed yet".
+Supplementary material for the paper "Referential form selection in situated
+dialogs". This repository contains the data, the preprocessing code, the
+analysis notebooks, and the LaTeX sources. A single command reproduces every
+table, figure, and reported number and builds the paper.
 
+#### Prerequisites
 
-#### Prerequisites:
+- [uv](https://docs.astral.sh/uv/getting-started/installation/). uv also fetches
+  the right Python (3.12) if you don't have it.
+- A TeX distribution with `latexmk` and `biber` (e.g. TeX Live or MacTeX). You
+  only need this to build the PDF.
+- Optional: `entr`, only for `wf-watch` (`brew install entr` or your package
+  manager).
 
-- `conda`
-- `brew`
-- `make`
-- `latex`
+#### Quick start
 
-#### Setup:
+From the repository root:
 
-One time command to set up the environment and install dependencies. You need to
-be at the root of the repository to run this:
+    uv sync          # create .venv with the exact versions in uv.lock
+    uv run wf-run    # run preprocessing + all analyses, build latex/cllt.pdf
 
-    make setup
+If you have `make`, `make setup` and `make run` do the same thing.
 
-Re-run this after pulling changes to make sure your
-environment is up to date with the latest dependencies.
+The output is written to `latex/cllt.pdf`. Executed notebooks are saved under
+`runs/`, and generated tables and figures go under `latex/`.
 
-If you add packages to the environment, add them to `environment.yaml` and
-commit those changes.
+All dependencies are listed in `pyproject.toml`, and the exact versions are
+pinned in `uv.lock`. You don't need to activate an environment. `uv run <cmd>`
+always uses the project environment. If you'd rather activate it:
+`source .venv/bin/activate`, then run the `wf-*` commands directly.
 
-#### Activate:
+#### Commands
 
-    conda activate cllt
+Preview what would run, without running it:
 
-If this fails, do `make setup` again, and follow the instructions there.
+    uv run wf-dry
 
-#### Usage:
+Run a target (the default is `latex/cllt.pdf`):
 
-To see what will get run without executing:
+    uv run wf-run <target>
 
-    wf-dry
+Re-run continuously as files change (needs `entr`):
 
-One-shot run, default is `latex/cllt.pdf`:
+    uv run wf-watch <target>
 
-    wf-run <target>
+Clean the auxiliary LaTeX files (useful when LaTeX gets stuck):
 
-Continuous run with Snakemake watching changes:
+    uv run wf-clean
 
-    wf-watch <target>
+#### Working with notebooks
 
-Open jupyter lab:
+The interactive tools (JupyterLab and its extensions) are in the `dev`
+dependency group. `uv sync` installs them by default. To reproduce the results
+without them, use `uv sync --no-dev`.
 
-    wf-jupyter
+    uv run wf-jupyter          # open JupyterLab
+    uv run wf-open-nb <name>   # open notebooks/<name>.ipynb (no extension)
+    uv run wf-new-nb <name>    # create a notebook and its config
+    uv run wf-remove-nb <name> # remove a notebook and its config
+    uv run wf-list-nb          # list notebooks
 
-Open an existing notebook, no extension `.ipynb` in `nb` commands:
+After you create a notebook, add it to `configs/pipeline.yaml` (the existing
+entries show how). Then set its parameters in its own config file,
+`configs/notebooks/<name>.yaml`.
 
-    wf-open-nb <name>
+#### Layout
 
-Create a new notebook:
+- `data/`: raw and processed corpus data
+- `code/steps/`: preprocessing scripts
+- `notebooks/`: analysis notebooks, run with papermill
+- `configs/`: pipeline and per-notebook parameters
+- `workflow/`: helper package providing the `wf-*` commands
+- `Snakefile`: pipeline definition
+- `latex/`: paper sources
 
-    wf-new-nb <name>
+#### Adding dependencies
 
-Remove a notebook with its configs:
+    uv add <package>
 
-    wf-remove-nb
-
-List notebooks:
-
-    wf-list-nb
-
-Once you create a notebook, enter it into `configs/pipeline.yaml` (see the
-previous ones for examples), and edit the
-notebook's dedicated config file generated in `configs/<name>.yaml` for setting
-parameters as needed.
-
-Clean the auixilary files (useful when latex gets jammed):
-
-    wf-clean
+This updates both `pyproject.toml` and `uv.lock`. Commit both files.

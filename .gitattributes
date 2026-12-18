@@ -1,0 +1,6 @@
+# Excluded from `git archive` (supplementary-material export)
+.gitattributes export-ignore
+.pre-commit-config.yaml export-ignore
+.latexindent.yaml export-ignore
+scripts/latexindent export-ignore
+scripts/export_supplement.sh export-ignore

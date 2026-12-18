@@ -5,11 +5,44 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "workflow"
 version = "0.1.0"
-description = "Local workflow utilities (nbconfig, notebook scaffolding)"
-requires-python = ">=3.10"
+description = "Data processing, analyses and paper build workflow"
+requires-python = ">=3.12,<3.13"
 dependencies = [
   "pyyaml>=6",
   "nbformat>=5",
+  "numpy",
+  "scipy",
+  "pandas",
+  "matplotlib",
+  "seaborn",
+  "networkx",
+  "openpyxl",
+  "fastparquet",
+  "pillow",
+  "icecream",
+  "json2latex",
+  # Workflow / notebook execution
+  "snakemake",
+  "papermill",
+  "ipykernel",
+  "ipython",
+  "jupytext",
+  # Bayesian modelling: pinned as a matched set
+  "pymc==5.25.1",
+  "bambi==0.15.0",
+  "arviz==0.23.4",
+  # Predictive model: grouped CV + SHAP via XGBoost-native pred_contribs
+  "xgboost==3.2.0",
+  "scikit-learn==1.7.2",
+]
+
+[dependency-groups]
+# Interactive notebook editing (not needed to reproduce results)
+dev = [
+  "jupyterlab",
+  "jupyterlab-vim",
+  "jupyterlab-lsp",
+  "python-lsp-server",
 ]
 
 [tool.setuptools]

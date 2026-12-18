@@ -894,10 +894,6 @@ def main(argv=None):
     system = [to_graph(x) for x in load_data(file_path=inp)]
     to_disk(system, args)
 
-# def debugg():
-#     # _diagnose_edges([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
-#     _diagnose_intrasent([to_graph(x) for x in load_data(file_path="/Users/umut/github/cllt/data/raw/raw_data.json")])
 
 if __name__ == "__main__":
-    # debugg()
     main()
