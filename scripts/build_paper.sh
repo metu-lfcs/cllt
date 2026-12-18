@@ -5,6 +5,7 @@ MAIN_TEX="${1:-cllt.tex}"     # allow override
 LATEX_DIR="latex"
 OUTDIR=".build"
 LOG="${LATEX_DIR}/${OUTDIR}/latexmk.log"
+mkdir -p "${LATEX_DIR}/${OUTDIR}"
 
 run_latexmk () {
   ( cd "$LATEX_DIR" &&

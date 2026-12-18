@@ -11,6 +11,11 @@ table, figure, and reported number and builds the paper.
   the right Python (3.12) if you don't have it.
 - A TeX distribution with `latexmk` and `biber` (e.g. TeX Live or MacTeX). You
   only need this to build the PDF.
+- macOS only: the OpenMP runtime for xgboost, `brew install libomp`. On Linux,
+  `libgomp` is normally already present.
+- A C++ compiler, which PyMC's backend (pytensor) uses to compile model code.
+  On macOS, install the Xcode Command Line Tools (`xcode-select --install`). On
+  Linux, install `g++`.
 - Optional: `entr`, only for `wf-watch` (`brew install entr` or your package
   manager).
 
@@ -21,7 +26,11 @@ From the repository root:
     uv sync          # create .venv with the exact versions in uv.lock
     uv run wf-run    # run preprocessing + all analyses, build latex/cllt.pdf
 
-If you have `make`, `make setup` and `make run` do the same thing.
+If you have `make`, `make setup` and `make run` do the same thing. On macOS,
+`brew bundle` installs the Homebrew prerequisites listed in `Brewfile`.
+
+A full run takes about 30 minutes on a recent laptop, mostly for fitting the
+Bayesian models.
 
 The output is written to `latex/cllt.pdf`. Executed notebooks are saved under
 `runs/`, and generated tables and figures go under `latex/`.
